@@ -1,50 +1,64 @@
 /* @polsia:user-owned — Cothéra Studio visual theme.
  *
- * Palette:
- *   Midnight      #0E1A2B  (primary deep ground)
- *   Limestone     #E8DFCB  (content panels & crisp light ink)
- *   Aged Bronze   #A87B4F  (warm maritime brass/bronze light & primary actions)
- *   Tyrian Purple #5E2750  (Phoenician royal accent)
+ * Direction B (Site-wide editorial palette):
+ *   --paper:     #F7F5EF
+ *   --sidi-blue: #1D4E89
+ *   --ink:       #101820
+ *   --saffron:   #E0A32E
+ *
+ * Direction A (Cinematic harbour / gallery / night scenes ONLY):
+ *   --sea-deep:  #08201F
+ *   --sand:      #F3E7CF
+ *   --copper:    #D98B4E
+ *   --sun:       #F2B544
  */
 
 :root {
-  --ct-midnight: #0e1a2b;
-  --ct-midnight-elevated: #142339;
-  --ct-midnight-panel: #192b45;
-  --ct-limestone: #e8dfcb;
-  --ct-limestone-soft: #f2ecde;
-  --ct-bronze: #a87b4f;
-  --ct-bronze-bright: #cfa274;
-  --ct-bronze-deep: #7c5632;
-  --ct-purple: #5e2750;
-  --ct-purple-light: #d9a7cb;
-  --ct-ink-on-limestone: #111c2d;
-  --ct-muted-on-limestone: #434d5b;
-  --ct-muted-on-dark: #b6b1a4;
+  /* Direction B — Whole site */
+  --paper: #f7f5ef;
+  --paper-elevated: #ffffff;
+  --paper-warm: #efeadd;
+  --sidi-blue: #1d4e89;
+  --sidi-blue-deep: #153b69;
+  --ink: #101820;
+  --ink-muted: #394450;
+  --saffron: #e0a32e;
+  --saffron-soft: #f5dfb0;
 
-  --brand-h: 32;
-  --brand-c: 0.08;
-  --brand-l: 0.56;
+  /* Direction A — Cinematic scenes only */
+  --sea-deep: #08201f;
+  --sea-panel: #0e2c2a;
+  --sand: #f3e7cf;
+  --copper: #d98b4e;
+  --sun: #f2b544;
+
+  /* Tiny pronunciation chip stress accent ONLY */
+  --chip-purple: #5e2750;
+
+  /* Semantic tokens */
+  --brand-h: 213;
+  --brand-c: 0.14;
+  --brand-l: 0.42;
   --radius: 0.5rem;
 
-  --background: #0e1a2b;
-  --foreground: #e8dfcb;
-  --card: #142339;
-  --card-foreground: #e8dfcb;
-  --popover: #142339;
-  --popover-foreground: #e8dfcb;
-  --primary: #a87b4f;
-  --primary-foreground: #0e1a2b;
-  --secondary: #192b45;
-  --secondary-foreground: #e8dfcb;
-  --muted: #16263d;
-  --muted-foreground: #b6b1a4;
-  --accent: #5e2750;
-  --accent-foreground: #e8dfcb;
-  --destructive: #d96b6b;
-  --border: rgba(168, 123, 79, 0.28);
-  --input: rgba(232, 223, 203, 0.22);
-  --ring: #cfa274;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-elevated);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-elevated);
+  --popover-foreground: var(--ink);
+  --primary: var(--sidi-blue);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-warm);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-warm);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--saffron);
+  --accent-foreground: var(--ink);
+  --destructive: #a32626;
+  --border: rgba(16, 24, 32, 0.14);
+  --input: rgba(16, 24, 32, 0.22);
+  --ring: var(--sidi-blue);
 
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Manrope", system-ui, -apple-system, sans-serif;

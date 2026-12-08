@@ -62,15 +62,13 @@ export const cotheraConfig = {
     taxId: '',
   },
 
-  /** [[SCENE_IMAGES]] — Phase 2 swappable scene art layers under /assets/scenes/. */
+  /** [[SCENE_IMAGES]] — Swappable raster scene layers under /assets/scenes/ (with SVG fallback). */
   sceneImages: {
-    heroSky: '',
-    heroHarbour: '',
-    heroShips: '',
-    archway: '',
-    galleryHall: '',
-    cafePainting: '',
-    harbourNight: '',
+    heroHarbour: '/assets/scenes/hero-harbour.jpg',
+    archway: '/assets/scenes/archway.jpg',
+    galleryHall: '/assets/scenes/gallery-hall.jpg',
+    cafePainting: '/assets/scenes/cafe-painting.jpg',
+    harbourNight: '/assets/scenes/harbour-night.jpg',
   },
 } as const;
 

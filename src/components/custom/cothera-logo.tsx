@@ -25,8 +25,7 @@ export function CotheraLogo({ className, markSize = 32, showWordmark = true }: C
           strokeWidth="2.4"
           strokeLinecap="round"
         />
-        <circle cx="20" cy="20" r="3.4" fill="var(--ct-limestone)" />
-        <circle cx="20" cy="20" r="1.5" fill="var(--ct-purple)" />
+        <circle cx="20" cy="20" r="3.4" fill="var(--saffron)" />
       </svg>
       {showWordmark ? <span className="ct-wordmark">Cothéra</span> : null}
     </span>

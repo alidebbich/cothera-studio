@@ -1,262 +1,247 @@
-// @polsia:user-owned — Painterly layered SVG/CSS scene artwork, swappable via cotheraConfig.sceneImages.
+// @polsia:user-owned — Raster-first scene system (/assets/scenes/*) with authentic Carthage Cothon SVG fallbacks.
+// Uses Direction A palette ONLY: --sea-deep #08201F, --sand #F3E7CF, --copper #D98B4E, --sun #F2B544.
 'use client';
 
 import Image from 'next/image';
+import * as React from 'react';
 import { cotheraConfig, hasValue } from '@/lib/cothera-config';
 
-export function HeroCothonBackdrop() {
-  const hasCustomSky = hasValue(cotheraConfig.sceneImages.heroSky);
-  const hasCustomHarbour = hasValue(cotheraConfig.sceneImages.heroHarbour);
-  const hasCustomShips = hasValue(cotheraConfig.sceneImages.heroShips);
+function SceneImageLayer({
+  src,
+  priority = false,
+  fallback,
+}: {
+  src: string;
+  priority?: boolean;
+  fallback: React.ReactNode;
+}) {
+  const [failed, setFailed] = React.useState(false);
+
+  if (!hasValue(src) || failed) {
+    return <>{fallback}</>;
+  }
 
   return (
+    <Image
+      src={src}
+      alt=""
+      fill
+      priority={priority}
+      loading={priority ? undefined : 'lazy'}
+      sizes="(max-width: 768px) 100vw, 55vw"
+      unoptimized
+      className="ct-scene-img"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+export function HeroCothonBackdrop() {
+  return (
     <div className="ct-scene-art ct-hero-art" aria-hidden="true">
-      <div className="ct-mosaic-pattern" />
+      <div className="ct-art-layer ct-layer-harbour" data-parallax="0.24">
+        <SceneImageLayer
+          src={cotheraConfig.sceneImages.heroHarbour}
+          priority
+          fallback={
+            <svg
+              viewBox="0 0 900 1040"
+              preserveAspectRatio="xMidYMid slice"
+              className="ct-scene-svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="ct-dusk-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#08201F" />
+                  <stop offset="48%" stopColor="#1B3C36" />
+                  <stop offset="78%" stopColor="#D98B4E" />
+                  <stop offset="100%" stopColor="#F2B544" />
+                </linearGradient>
+                <radialGradient id="ct-low-sun" cx="50%" cy="41%" r="36%">
+                  <stop offset="0%" stopColor="#F3E7CF" stopOpacity="0.95" />
+                  <stop offset="32%" stopColor="#F2B544" stopOpacity="0.72" />
+                  <stop offset="70%" stopColor="#D98B4E" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#08201F" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="ct-basin-water" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#103835" />
+                  <stop offset="100%" stopColor="#08201F" />
+                </linearGradient>
+              </defs>
 
-      {/* Layer 1: Dusk Sky & Distant Horizon */}
-      <div className="ct-art-layer ct-layer-sky" data-parallax="0.18">
-        {hasCustomSky ? (
-          <Image
-            src={cotheraConfig.sceneImages.heroSky}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="ct-scene-img"
-          />
-        ) : (
-          <svg
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="xMidYMid slice"
-            className="ct-scene-svg"
-            aria-hidden="true"
-          >
-            <defs>
-              <radialGradient id="ct-dusk-glow" cx="50%" cy="54%" r="55%">
-                <stop offset="0%" stopColor="#A87B4F" stopOpacity="0.42" />
-                <stop offset="48%" stopColor="#5E2750" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#0E1A2B" stopOpacity="0" />
-              </radialGradient>
-              <linearGradient id="ct-sky-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#09121F" />
-                <stop offset="62%" stopColor="#0E1A2B" />
-                <stop offset="100%" stopColor="#1B283C" />
-              </linearGradient>
-            </defs>
-            <rect width="1440" height="900" fill="url(#ct-sky-grad)" />
-            <rect width="1440" height="900" fill="url(#ct-dusk-glow)" />
-            {/* Distant hills of Byrsa */}
-            <path
-              d="M0 540 Q260 470 540 520 T1080 500 T1440 535 L1440 900 L0 900 Z"
-              fill="#111E31"
-              opacity="0.72"
-            />
-          </svg>
-        )}
-      </div>
+              {/* Warm Dusk Sky & Low Mediterranean Sun */}
+              <rect width="900" height="520" fill="url(#ct-dusk-sky)" />
+              <rect width="900" height="620" fill="url(#ct-low-sun)" />
+              <circle cx="450" cy="405" r="78" fill="#F2B544" opacity="0.88" />
+              <circle cx="450" cy="405" r="56" fill="#F3E7CF" opacity="0.7" />
 
-      {/* Layer 2: Circular Cothon Basin, Outer Colonnade & Central Admiralty Island */}
-      <div className="ct-art-layer ct-layer-harbour" data-parallax="0.34">
-        {hasCustomHarbour ? (
-          <Image
-            src={cotheraConfig.sceneImages.heroHarbour}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="ct-scene-img"
-          />
-        ) : (
-          <svg
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="xMidYMid slice"
-            className="ct-scene-svg"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="ct-water-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#172840" />
-                <stop offset="100%" stopColor="#0B1523" />
-              </linearGradient>
-              <linearGradient id="ct-bronze-stone" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#C99D6B" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#6D4B2B" stopOpacity="0.4" />
-              </linearGradient>
-            </defs>
-            {/* Water basin */}
-            <rect y="510" width="1440" height="390" fill="url(#ct-water-grad)" />
-            {/* Circular harbour quay rings */}
-            <ellipse
-              cx="720"
-              cy="640"
-              rx="610"
-              ry="175"
-              fill="none"
-              stroke="#A87B4F"
-              strokeOpacity="0.28"
-              strokeWidth="2.5"
-            />
-            <ellipse
-              cx="720"
-              cy="640"
-              rx="470"
-              ry="130"
-              fill="none"
-              stroke="#E8DFCB"
-              strokeOpacity="0.14"
-              strokeWidth="1.2"
-              strokeDasharray="10 14"
-            />
-            {/* Central island & colonnade focal archway */}
-            <path
-              d="M520 555 Q720 490 920 555 L955 615 L485 615 Z"
-              fill="#18273C"
-              stroke="url(#ct-bronze-stone)"
-              strokeWidth="1.5"
-            />
-            {/* Punic arched entrance at the focal center */}
-            <path
-              d="M668 615 L668 548 A52 52 0 0 1 772 548 L772 615 Z"
-              fill="#09111D"
-              stroke="#C99D6B"
-              strokeWidth="2"
-              strokeOpacity="0.7"
-            />
-            {/* Warm bronze archway glow */}
-            <ellipse cx="720" cy="560" rx="34" ry="44" fill="#A87B4F" opacity="0.22" />
-            {/* Lantern dots along the island */}
-            <circle cx="585" cy="575" r="4" fill="#E8DFCB" className="ct-lantern-dot" />
-            <circle
-              cx="645"
-              cy="565"
-              r="4.5"
-              fill="#CFA274"
-              className="ct-lantern-dot ct-lantern-delay-1"
-            />
-            <circle
-              cx="795"
-              cy="565"
-              r="4.5"
-              fill="#CFA274"
-              className="ct-lantern-dot ct-lantern-delay-2"
-            />
-            <circle cx="855" cy="575" r="4" fill="#E8DFCB" className="ct-lantern-dot" />
-          </svg>
-        )}
-      </div>
-
-      {/* Layer 3: Drifting Harbour Vessels & Water Reflections */}
-      <div className="ct-art-layer ct-layer-ships" data-parallax="0.52">
-        {hasCustomShips ? (
-          <Image
-            src={cotheraConfig.sceneImages.heroShips}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="ct-scene-img"
-          />
-        ) : (
-          <svg
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="xMidYMid slice"
-            className="ct-scene-svg"
-            aria-hidden="true"
-          >
-            {/* Vessel 1 (left-to-center) */}
-            <g className="ct-ship-drift-a" opacity="0.88">
+              {/* Distant Carthage Hills */}
               <path
-                d="M235 675 Q290 692 348 675 L334 692 L248 692 Z"
-                fill="#0B1422"
-                stroke="#A87B4F"
-                strokeWidth="1.2"
+                d="M0 440 Q210 385 450 422 T900 410 L900 540 L0 540 Z"
+                fill="#0D2927"
+                opacity="0.85"
               />
-              <path d="M292 675 L292 622 L330 662 Z" fill="#A87B4F" fillOpacity="0.42" />
-              <circle cx="292" cy="645" r="3" fill="#E8DFCB" className="ct-lantern-dot" />
-            </g>
-            {/* Vessel 2 (right-to-center) */}
-            <g className="ct-ship-drift-b" opacity="0.78">
+
+              {/* Circular Cothon Basin Water */}
+              <rect y="490" width="900" height="550" fill="url(#ct-basin-water)" />
+              <ellipse cx="450" cy="690" rx="390" ry="185" fill="#0B2928" />
+
+              {/* Outer Circular Stone Quay Walls & Radial Colonnade Ship-Sheds */}
               <path
-                d="M1070 650 Q1115 664 1160 650 L1148 665 L1082 665 Z"
-                fill="#0B1422"
-                stroke="#A87B4F"
-                strokeWidth="1.2"
+                d="M60 680 A390 185 0 0 1 840 680 L840 730 A390 185 0 0 0 60 730 Z"
+                fill="#183633"
+                stroke="#D98B4E"
+                strokeWidth="2"
+                strokeOpacity="0.6"
               />
-              <path d="M1115 650 L1115 606 L1085 640 Z" fill="#5E2750" fillOpacity="0.55" />
+              <ellipse
+                cx="450"
+                cy="690"
+                rx="368"
+                ry="168"
+                fill="none"
+                stroke="#F3E7CF"
+                strokeOpacity="0.32"
+                strokeWidth="2"
+                strokeDasharray="16 14"
+              />
+
+              {/* Central Admiralty Island with Slipways & Pavilion */}
+              <ellipse
+                cx="450"
+                cy="648"
+                rx="132"
+                ry="62"
+                fill="#1D3E3A"
+                stroke="#D98B4E"
+                strokeWidth="2"
+              />
+              {/* Admiral's Pavilion & Lit Entrance Arch */}
+              <rect x="386" y="548" width="128" height="72" rx="4" fill="#F3E7CF" opacity="0.88" />
+              <path d="M366 552 L450 510 L534 552 Z" fill="#D98B4E" />
+              <path d="M424 620 L424 574 A26 26 0 0 1 476 574 L476 620 Z" fill="#F2B544" />
+              {/* Colonnade pillars */}
+              <line x1="400" y1="556" x2="400" y2="620" stroke="#08201F" strokeWidth="4" />
+              <line x1="500" y1="556" x2="500" y2="620" stroke="#08201F" strokeWidth="4" />
+
+              {/* Sun reflection on circular basin */}
+              <ellipse cx="450" cy="760" rx="52" ry="18" fill="#F2B544" opacity="0.36" />
+              <ellipse cx="450" cy="805" rx="34" ry="10" fill="#D98B4E" opacity="0.28" />
+
+              {/* Carthaginian Ships & Sails */}
+              <g className="ct-ship-drift-a">
+                <path
+                  d="M170 725 Q235 748 302 722 L286 746 L186 746 Z"
+                  fill="#08201F"
+                  stroke="#D98B4E"
+                  strokeWidth="1.6"
+                />
+                <path d="M236 725 L236 636 L290 704 Z" fill="#F3E7CF" fillOpacity="0.85" />
+                <path d="M232 720 L232 652 L192 706 Z" fill="#D98B4E" fillOpacity="0.7" />
+              </g>
+              <g className="ct-ship-drift-b">
+                <path
+                  d="M612 752 Q668 770 724 748 L710 770 L626 770 Z"
+                  fill="#08201F"
+                  stroke="#D98B4E"
+                  strokeWidth="1.6"
+                />
+                <path d="M668 752 L668 672 L620 732 Z" fill="#F3E7CF" fillOpacity="0.82" />
+              </g>
+
+              {/* Foreground Quay Wall */}
+              <path d="M0 890 Q450 845 900 890 L900 1040 L0 1040 Z" fill="#08201F" />
+              <circle cx="160" cy="872" r="5" fill="#F2B544" className="ct-lantern-dot" />
               <circle
-                cx="1115"
-                cy="628"
-                r="2.8"
-                fill="#CFA274"
+                cx="740"
+                cy="872"
+                r="5"
+                fill="#F2B544"
                 className="ct-lantern-dot ct-lantern-delay-1"
               />
-            </g>
-            {/* Foreground harbour parapet framing */}
-            <path
-              d="M0 805 Q360 765 720 792 T1440 778 L1440 900 L0 900 Z"
-              fill="#09111D"
-              opacity="0.85"
-            />
-          </svg>
-        )}
+            </svg>
+          }
+        />
       </div>
     </div>
   );
 }
 
 export function ArchwayTransitionLayer() {
-  const hasCustom = hasValue(cotheraConfig.sceneImages.archway);
-
   return (
     <div className="ct-arch-overlay" aria-hidden="true">
-      {hasCustom ? (
-        <Image
-          src={cotheraConfig.sceneImages.archway}
-          alt=""
-          fill
-          sizes="100vw"
-          loading="lazy"
-          className="ct-scene-img"
-        />
-      ) : (
-        <svg
-          viewBox="0 0 1200 900"
-          preserveAspectRatio="xMidYMid slice"
-          className="ct-scene-svg"
-          aria-hidden="true"
-        >
-          <defs>
-            <radialGradient id="ct-arch-vignette" cx="50%" cy="50%" r="55%">
-              <stop offset="28%" stopColor="#0E1A2B" stopOpacity="0" />
-              <stop offset="68%" stopColor="#0B1422" stopOpacity="0.72" />
-              <stop offset="100%" stopColor="#070E18" stopOpacity="0.96" />
-            </radialGradient>
-          </defs>
-          <rect width="1200" height="900" fill="url(#ct-arch-vignette)" />
-          <path
-            d="M0 0 H1200 V900 H0 Z M430 900 V430 A170 170 0 0 1 770 430 V900 Z"
-            fill="#0A1320"
-            fillRule="evenodd"
-            opacity="0.92"
-          />
-          <path
-            d="M430 900 V430 A170 170 0 0 1 770 430 V900"
-            fill="none"
-            stroke="#A87B4F"
-            strokeWidth="3"
-            strokeOpacity="0.65"
-          />
-        </svg>
-      )}
+      <SceneImageLayer
+        src={cotheraConfig.sceneImages.archway}
+        fallback={
+          <svg
+            viewBox="0 0 1200 900"
+            preserveAspectRatio="xMidYMid slice"
+            className="ct-scene-svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="ct-lit-gateway" cx="50%" cy="54%" r="48%">
+                <stop offset="0%" stopColor="#F3E7CF" stopOpacity="0.95" />
+                <stop offset="35%" stopColor="#F2B544" stopOpacity="0.75" />
+                <stop offset="72%" stopColor="#D98B4E" stopOpacity="0.32" />
+                <stop offset="100%" stopColor="#08201F" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1200" height="900" fill="#08201F" />
+            <rect width="1200" height="900" fill="url(#ct-lit-gateway)" />
+            {/* Carved stone arch framing the warm glowing gateway */}
+            <path
+              d="M0 0 H1200 V900 H0 Z M410 900 V435 A190 190 0 0 1 790 435 V900 Z"
+              fill="#08201F"
+              fillRule="evenodd"
+              opacity="0.92"
+            />
+            <path
+              d="M410 900 V435 A190 190 0 0 1 790 435 V900"
+              fill="none"
+              stroke="#F2B544"
+              strokeWidth="4"
+              strokeOpacity="0.75"
+            />
+          </svg>
+        }
+      />
+    </div>
+  );
+}
+
+export function GalleryHallBackdrop() {
+  return (
+    <div className="ct-gallery-art" aria-hidden="true">
+      <SceneImageLayer
+        src={cotheraConfig.sceneImages.galleryHall}
+        fallback={
+          <svg
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="xMidYMid slice"
+            className="ct-scene-svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="ct-hall-glow" cx="50%" cy="32%" r="60%">
+                <stop offset="0%" stopColor="#D98B4E" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#08201F" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1440" height="900" fill="#08201F" />
+            <rect width="1440" height="900" fill="url(#ct-hall-glow)" />
+          </svg>
+        }
+      />
     </div>
   );
 }
 
 export function PaintingCanvasArt({ variant }: { variant: 0 | 1 | 2 }) {
   const palettes = [
-    { glow: '#A87B4F', accent: '#5E2750', arc: 'M20 190 Q160 110 300 185' },
-    { glow: '#5E2750', accent: '#CFA274', arc: 'M30 165 Q160 75 290 165' },
-    { glow: '#CFA274', accent: '#A87B4F', arc: 'M15 175 Q155 120 305 170' },
+    { glow: '#F2B544', accent: '#D98B4E', arc: 'M20 190 Q160 110 300 185' },
+    { glow: '#D98B4E', accent: '#F3E7CF', arc: 'M30 165 Q160 75 290 165' },
+    { glow: '#F3E7CF', accent: '#F2B544', arc: 'M15 175 Q155 120 305 170' },
   ] as const;
   const p = palettes[variant];
 
@@ -267,157 +252,157 @@ export function PaintingCanvasArt({ variant }: { variant: 0 | 1 | 2 }) {
       className="ct-painting-svg"
       aria-hidden="true"
     >
-      <rect width="320" height="220" fill="#101D30" />
-      <circle cx="160" cy="108" r="78" fill={p.glow} fillOpacity="0.22" />
+      <rect width="320" height="220" fill="#08201F" />
+      <circle cx="160" cy="108" r="78" fill={p.glow} fillOpacity="0.2" />
       <circle
         cx="160"
         cy="108"
         r="46"
         fill="none"
         stroke={p.accent}
-        strokeOpacity="0.5"
+        strokeOpacity="0.52"
         strokeWidth="1.6"
       />
-      <path d={p.arc} fill="none" stroke="#E8DFCB" strokeOpacity="0.32" strokeWidth="1.4" />
-      <path d="M0 165 Q160 140 320 168 L320 220 L0 220 Z" fill="#0B1523" fillOpacity="0.85" />
+      <path d={p.arc} fill="none" stroke="#F3E7CF" strokeOpacity="0.32" strokeWidth="1.4" />
+      <path d="M0 165 Q160 140 320 168 L320 220 L0 220 Z" fill="#051716" fillOpacity="0.85" />
     </svg>
   );
 }
 
 export function CafePaintingBackdrop() {
-  const hasCustom = hasValue(cotheraConfig.sceneImages.cafePainting);
-
   return (
     <div className="ct-cafe-art" aria-hidden="true">
-      {hasCustom ? (
-        <Image
-          src={cotheraConfig.sceneImages.cafePainting}
-          alt=""
-          fill
-          sizes="100vw"
-          loading="lazy"
-          className="ct-scene-img"
-        />
-      ) : (
-        <svg
-          viewBox="0 0 1440 900"
-          preserveAspectRatio="xMidYMid slice"
-          className="ct-scene-svg"
-          aria-hidden="true"
-        >
-          <defs>
-            <radialGradient id="ct-cafe-lamp" cx="50%" cy="22%" r="58%">
-              <stop offset="0%" stopColor="#CFA274" stopOpacity="0.28" />
-              <stop offset="55%" stopColor="#5E2750" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#0E1A2B" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <rect width="1440" height="900" fill="url(#ct-cafe-lamp)" />
-          {/* Painted café stone arch framing the workshop */}
-          <path
-            d="M110 900 V340 A610 340 0 0 1 1330 340 V900"
-            fill="none"
-            stroke="#A87B4F"
-            strokeOpacity="0.32"
-            strokeWidth="2.2"
-          />
-          <line
-            x1="420"
-            y1="0"
-            x2="420"
-            y2="115"
-            stroke="#A87B4F"
-            strokeOpacity="0.4"
-            strokeWidth="1.5"
-          />
-          <circle
-            cx="420"
-            cy="126"
-            r="10"
-            fill="#CFA274"
-            fillOpacity="0.6"
-            className="ct-lantern-dot"
-          />
-          <line
-            x1="1020"
-            y1="0"
-            x2="1020"
-            y2="95"
-            stroke="#A87B4F"
-            strokeOpacity="0.4"
-            strokeWidth="1.5"
-          />
-          <circle
-            cx="1020"
-            cy="106"
-            r="10"
-            fill="#CFA274"
-            fillOpacity="0.6"
-            className="ct-lantern-dot ct-lantern-delay-1"
-          />
-        </svg>
-      )}
+      <SceneImageLayer
+        src={cotheraConfig.sceneImages.cafePainting}
+        fallback={
+          <svg
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="xMidYMid slice"
+            className="ct-scene-svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="ct-cafe-wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#08201F" />
+                <stop offset="100%" stopColor="#0E2E2B" />
+              </linearGradient>
+              <radialGradient id="ct-cafe-lamp" cx="50%" cy="22%" r="58%">
+                <stop offset="0%" stopColor="#F2B544" stopOpacity="0.34" />
+                <stop offset="48%" stopColor="#D98B4E" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#08201F" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#ct-cafe-wall)" />
+            <rect width="1440" height="900" fill="url(#ct-cafe-lamp)" />
+            {/* Limestone Mediterranean arch & copper pendant lamps */}
+            <path
+              d="M90 900 V320 A630 320 0 0 1 1350 320 V900"
+              fill="none"
+              stroke="#D98B4E"
+              strokeOpacity="0.45"
+              strokeWidth="3"
+            />
+            <path
+              d="M140 900 V340 A580 290 0 0 1 1300 340 V900"
+              fill="none"
+              stroke="#F3E7CF"
+              strokeOpacity="0.16"
+              strokeWidth="1.5"
+            />
+            <line
+              x1="340"
+              y1="0"
+              x2="340"
+              y2="145"
+              stroke="#D98B4E"
+              strokeOpacity="0.6"
+              strokeWidth="2"
+            />
+            <path d="M318 145 L362 145 L350 170 L330 170 Z" fill="#D98B4E" opacity="0.85" />
+            <circle
+              cx="340"
+              cy="176"
+              r="14"
+              fill="#F2B544"
+              opacity="0.45"
+              className="ct-lantern-dot"
+            />
+            <line
+              x1="1100"
+              y1="0"
+              x2="1100"
+              y2="125"
+              stroke="#D98B4E"
+              strokeOpacity="0.6"
+              strokeWidth="2"
+            />
+            <path d="M1078 125 L1122 125 L1110 150 L1090 150 Z" fill="#D98B4E" opacity="0.85" />
+            <circle
+              cx="1100"
+              cy="156"
+              r="14"
+              fill="#F2B544"
+              opacity="0.45"
+              className="ct-lantern-dot ct-lantern-delay-1"
+            />
+            <rect y="770" width="1440" height="130" fill="#061817" opacity="0.72" />
+          </svg>
+        }
+      />
     </div>
   );
 }
 
 export function NightHarbourBackdrop() {
-  const hasCustom = hasValue(cotheraConfig.sceneImages.harbourNight);
-
   return (
     <div className="ct-night-harbour-art" aria-hidden="true">
-      {hasCustom ? (
-        <Image
-          src={cotheraConfig.sceneImages.harbourNight}
-          alt=""
-          fill
-          sizes="100vw"
-          loading="lazy"
-          className="ct-scene-img"
-        />
-      ) : (
-        <svg
-          viewBox="0 0 1440 600"
-          preserveAspectRatio="xMidYMid slice"
-          className="ct-scene-svg"
-          aria-hidden="true"
-        >
-          <defs>
-            <radialGradient id="ct-night-moon" cx="50%" cy="28%" r="48%">
-              <stop offset="0%" stopColor="#E8DFCB" stopOpacity="0.16" />
-              <stop offset="55%" stopColor="#5E2750" stopOpacity="0.14" />
-              <stop offset="100%" stopColor="#0E1A2B" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <rect width="1440" height="600" fill="url(#ct-night-moon)" />
-          <ellipse
-            cx="720"
-            cy="420"
-            rx="540"
-            ry="120"
-            fill="none"
-            stroke="#A87B4F"
-            strokeOpacity="0.26"
-            strokeWidth="2"
-          />
-          <circle cx="380" cy="360" r="4" fill="#CFA274" className="ct-lantern-dot" />
-          <circle
-            cx="560"
-            cy="335"
-            r="4"
-            fill="#E8DFCB"
-            className="ct-lantern-dot ct-lantern-delay-1"
-          />
-          <circle
-            cx="880"
-            cy="335"
-            r="4"
-            fill="#E8DFCB"
-            className="ct-lantern-dot ct-lantern-delay-2"
-          />
-          <circle cx="1060" cy="360" r="4" fill="#CFA274" className="ct-lantern-dot" />
-        </svg>
-      )}
+      <SceneImageLayer
+        src={cotheraConfig.sceneImages.harbourNight}
+        fallback={
+          <svg
+            viewBox="0 0 1440 600"
+            preserveAspectRatio="xMidYMid slice"
+            className="ct-scene-svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="ct-night-moon" cx="50%" cy="28%" r="48%">
+                <stop offset="0%" stopColor="#F3E7CF" stopOpacity="0.18" />
+                <stop offset="55%" stopColor="#D98B4E" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#08201F" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1440" height="600" fill="#08201F" />
+            <rect width="1440" height="600" fill="url(#ct-night-moon)" />
+            <ellipse
+              cx="720"
+              cy="420"
+              rx="540"
+              ry="120"
+              fill="none"
+              stroke="#D98B4E"
+              strokeOpacity="0.3"
+              strokeWidth="2"
+            />
+            <circle cx="380" cy="360" r="4" fill="#F2B544" className="ct-lantern-dot" />
+            <circle
+              cx="560"
+              cy="335"
+              r="4"
+              fill="#F3E7CF"
+              className="ct-lantern-dot ct-lantern-delay-1"
+            />
+            <circle
+              cx="880"
+              cy="335"
+              r="4"
+              fill="#F3E7CF"
+              className="ct-lantern-dot ct-lantern-delay-2"
+            />
+            <circle cx="1060" cy="360" r="4" fill="#F2B544" className="ct-lantern-dot" />
+          </svg>
+        }
+      />
     </div>
   );
 }

@@ -1,5 +1,6 @@
-// @polsia:user-owned — Cothéra Studio Phase 2: "Descent into the Cothon" cinematic journey
-// with Phase 1 flat layout preserved as reduced-motion and low-end-device fallback.
+// @polsia:user-owned — Cothéra Studio Phase 2: "Descent into the Cothon"
+// Direction B (#F7F5EF paper, #1D4E89 Sidi Blue, #101820 ink, #E0A32E saffron) site-wide;
+// Direction A (#08201F sea-deep, #F3E7CF sand, #D98B4E copper, #F2B544 sun) strictly inside scenes.
 'use client';
 
 import gsap from 'gsap';
@@ -13,6 +14,7 @@ import { CotheraLogo } from '@/components/custom/cothera-logo';
 import {
   ArchwayTransitionLayer,
   CafePaintingBackdrop,
+  GalleryHallBackdrop,
   HeroCothonBackdrop,
   NightHarbourBackdrop,
   PaintingCanvasArt,
@@ -40,7 +42,7 @@ gsap.registerPlugin(ScrollTrigger);
 type ActiveStage = 'hero' | 'arch' | 'gallery' | 'cafe';
 
 export function CotheraHome() {
-  const { t, dir } = useI18n();
+  const { t } = useI18n();
   const motion = useMotionProfile();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [preloaderDone, setPreloaderDone] = React.useState(false);
@@ -71,6 +73,20 @@ export function CotheraHome() {
     { href: '#contact', label: t.nav.contact },
   ];
 
+  // Sync floating WhatsApp visibility with Hero scroll state.
+  React.useEffect(() => {
+    if (motion.cinematic) {
+      document.body.dataset.heroVisible = activeStage === 'hero' ? 'true' : 'false';
+      window.dispatchEvent(new Event('cothera:hero-visibility'));
+    } else {
+      delete document.body.dataset.heroVisible;
+      window.dispatchEvent(new Event('cothera:hero-visibility'));
+    }
+    return () => {
+      delete document.body.dataset.heroVisible;
+    };
+  }, [motion.cinematic, activeStage]);
+
   // Lenis + GSAP ScrollTrigger camera journey + parallax + magnetic buttons.
   React.useEffect(() => {
     if (!motion.cinematic || !rootRef.current || !stageRef.current) {
@@ -79,7 +95,7 @@ export function CotheraHome() {
     }
 
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: 1.2,
       easing: (x) => Math.min(1, 1.001 - 2 ** (-10 * x)),
       smoothWheel: true,
       syncTouch: false,
@@ -97,27 +113,25 @@ export function CotheraHome() {
 
     const ctx = gsap.context(() => {
       const isDesktop = window.matchMedia('(min-width: 768px)').matches;
-      const rtlSign = dir === 'rtl' ? 1 : -1;
 
       const stageHero = '.ct-stage-hero';
       const stageArch = '.ct-stage-arch';
       const stageGallery = '.ct-stage-gallery';
       const stageCafe = '.ct-stage-cafe';
-      const galleryRail = '.ct-gallery-rail';
 
-      gsap.set(stageHero, { opacity: 1, scale: 1, transformOrigin: '50% 56%' });
-      gsap.set(stageArch, { opacity: 0, scale: 0.86, transformOrigin: '50% 50%' });
+      gsap.set(stageHero, { opacity: 1, scale: 1, transformOrigin: '50% 50%' });
+      gsap.set(stageArch, { opacity: 0, scale: 0.88, transformOrigin: '50% 50%' });
       gsap.set(stageGallery, { opacity: 0, scale: 0.94, transformOrigin: '50% 50%' });
-      gsap.set(stageCafe, { opacity: 0, scale: 0.88, transformOrigin: '50% 50%' });
+      gsap.set(stageCafe, { opacity: 0, scale: 0.9, transformOrigin: '50% 50%' });
 
-      // Total pinned scroll length: <= 4.4 screen heights on mobile, ~5.2 on desktop.
+      // Total pinned scroll length: <= 4.3 screen heights on mobile, ~5.2 on desktop.
       const scrollMultiplier = isDesktop ? 5.2 : 4.3;
 
       const master = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: stageRef.current,
-          start: 'top top',
+          start: 'top 70px',
           end: () => `+=${Math.round(window.innerHeight * scrollMultiplier)}`,
           pin: true,
           scrub: 1.05,
@@ -135,32 +149,22 @@ export function CotheraHome() {
 
       descentTriggerRef.current = master.scrollTrigger ?? null;
 
-      // Scene 1 -> Scene 2: Camera dives into the Cothon central island archway (scale 1 -> ~6.2)
+      // Scene 1 -> Scene 2: Camera zooms smoothly toward the framed Cothon arch & enters the lit gateway
       master
-        .to(stageHero, { scale: isDesktop ? 6.2 : 4.2, opacity: 0, duration: 0.24 }, 0.04)
-        .to(stageArch, { opacity: 1, scale: 1.15, duration: 0.14 }, 0.14)
-        .to(stageArch, { scale: 5.5, opacity: 0, duration: 0.16 }, 0.26);
+        .to(stageHero, { scale: isDesktop ? 2.1 : 1.6, opacity: 0, duration: 0.2 }, 0.04)
+        .to(stageArch, { opacity: 1, scale: 1.06, duration: 0.12 }, 0.16)
+        .to(stageArch, { scale: 3.8, opacity: 0, duration: 0.12 }, 0.28);
 
-      // Scene 3: Gallery Hall (three framed paintings)
-      master.to(stageGallery, { opacity: 1, scale: 1, duration: 0.12 }, 0.36);
+      // Scene 3: Gallery Hall (three framed paintings) — fades in cleanly after arch exits
+      master.to(stageGallery, { opacity: 1, scale: 1, duration: 0.08 }, 0.38);
 
-      if (isDesktop) {
-        master.to(
-          galleryRail,
-          { xPercent: rtlSign * 34, duration: 0.26, ease: 'power2.inOut' },
-          0.44,
-        );
-      } else {
-        master.to(galleryRail, { yPercent: -38, duration: 0.26, ease: 'power2.inOut' }, 0.44);
-      }
+      master.to('.ct-painting-canvas', { opacity: 0.34, duration: 0.1 }, 0.44);
 
-      // Soften painted canvas inside gallery frames as viewer inspects services
-      master.to('.ct-painting-canvas', { opacity: 0.28, duration: 0.12 }, 0.46);
-
-      // Scene 3 -> Scene 4: Zoom into the café painting holding the live mini-demo
+      // Scene 3 -> Scene 4: Completely fade out Gallery before Café painting enters (no overlapping text)
       master
-        .to(stageGallery, { scale: 1.18, opacity: 0, duration: 0.12 }, 0.68)
-        .to(stageCafe, { opacity: 1, scale: 1, duration: 0.16 }, 0.74);
+        .to(stageGallery, { scale: 1.06, opacity: 0, duration: 0.08 }, 0.62)
+        .to(stageCafe, { opacity: 1, scale: 1, duration: 0.09 }, 0.71)
+        .to({}, { duration: 0.2 }, 0.8);
 
       // Scene 5, 6, 7: Masked line/block reveals & Night harbour zoom-out
       gsap.utils.toArray<HTMLElement>('.ct-mask-line').forEach((el) => {
@@ -170,7 +174,7 @@ export function CotheraHome() {
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.9,
+            duration: 0.85,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: el,
@@ -184,11 +188,11 @@ export function CotheraHome() {
       gsap.utils.toArray<HTMLElement>('.ct-reveal-block').forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 28, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.9,
+            duration: 0.85,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: el,
@@ -201,7 +205,7 @@ export function CotheraHome() {
 
       gsap.fromTo(
         '.ct-night-harbour-art',
-        { scale: 1.2, opacity: 0.55 },
+        { scale: 1.18, opacity: 0.75 },
         {
           scale: 1,
           opacity: 1,
@@ -216,7 +220,7 @@ export function CotheraHome() {
       );
     }, rootRef);
 
-    // Layered mouse parallax on Scene 1 (pointer-fine desktop)
+    // Layered mouse parallax on Scene 1 arch illustration only (never moving text over art)
     const parallaxLayers = Array.from(
       rootRef.current.querySelectorAll<HTMLElement>('.ct-art-layer[data-parallax]'),
     );
@@ -232,13 +236,12 @@ export function CotheraHome() {
       const nx = event.clientX / window.innerWidth - 0.5;
       const ny = event.clientY / window.innerHeight - 0.5;
       parallaxLayers.forEach((layer, idx) => {
-        const depth = Number(layer.dataset.parallax || 0.2) * 32;
+        const depth = Number(layer.dataset.parallax || 0.2) * 24;
         layerXSetters[idx]?.(nx * depth);
-        layerYSetters[idx]?.(ny * depth * 0.6);
+        layerYSetters[idx]?.(ny * depth * 0.5);
       });
     };
 
-    // Magnetic buttons (desktop pointer-fine only)
     const magnetics = motion.finePointer
       ? Array.from(rootRef.current.querySelectorAll<HTMLElement>('.ct-magnetic'))
       : [];
@@ -249,8 +252,8 @@ export function CotheraHome() {
         const rect = btn.getBoundingClientRect();
         const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.14;
         const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.14;
-        mx(Math.max(-6, Math.min(6, dx)));
-        my(Math.max(-6, Math.min(6, dy)));
+        mx(Math.max(-5, Math.min(5, dx)));
+        my(Math.max(-5, Math.min(5, dy)));
       };
       const leave = () => {
         mx(0);
@@ -275,23 +278,23 @@ export function CotheraHome() {
 
       if (href === '#top') {
         event.preventDefault();
-        lenisRef.current?.scrollTo(0, { duration: 1.1 });
+        lenisRef.current?.scrollTo(0, { duration: 1.05 });
         return;
       }
       if (href === '#services') {
         event.preventDefault();
-        lenisRef.current?.scrollTo(st.start + (st.end - st.start) * 0.46, { duration: 1.1 });
+        lenisRef.current?.scrollTo(st.start + (st.end - st.start) * 0.46, { duration: 1.05 });
         return;
       }
       if (href === '#demo') {
         event.preventDefault();
-        lenisRef.current?.scrollTo(st.start + (st.end - st.start) * 0.94, { duration: 1.15 });
+        lenisRef.current?.scrollTo(st.start + (st.end - st.start) * 0.94, { duration: 1.1 });
         return;
       }
       const targetEl = document.querySelector<HTMLElement>(href);
       if (targetEl && lenisRef.current) {
         event.preventDefault();
-        lenisRef.current.scrollTo(targetEl, { offset: -72, duration: 1.1 });
+        lenisRef.current.scrollTo(targetEl, { offset: -72, duration: 1.05 });
       }
     };
 
@@ -312,7 +315,7 @@ export function CotheraHome() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [motion.cinematic, motion.finePointer, dir]);
+  }, [motion.cinematic, motion.finePointer]);
 
   const showPreloader = motion.cinematic && !preloaderDone;
 
@@ -325,7 +328,6 @@ export function CotheraHome() {
     >
       <CothonPreloader active={showPreloader} onComplete={() => setPreloaderDone(true)} />
       <CustomCursor enabled={motion.finePointer} />
-      {motion.cinematic ? <div className="ct-grain-overlay" aria-hidden="true" /> : null}
 
       <a href="#main-content" className="ct-skip-link">
         {t.a11y.skipToContent}
@@ -334,7 +336,7 @@ export function CotheraHome() {
       <header className="ct-nav-shell">
         <nav className="ct-nav" aria-label={t.a11y.mainNavLabel}>
           <a href="#top" className="ct-brand-link" aria-label={t.brand.name}>
-            <CotheraLogo markSize={32} />
+            <CotheraLogo markSize={30} />
           </a>
 
           <div className="ct-nav-links">
@@ -352,9 +354,9 @@ export function CotheraHome() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="ct-nav-whatsapp ct-magnetic"
+                className="ct-nav-whatsapp-secondary"
               >
-                <MessageCircle size={16} strokeWidth={2} aria-hidden="true" />
+                <MessageCircle size={15} strokeWidth={2} aria-hidden="true" />
                 <span>{t.nav.whatsappCta}</span>
               </a>
             ) : null}
@@ -388,7 +390,7 @@ export function CotheraHome() {
                       href={whatsappHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="ct-btn-bronze ct-mobile-wa-btn"
+                      className="ct-btn-primary ct-mobile-wa-btn"
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       <MessageCircle size={17} strokeWidth={2} aria-hidden="true" />
@@ -405,90 +407,98 @@ export function CotheraHome() {
       <main id="main-content">
         {/* Pinned Cinematic Stage (Scenes 1 -> 4), stacks flat under reduced motion */}
         <section ref={stageRef} className="ct-descent-stage" aria-label={t.brand.name}>
-          {/* Scene 1: Wide painterly view of the Cothon at dusk */}
+          {/* Scene 1: Direction B Paper Hero with 50/50 split — text start, framed Cothon arch end */}
           <div
+            id="hero-anchor"
             className="ct-stage-layer ct-stage-hero"
             data-active={activeStage === 'hero' ? 'true' : 'false'}
           >
-            <HeroCothonBackdrop />
             <div className="ct-hero">
-              <div className="ct-hero-inner">
-                <div className="ct-hero-brand-lockup">
-                  <CotheraLogo markSize={40} className="ct-hero-logo" />
-                  <PronunciationChip />
+              <div className="ct-hero-grid">
+                <div className="ct-hero-copy">
+                  <p className="ct-kicker">
+                    <span className="ct-kicker-dot" aria-hidden="true" />
+                    <span>{t.hero.eyebrow}</span>
+                  </p>
+
+                  <div className="ct-hero-chip-row">
+                    <PronunciationChip />
+                  </div>
+
+                  <h1 id="hero-title" className="ct-hero-title">
+                    {t.hero.h1}
+                  </h1>
+
+                  <p className="ct-hero-sub">{t.hero.sub}</p>
+
+                  <div className="ct-hero-actions">
+                    {whatsappHref ? (
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ct-btn-primary ct-magnetic"
+                      >
+                        <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
+                        <span>{t.whatsapp.heroCta}</span>
+                      </a>
+                    ) : (
+                      <a href="#contact" className="ct-btn-primary ct-magnetic">
+                        <span>{t.hero.contactFallbackCta}</span>
+                        <ArrowDownRight size={18} strokeWidth={2} aria-hidden="true" />
+                      </a>
+                    )}
+                    <a href="#demo" className="ct-hero-secondary-link">
+                      <span>{t.hero.demoCta}</span>
+                    </a>
+                  </div>
+
+                  <p className="ct-hero-note">
+                    {motion.cinematic ? t.cinema.scrollCue : t.hero.harbourNote}
+                  </p>
                 </div>
 
-                <p className="ct-eyebrow">
-                  <span className="ct-eyebrow-dot" aria-hidden="true" />
-                  <span>{t.hero.eyebrow}</span>
-                </p>
-
-                <h1 id="hero-title" className="ct-hero-title">
-                  {t.hero.h1}
-                </h1>
-
-                <p className="ct-hero-sub">{t.hero.sub}</p>
-
-                <div className="ct-hero-actions">
-                  {whatsappHref ? (
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="ct-btn-bronze ct-magnetic"
-                    >
-                      <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
-                      <span>{t.whatsapp.heroCta}</span>
-                    </a>
-                  ) : (
-                    <a href="#contact" className="ct-btn-bronze ct-magnetic">
-                      <span>{t.hero.contactFallbackCta}</span>
-                      <ArrowDownRight size={18} strokeWidth={2} aria-hidden="true" />
-                    </a>
-                  )}
-                  <a href="#demo" className="ct-btn-outline ct-magnetic">
-                    <span>{t.hero.demoCta}</span>
-                  </a>
-                </div>
-
-                <p className="ct-hero-note">
-                  {motion.cinematic ? t.cinema.scrollCue : t.hero.harbourNote}
-                </p>
+                <figure className="ct-hero-media">
+                  <div className="ct-hero-arch-frame">
+                    <HeroCothonBackdrop />
+                  </div>
+                </figure>
               </div>
             </div>
           </div>
 
-          {/* Scene 2: Zoom through the Cothon central island archway */}
+          {/* Scene 2: Zoom into the lit Punic gateway (Direction A) */}
           {motion.cinematic ? (
             <div
-              className="ct-stage-layer ct-stage-arch"
+              className="ct-stage-layer ct-stage-arch ct-scene-dark"
               data-active={activeStage === 'arch' ? 'true' : 'false'}
               aria-hidden="true"
             >
               <ArchwayTransitionLayer />
               <div className="ct-arch-caption">
-                <span className="ct-quai-tag">{t.cinema.archLabel}</span>
+                <span className="ct-scene-tag">{t.cinema.archLabel}</span>
               </div>
             </div>
           ) : null}
 
-          {/* Scene 3: The Gallery — 3 framed service paintings inside the dark hall */}
+          {/* Scene 3: The Gallery — 3 framed service paintings inside the dark hall (Direction A) */}
           <section
-            className="ct-stage-layer ct-stage-gallery"
+            className="ct-stage-layer ct-stage-gallery ct-scene-dark"
             id="services"
             data-active={activeStage === 'gallery' ? 'true' : 'false'}
             aria-labelledby="services-title"
           >
+            <GalleryHallBackdrop />
             <div className="ct-container ct-gallery-wrap">
               <div className="ct-section-head">
-                <p className="ct-eyebrow">
+                <p className="ct-eyebrow ct-eyebrow-scene">
                   <span className="ct-eyebrow-dot" aria-hidden="true" />
                   <span>{t.services.eyebrow}</span>
                 </p>
-                <h2 id="services-title" className="ct-h2">
+                <h2 id="services-title" className="ct-h2 ct-h2-scene">
                   {t.services.heading}
                 </h2>
-                <p className="ct-section-intro">{t.services.intro}</p>
+                <p className="ct-section-intro ct-intro-scene">{t.services.intro}</p>
               </div>
 
               <div className="ct-gallery-viewport">
@@ -499,9 +509,9 @@ export function CotheraHome() {
                         <PaintingCanvasArt variant={(idx % 3) as 0 | 1 | 2} />
                       </div>
                       <div className="ct-painting-content">
-                        <span className="ct-quai-tag">{service.quai}</span>
-                        <h3 className="ct-h3">{service.title}</h3>
-                        <p className="ct-card-copy">{service.description}</p>
+                        <span className="ct-scene-tag">{service.quai}</span>
+                        <h3 className="ct-h3 ct-h3-scene">{service.title}</h3>
+                        <p className="ct-card-copy ct-copy-scene">{service.description}</p>
                       </div>
                     </article>
                   ))}
@@ -510,9 +520,9 @@ export function CotheraHome() {
             </div>
           </section>
 
-          {/* Scene 4: Inside the Café Painting — Live Mini-Demo */}
+          {/* Scene 4: Inside the Café Painting — Live Mini-Demo (Direction A frame) */}
           <section
-            className="ct-stage-layer ct-stage-cafe"
+            className="ct-stage-layer ct-stage-cafe ct-scene-dark"
             id="demo"
             data-active={activeStage === 'cafe' ? 'true' : 'false'}
             aria-labelledby="demo-title"
@@ -520,11 +530,11 @@ export function CotheraHome() {
             <CafePaintingBackdrop />
             <div className="ct-container ct-cafe-painting-frame">
               <div className="ct-section-head">
-                <p className="ct-eyebrow">
+                <p className="ct-eyebrow ct-eyebrow-scene">
                   <span className="ct-eyebrow-dot" aria-hidden="true" />
                   <span>{t.demo.eyebrow}</span>
                 </p>
-                <h2 id="demo-title" className="ct-h2">
+                <h2 id="demo-title" className="ct-h2 ct-h2-scene">
                   {t.demo.heading}
                 </h2>
               </div>
@@ -534,7 +544,7 @@ export function CotheraHome() {
           </section>
         </section>
 
-        {/* Scene 5: The Process — Harbour Path */}
+        {/* Scene 5: The Process — Harbour Path (Direction B) */}
         <section className="ct-section" id="process" aria-labelledby="process-title">
           <div className="ct-container ct-reveal-block">
             <div className="ct-section-head">
@@ -563,8 +573,12 @@ export function CotheraHome() {
           </div>
         </section>
 
-        {/* Scene 6: Packages as Three Docks */}
-        <section className="ct-section" id="pricing" aria-labelledby="pricing-title">
+        {/* Scene 6: Packages as Three Docks (Direction B) */}
+        <section
+          className="ct-section ct-section-warm"
+          id="pricing"
+          aria-labelledby="pricing-title"
+        >
           <div className="ct-container ct-reveal-block">
             <div className="ct-section-head">
               <p className="ct-eyebrow">
@@ -631,21 +645,26 @@ export function CotheraHome() {
           </div>
         </section>
 
-        {/* Scene 7: The Way Out — Night Harbour + Pourquoi Cothéra ? */}
+        {/* Scene 7: The Way Out — Night Harbour Scene (Direction A) + Pourquoi Cothéra ? (Direction B) */}
         <section className="ct-section ct-section-why" id="why" aria-labelledby="why-title">
-          <NightHarbourBackdrop />
+          <div className="ct-night-banner ct-scene-dark">
+            <NightHarbourBackdrop />
+            <div className="ct-container ct-night-banner-inner">
+              <p className="ct-eyebrow ct-eyebrow-scene">
+                <span className="ct-eyebrow-dot" aria-hidden="true" />
+                <span>{t.cinema.nightReturnEyebrow}</span>
+              </p>
+            </div>
+          </div>
+
           <div className="ct-container ct-reveal-block ct-why-wrap">
-            <p className="ct-eyebrow ct-night-kicker">
-              <span className="ct-eyebrow-dot" aria-hidden="true" />
-              <span>{t.cinema.nightReturnEyebrow}</span>
-            </p>
             <div className="ct-why-panel">
               <div className="ct-why-header">
-                <p className="ct-eyebrow ct-eyebrow-dark">
+                <p className="ct-eyebrow">
                   <span className="ct-eyebrow-dot" aria-hidden="true" />
                   <span>{t.why.eyebrow}</span>
                 </p>
-                <h2 id="why-title" className="ct-h2 ct-h2-dark">
+                <h2 id="why-title" className="ct-h2">
                   {t.why.heading}
                 </h2>
               </div>
@@ -663,7 +682,7 @@ export function CotheraHome() {
           </div>
         </section>
 
-        {/* FAQ (6 short Q&As) */}
+        {/* FAQ (6 short Q&As, Direction B) */}
         <section className="ct-section" id="faq" aria-labelledby="faq-title">
           <div className="ct-container ct-faq-container ct-reveal-block">
             <div className="ct-section-head">
@@ -683,9 +702,9 @@ export function CotheraHome() {
           </div>
         </section>
 
-        {/* Big Contact Block: WhatsApp first, Phone, Email, Secondary Form */}
+        {/* Big Contact Block: WhatsApp first, Phone, Email, Secondary Form (Direction B) */}
         <section
-          className="ct-section ct-section-contact"
+          className="ct-section ct-section-warm ct-section-contact"
           id="contact"
           aria-labelledby="contact-title"
         >
@@ -710,7 +729,7 @@ export function CotheraHome() {
                       href={whatsappHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="ct-btn-bronze ct-contact-wa-btn ct-magnetic"
+                      className="ct-btn-primary ct-contact-wa-btn ct-magnetic"
                     >
                       <MessageCircle size={19} strokeWidth={2} aria-hidden="true" />
                       <span>{t.whatsapp.contactCta}</span>
@@ -740,7 +759,7 @@ export function CotheraHome() {
 
             <div className="ct-inquiry-panel">
               <div className="ct-inquiry-head">
-                <h3 className="ct-h3 ct-h3-dark">{t.contact.formHeading}</h3>
+                <h3 className="ct-h3">{t.contact.formHeading}</h3>
                 <p className="ct-inquiry-sub">{t.contact.formSub}</p>
               </div>
               <ContactForm />
