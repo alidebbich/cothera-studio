@@ -1,8 +1,9 @@
 // @polsia:user-owned
 //
 // POST /api/contact — saves ContactMessage to Postgres, records in the Polsia
-// dashboard (best-effort), and sends an email notification directly to the
-// studio recipient (CONTACT_RECIPIENT_EMAIL -> cotheraConfig.email -> POLSIA_COMPANY_EMAIL).
+// dashboard when POLSIA_EMAIL_PROXY_URL is configured, and notifies the studio
+// recipient (CONTACT_RECIPIENT_EMAIL -> cotheraConfig.email -> POLSIA_COMPANY_EMAIL)
+// via Resend (RESEND_API_KEY) or the Polsia email proxy.
 
 import 'server-only';
 import { NextResponse } from 'next/server';
@@ -12,7 +13,6 @@ import { prisma } from '@/lib/db';
 import { sendEmail } from '@/lib/email/send';
 import { recordSubmission } from '@/lib/email/submissions';
 import { notificationEmail } from '@/lib/email/templates';
-import { env } from '@/lib/env';
 import { sameOrigin } from '@/lib/same-origin';
 
 export const dynamic = 'force-dynamic';
@@ -70,6 +70,36 @@ function formatSubmissionMessage(input: {
   return lines.join('\n');
 }
 
+async function sendViaResend(params: {
+  apiKey: string;
+  to: string;
+  replyTo: string;
+  subject: string;
+  html: string;
+  text?: string;
+}) {
+  const from = process.env.RESEND_FROM_EMAIL?.trim() || 'Cothéra Studio <onboarding@resend.dev>';
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    signal: AbortSignal.timeout(10_000),
+    headers: {
+      authorization: `Bearer ${params.apiKey}`,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      from,
+      to: [params.to],
+      reply_to: params.replyTo,
+      subject: params.subject,
+      html: params.html,
+      ...(params.text ? { text: params.text } : {}),
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`Resend HTTP ${res.status}`);
+  }
+}
+
 async function notifyStudio(
   input: {
     name: string;
@@ -81,39 +111,61 @@ async function notifyStudio(
   submissionId: string,
 ) {
   const message = formatSubmissionMessage(input);
+  const polsiaProxyUrl = process.env.POLSIA_EMAIL_PROXY_URL?.trim();
 
-  // 1. Best-effort recording into Polsia dashboard intake.
-  try {
-    await recordSubmission({
-      source: 'contact_form',
-      email: input.email,
-      name: input.name,
-      message,
-      fields: {
-        projectType: input.projectType,
-        ...(input.budgetRange ? { budgetRange: input.budgetRange } : {}),
-      },
-      idempotencyKey: submissionId,
-    });
-  } catch {
-    // Best-effort — continue to direct email notification below.
+  // 1. Best-effort recording into Polsia dashboard intake when running under Polsia.
+  if (polsiaProxyUrl) {
+    try {
+      await recordSubmission({
+        source: 'contact_form',
+        email: input.email,
+        name: input.name,
+        message,
+        fields: {
+          projectType: input.projectType,
+          ...(input.budgetRange ? { budgetRange: input.budgetRange } : {}),
+        },
+        idempotencyKey: submissionId,
+      });
+    } catch {
+      // Best-effort — continue to direct email notification below.
+    }
   }
 
-  // 2. Always notify the studio owner directly by email.
+  // 2. Always notify the studio owner directly by email (Resend first on Vercel, else Polsia proxy).
   const recipient =
     process.env.CONTACT_RECIPIENT_EMAIL?.trim() ||
     cotheraConfig.email.trim() ||
-    env.POLSIA_COMPANY_EMAIL?.trim();
+    process.env.POLSIA_COMPANY_EMAIL?.trim();
   if (!recipient) return;
+
+  const emailContent = notificationEmail({
+    subject: `[Cothéra Studio] Nouvelle demande de ${input.name}`,
+    title: 'Nouvelle demande — Cothéra Studio',
+    lines: [`De : ${input.name} <${input.email}>`, message],
+  });
+
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+  if (resendKey) {
+    try {
+      await sendViaResend({
+        apiKey: resendKey,
+        to: recipient,
+        replyTo: input.email,
+        ...emailContent,
+      });
+      return;
+    } catch {
+      // Fall through to Polsia proxy if configured.
+    }
+  }
+
+  if (!polsiaProxyUrl) return;
 
   try {
     await sendEmail({
       to: recipient,
-      ...notificationEmail({
-        subject: `[Cothéra Studio] Nouvelle demande de ${input.name}`,
-        title: 'Nouvelle demande — Cothéra Studio',
-        lines: [`De : ${input.name} <${input.email}>`, message],
-      }),
+      ...emailContent,
     });
   } catch {
     // Best-effort after DB persistence so the visitor does not lose confirmation.

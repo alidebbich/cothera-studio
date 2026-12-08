@@ -69,11 +69,13 @@ Configure these in your hosting environment (never commit `.env` files to Git):
 | Variable | Required | Description |
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | PostgreSQL connection URL used by Prisma (`prisma/schema/`) |
-| `POLSIA_EMAIL_PROXY_URL` | Yes | Email relay endpoint used by `/api/contact` notifications |
-| `NEXT_PUBLIC_APP_URL` | Recommended | Public origin (e.g. `https://cothera-studio.vercel.app`) for canonical/CSRF alignment |
+| `RESEND_API_KEY` | Recommended (Vercel) | Resend API key (`re_...`) for direct studio email alerts from `/api/contact` |
+| `RESEND_FROM_EMAIL` | Optional | Verified sender address for Resend (defaults to `onboarding@resend.dev`) |
+| `POLSIA_EMAIL_PROXY_URL` | Polsia only | Email relay endpoint used when hosted on Polsia (not needed on Vercel with `RESEND_API_KEY`) |
+| `NEXT_PUBLIC_APP_URL` | Recommended | Public origin (`https://cothera-studio.vercel.app`) for canonical/CSRF alignment |
 | `CONTACT_RECIPIENT_EMAIL` | Optional | Overrides studio notification recipient email |
 | `SEO_INDEXABLE` | Optional | Set `true` in production to allow search indexing and enable `/llms.txt` |
-| `SKIP_ENV_VALIDATION` | Build-only optional | Set `1` only for temporary frontend-only builds without a database |
+| `SKIP_ENV_VALIDATION` | Build-only optional | Set `1` when deploying on Vercel without `POLSIA_EMAIL_PROXY_URL` |
 
 ---
 
