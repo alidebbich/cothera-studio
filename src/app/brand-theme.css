@@ -1,64 +1,60 @@
-/* @polsia:user-owned — Cothéra Studio visual theme.
+/* @polsia:user-owned — Cothéra Studio: "Carthage Obsidian" Architectural Editorial System.
  *
- * Direction B (Site-wide editorial palette):
- *   --paper:     #F7F5EF
- *   --sidi-blue: #1D4E89
- *   --ink:       #101820
- *   --saffron:   #E0A32E
- *
- * Direction A (Cinematic harbour / gallery / night scenes ONLY):
- *   --sea-deep:  #08201F
- *   --sand:      #F3E7CF
- *   --copper:    #D98B4E
- *   --sun:       #F2B544
+ * All core CSS variables preserved for instant swapping:
+ *   Obsidian surface tokens + Deep Sea / Warm Limestone / Antique Bronze accents.
  */
 
 :root {
-  /* Direction B — Whole site */
-  --paper: #f7f5ef;
-  --paper-elevated: #ffffff;
-  --paper-warm: #efeadd;
-  --sidi-blue: #1d4e89;
-  --sidi-blue-deep: #153b69;
-  --ink: #101820;
-  --ink-muted: #394450;
-  --saffron: #e0a32e;
-  --saffron-soft: #f5dfb0;
+  /* Core Architectural Studio Palette (Obsidian & Limestone) */
+  --paper: #090d12;
+  --paper-elevated: #0f161f;
+  --paper-warm: #121b26;
+  --sidi-blue: #c8985e;
+  --sidi-blue-deep: #b38247;
+  --ink: #ede6d8;
+  --ink-muted: #a69f91;
+  --saffron: #e2b46d;
+  --saffron-soft: rgba(200, 152, 94, 0.16);
 
-  /* Direction A — Cinematic scenes only */
-  --sea-deep: #08201f;
-  --sea-panel: #0e2c2a;
-  --sand: #f3e7cf;
-  --copper: #d98b4e;
-  --sun: #f2b544;
+  /* Cinematic Harbour Scene Tokens */
+  --sea-deep: #071316;
+  --sea-panel: #0c1d22;
+  --sand: #ede6d8;
+  --copper: #c8985e;
+  --sun: #e2b46d;
 
-  /* Tiny pronunciation chip stress accent ONLY */
-  --chip-purple: #5e2750;
+  /* Tiny stressed-syllable underline/mark accent ONLY */
+  --chip-purple: #a35e90;
+
+  /* Architectural hairlines & crisp low-radius geometry */
+  --hairline: rgba(237, 230, 216, 0.12);
+  --hairline-strong: rgba(237, 230, 216, 0.24);
+  --hairline-bronze: rgba(200, 152, 94, 0.38);
 
   /* Semantic tokens */
-  --brand-h: 213;
-  --brand-c: 0.14;
-  --brand-l: 0.42;
-  --radius: 0.5rem;
+  --brand-h: 34;
+  --brand-c: 0.09;
+  --brand-l: 0.65;
+  --radius: 0.25rem;
 
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper-elevated);
   --card-foreground: var(--ink);
-  --popover: var(--paper-elevated);
+  --popover: #111923;
   --popover-foreground: var(--ink);
-  --primary: var(--sidi-blue);
-  --primary-foreground: var(--paper);
+  --primary: var(--copper);
+  --primary-foreground: #090d12;
   --secondary: var(--paper-warm);
   --secondary-foreground: var(--ink);
   --muted: var(--paper-warm);
   --muted-foreground: var(--ink-muted);
-  --accent: var(--saffron);
+  --accent: rgba(200, 152, 94, 0.14);
   --accent-foreground: var(--ink);
-  --destructive: #a32626;
-  --border: rgba(16, 24, 32, 0.14);
-  --input: rgba(16, 24, 32, 0.22);
-  --ring: var(--sidi-blue);
+  --destructive: #d45b5b;
+  --border: rgba(237, 230, 216, 0.14);
+  --input: rgba(237, 230, 216, 0.22);
+  --ring: var(--copper);
 
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Manrope", system-ui, -apple-system, sans-serif;

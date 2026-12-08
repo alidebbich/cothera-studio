@@ -1,33 +1,48 @@
-// @polsia:user-owned — Temporary replaceable Cothéra ring mark + wordmark SVG component.
-import { cn } from '@/lib/utils';
+// @polsia:user-owned — Cothéra architectural wordmark + Cothon harbour ring symbol.
+'use client';
 
-interface CotheraLogoProps {
-  className?: string;
+export function CotheraLogo({
+  markSize = 26,
+  showWordmark = true,
+  inverted = false,
+}: {
   markSize?: number;
   showWordmark?: boolean;
-}
+  inverted?: boolean;
+}) {
+  const ringStroke = inverted ? '#EDE6D8' : '#C8985E';
+  const islandFill = '#E2B46D';
 
-export function CotheraLogo({ className, markSize = 32, showWordmark = true }: CotheraLogoProps) {
   return (
-    <span className={cn('ct-brand', className)} dir="ltr">
+    <span className="ct-brand">
       <svg
         width={markSize}
         height={markSize}
-        viewBox="0 0 40 40"
+        viewBox="0 0 36 36"
         fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="ct-brand-mark"
         aria-hidden="true"
+        className="ct-brand-mark"
       >
         <path
-          d="M 28.4 9.8 A 13 13 0 1 0 32.7 18.2"
-          stroke="currentColor"
-          strokeWidth="2.4"
+          d="M20.2 31.5A13.5 13.5 0 1 0 15.8 31.5"
+          stroke={ringStroke}
+          strokeWidth="1.9"
           strokeLinecap="round"
         />
-        <circle cx="20" cy="20" r="3.4" fill="var(--saffron)" />
+        <circle cx="18" cy="18" r="3.4" fill={islandFill} />
+        <path
+          d="M18 32.5V24.5"
+          stroke={ringStroke}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeOpacity="0.65"
+        />
       </svg>
-      {showWordmark ? <span className="ct-wordmark">Cothéra</span> : null}
+      {showWordmark ? (
+        <span className="ct-wordmark" dir="ltr">
+          Cothéra
+        </span>
+      ) : null}
     </span>
   );
 }

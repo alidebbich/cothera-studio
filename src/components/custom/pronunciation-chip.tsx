@@ -1,4 +1,4 @@
-// @polsia:user-owned — Subtle pronunciation pill under the wordmark in Hero and Footer.
+// @polsia:user-owned — Understated editorial pronunciation mark (no rounded capsule pill).
 'use client';
 
 import { Volume2, VolumeX } from 'lucide-react';
@@ -39,7 +39,7 @@ export function PronunciationChip() {
 
   return (
     <div
-      className="ct-pronunciation-chip"
+      className="ct-pronunciation-mark"
       title={t.brand.pronunciationTooltip}
       data-tooltip={t.brand.pronunciationTooltip}
     >
@@ -57,9 +57,9 @@ export function PronunciationChip() {
           aria-pressed={playing}
         >
           {playing ? (
-            <VolumeX size={13} strokeWidth={2} aria-hidden="true" />
+            <VolumeX size={12} strokeWidth={2} aria-hidden="true" />
           ) : (
-            <Volume2 size={13} strokeWidth={2} aria-hidden="true" />
+            <Volume2 size={12} strokeWidth={2} aria-hidden="true" />
           )}
         </button>
       ) : null}

@@ -56,13 +56,13 @@ export function CothonPreloader({ active, onComplete }: CothonPreloaderProps) {
         >
           <path
             d="M 62.5 21.5 A 28.5 28.5 0 1 0 72 40"
-            stroke="#A87B4F"
-            strokeWidth="3.2"
+            stroke="#C8985E"
+            strokeWidth="2.4"
             strokeLinecap="round"
             className="ct-preloader-ring"
           />
-          <circle cx="44" cy="44" r="6.5" fill="#E8DFCB" className="ct-preloader-island" />
-          <circle cx="44" cy="44" r="2.8" fill="#5E2750" className="ct-preloader-island" />
+          <circle cx="44" cy="44" r="5.5" fill="#EDE6D8" className="ct-preloader-island" />
+          <circle cx="44" cy="44" r="2.2" fill="#E2B46D" className="ct-preloader-island" />
         </svg>
 
         <span className="ct-preloader-wordmark" dir="ltr">
