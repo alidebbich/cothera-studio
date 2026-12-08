@@ -6,7 +6,6 @@ export const contactProjectTypes = [
   'booking_dashboard',
   'seo',
   'branding_logo',
-  'video_content',
   'maintenance',
   'other',
 ] as const;

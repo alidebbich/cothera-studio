@@ -85,7 +85,7 @@ export const cotheraConfig = {
     heroHarbour: '/assets/scenes/hero-harbour.jpg',
     archway: '/assets/scenes/archway.jpg',
     galleryHall: '/assets/scenes/gallery-hall.jpg',
-    cafePainting: '/assets/scenes/cafe-painting.jpg',
+    cafePainting: '',
     harbourNight: '/assets/scenes/harbour-night.jpg',
   },
 } as const;

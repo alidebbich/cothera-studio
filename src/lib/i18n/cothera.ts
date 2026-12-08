@@ -11,7 +11,7 @@ export interface LegalClause {
 }
 
 export interface NeedOption {
-  id: 'website' | 'app' | 'seo' | 'branding' | 'booking' | 'video' | 'other';
+  id: 'website' | 'app' | 'seo' | 'branding' | 'booking' | 'other';
   label: string;
   tailoredLine: string;
   whatsappPrefill: string;
@@ -274,7 +274,7 @@ export const translations: Record<Lang, TranslationBundle> = {
     meta: {
       homeTitle: 'Cothéra Studio — Studio de conception web et développement digital en Tunisie',
       homeDescription:
-        'Sites, applications web et mobile, réservation en ligne, SEO, identité visuelle et contenu vidéo : tout ce qu’il faut pour faire exister votre projet en ligne.',
+        'Sites, applications web et mobile, réservation en ligne, SEO et identité visuelle : tout ce qu’il faut pour faire exister votre projet en ligne.',
       privacyTitle: 'Politique de confidentialité',
       privacyDescription:
         'Comment Cothéra Studio collecte et traite les demandes envoyées depuis le formulaire de contact, conformément à la loi tunisienne 2004-63.',
@@ -383,14 +383,6 @@ export const translations: Record<Lang, TranslationBundle> = {
             'Bonjour Cothéra Studio, je veux mettre en place un système de réservation en ligne.',
         },
         {
-          id: 'video',
-          label: 'Montage vidéo',
-          tailoredLine:
-            'Reels, vidéos courtes, habillage et visuels nets pour capter l’attention sur Instagram et les réseaux.',
-          whatsappPrefill:
-            'Bonjour Cothéra Studio, j’ai besoin de montage vidéo et de visuels pour mon contenu.',
-        },
-        {
           id: 'other',
           label: 'Autre idée',
           tailoredLine:
@@ -402,9 +394,9 @@ export const translations: Record<Lang, TranslationBundle> = {
     },
     crates: {
       eyebrow: 'Ce que nous construisons',
-      heading: 'Six caisses de quai, un studio complet.',
+      heading: 'Cinq caisses de quai, un studio complet.',
       intro:
-        'Sites web, applications, réservation, SEO, identité visuelle et contenu : sélectionnez une caisse pour voir ce qui est livré.',
+        'Sites web, applications, réservation, SEO et identité visuelle : sélectionnez une caisse pour voir ce qui est livré.',
       openAction: 'Ouvrir',
       closeAction: 'Fermer',
       crateWhatsappCta: 'En parler sur WhatsApp',
@@ -483,20 +475,6 @@ export const translations: Record<Lang, TranslationBundle> = {
           ],
           whatsappPrefill:
             'Bonjour Cothéra Studio, j’ai besoin d’un logo et d’une identité visuelle.',
-        },
-        {
-          id: 'content',
-          crateTag: 'Caisse 06',
-          title: 'Montage & contenu (vidéo, visuels)',
-          summary: 'Des vidéos dynamiques et visuels propres pour nourrir votre présence.',
-          bullets: [
-            'Montage de vidéos courtes pour Instagram Reels, TikTok ou YouTube',
-            'Titrage, rythme, transitions propres et habillage à vos couleurs',
-            'Retouche photo et création de visuels cohérents pour votre flux',
-            'Formats prêts à publier pour campagnes ou lancement d’offre',
-          ],
-          whatsappPrefill:
-            'Bonjour Cothéra Studio, je souhaite discuter de montage vidéo et de création de visuels.',
         },
       ],
     },
@@ -644,7 +622,6 @@ export const translations: Record<Lang, TranslationBundle> = {
         booking_dashboard: 'Système de réservation / tableau de bord',
         seo: 'SEO & visibilité Google',
         branding_logo: 'Logo & identité visuelle',
-        video_content: 'Montage vidéo & contenu',
         maintenance: 'Maintenance / correction technique',
         other: 'Autre idée / projet mixte',
       },
@@ -670,7 +647,7 @@ export const translations: Record<Lang, TranslationBundle> = {
       },
     },
     footer: {
-      tagline: 'Studio digital : sites, applications, SEO, identité visuelle et contenu.',
+      tagline: 'Studio digital : sites, applications, SEO et identité visuelle.',
       location: 'Tunisie',
       legalLinks: {
         privacy: 'Politique de confidentialité',
@@ -721,7 +698,7 @@ export const translations: Record<Lang, TranslationBundle> = {
         clauses: [
           {
             title: '1. Objet des prestations',
-            body: 'Cothéra Studio assure la conception, le développement et la maintenance de solutions digitales sur mesure : sites web, boutiques en ligne, applications web et mobile, systèmes de réservation, optimisation SEO, identité visuelle et contenu média.',
+            body: 'Cothéra Studio assure la conception, le développement et la maintenance de solutions digitales sur mesure : sites web, boutiques en ligne, applications web et mobile, systèmes de réservation, optimisation SEO et identité visuelle.',
           },
           {
             title: '2. Cadrage et devis',
@@ -780,7 +757,7 @@ export const translations: Record<Lang, TranslationBundle> = {
     meta: {
       homeTitle: 'Cothéra Studio — Web Design & Digital Development Studio in Tunisia',
       homeDescription:
-        'Websites, web and mobile apps, booking systems, SEO, brand identity, and video content: everything your digital project needs to exist online, built and delivered fast.',
+        'Websites, web and mobile apps, booking systems, SEO, and brand identity: everything your digital project needs to exist online, built and delivered fast.',
       privacyTitle: 'Privacy Policy',
       privacyDescription:
         'How Cothéra Studio collects and processes contact inquiries under Tunisian Organic Law 2004-63.',
@@ -888,13 +865,6 @@ export const translations: Record<Lang, TranslationBundle> = {
             'Hello Cothéra Studio, I need an online booking system or management dashboard.',
         },
         {
-          id: 'video',
-          label: 'Video editing',
-          tailoredLine:
-            'Sharp short-form cuts, Reels, captions, and cohesive social visuals built to hold attention.',
-          whatsappPrefill: 'Hello Cothéra Studio, I need video editing and visual content.',
-        },
-        {
           id: 'other',
           label: 'Other idea',
           tailoredLine:
@@ -906,9 +876,9 @@ export const translations: Record<Lang, TranslationBundle> = {
     },
     crates: {
       eyebrow: 'Studio capabilities',
-      heading: 'Six harbour crates. One digital studio.',
+      heading: 'Five harbour crates. One digital studio.',
       intro:
-        'Websites, apps, booking dashboards, SEO, branding, and content: open any crate to inspect what is delivered.',
+        'Websites, apps, booking dashboards, SEO, and branding: open any crate to inspect what is delivered.',
       openAction: 'Open',
       closeAction: 'Close',
       crateWhatsappCta: 'Discuss on WhatsApp',
@@ -985,20 +955,6 @@ export const translations: Record<Lang, TranslationBundle> = {
             'Clean vector master files delivered ready for print and digital',
           ],
           whatsappPrefill: 'Hello Cothéra Studio, I need a logo and visual identity system.',
-        },
-        {
-          id: 'content',
-          crateTag: 'Crate 06',
-          title: 'Editing & content (video, visuals)',
-          summary: 'Clean video cuts and social visuals crafted to fit your brand.',
-          bullets: [
-            'Short-form video editing for Instagram Reels, TikTok, and YouTube',
-            'Motion titles, clean pacing, color polish, and branded framing',
-            'Product image retouching and cohesive feed graphics',
-            'Exported ready to publish across your social channels',
-          ],
-          whatsappPrefill:
-            'Hello Cothéra Studio, I need video editing or visual content production.',
         },
       ],
     },
@@ -1145,7 +1101,6 @@ export const translations: Record<Lang, TranslationBundle> = {
         booking_dashboard: 'Booking system / dashboard',
         seo: 'SEO & Google visibility',
         branding_logo: 'Logo & brand identity',
-        video_content: 'Video editing & visuals',
         maintenance: 'Maintenance / bug fix',
         other: 'Other idea / mixed scope',
       },
@@ -1169,7 +1124,7 @@ export const translations: Record<Lang, TranslationBundle> = {
       },
     },
     footer: {
-      tagline: 'Digital studio: websites, apps, SEO, brand identity, and content.',
+      tagline: 'Digital studio: websites, apps, SEO, and brand identity.',
       location: 'Tunisia',
       legalLinks: {
         privacy: 'Privacy Policy',
@@ -1220,7 +1175,7 @@ export const translations: Record<Lang, TranslationBundle> = {
         clauses: [
           {
             title: '1. Scope of services',
-            body: 'Cothéra Studio provides custom digital design and development services including websites, e-commerce storefronts, web and mobile applications, booking systems, SEO setup, brand identity, and media content.',
+            body: 'Cothéra Studio provides custom digital design and development services including websites, e-commerce storefronts, web and mobile applications, booking systems, SEO setup, and brand identity.',
           },
           {
             title: '2. Scoping and quotes',
@@ -1278,7 +1233,7 @@ export const translations: Record<Lang, TranslationBundle> = {
     meta: {
       homeTitle: 'كوثيرا ستوديو — استوديو تصميم المواقع والتطوير الرقمي في تونس',
       homeDescription:
-        'مواقع إلكترونية، تطبيقات ويب وجوال، أنظمة حجز، SEO، هوية بصرية ومونتاج فيديو: كل ما يحتاجه مشروعك ليظهر باحترافية على الإنترنت وبسرعة.',
+        'مواقع إلكترونية، تطبيقات ويب وجوال، أنظمة حجز، SEO وهوية بصرية: كل ما يحتاجه مشروعك ليظهر باحترافية على الإنترنت وبسرعة.',
       privacyTitle: 'سياسة الخصوصية',
       privacyDescription:
         'كيف يعالج كوثيرا ستوديو بيانات نموذج التواصل وفق القانون الأساسي التونسي عدد 63 لسنة 2004.',
@@ -1382,12 +1337,6 @@ export const translations: Record<Lang, TranslationBundle> = {
           whatsappPrefill: 'مرحباً كوثيرا ستوديو، أرغب في بناء نظام حجز إلكتروني أو لوحة تحكم.',
         },
         {
-          id: 'video',
-          label: 'مونتاج فيديو',
-          tailoredLine: 'مونتاج مقاطع قصيرة متقنة لـ Reels وتيك توك مع نصوص وتصميمات جذابة للنشر.',
-          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أحتاج إلى خدمة مونتاج فيديو ومحتوى مرئي.',
-        },
-        {
           id: 'other',
           label: 'فكرة أخرى',
           tailoredLine: 'إصلاح موقع قائم، ربط تقني خاص أو مشروع مختلف: اشرح لنا فكرتك باختصار.',
@@ -1397,9 +1346,8 @@ export const translations: Record<Lang, TranslationBundle> = {
     },
     crates: {
       eyebrow: 'قدرات الاستوديو',
-      heading: 'ست حاويات على الرصيف، استوديو متكامل.',
-      intro:
-        'مواقع، تطبيقات، أنظمة حجز، SEO، هوية بصرية ومحتوى: افتح أي حاوية للاطلاع على التفاصيل.',
+      heading: 'خمس حاويات على الرصيف، استوديو متكامل.',
+      intro: 'مواقع، تطبيقات، أنظمة حجز، SEO وهوية بصرية: افتح أي حاوية للاطلاع على التفاصيل.',
       openAction: 'فتح',
       closeAction: 'إغلاق',
       crateWhatsappCta: 'ناقش هذا الخيار عبر واتساب',
@@ -1472,19 +1420,6 @@ export const translations: Record<Lang, TranslationBundle> = {
             'تسليم ملفات متجهة نظيفة جاهزة للطباعة والنشر',
           ],
           whatsappPrefill: 'مرحباً كوثيرا ستوديو، أحتاج إلى تصميم شعار وهوية بصرية.',
-        },
-        {
-          id: 'content',
-          crateTag: 'حاوية 06',
-          title: 'المونتاج والمحتوى المرئي',
-          summary: 'مقاطع فيديو قصيرة وتصميمات نظيفة تدعم حضورك الرقمي.',
-          bullets: [
-            'مونتاج مقاطع قصيرة لمنصات Reels وTikTok وYouTube',
-            'إضافة عناوين متحركة وإيقاع بصري واضح ومتناسق',
-            'معالجة صور المنتجات وإعداد تصاميم منسجمة للهوية',
-            'مخرجات جاهزة للنشر الفوري في الحملات والمحتوى اليومي',
-          ],
-          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أرغب في خدمات مونتاج الفيديو أو المحتوى.',
         },
       ],
     },
@@ -1627,7 +1562,6 @@ export const translations: Record<Lang, TranslationBundle> = {
         booking_dashboard: 'نظام حجز / لوحة تحكم',
         seo: 'SEO والظهور على Google',
         branding_logo: 'شعار وهوية بصرية',
-        video_content: 'مونتاج فيديو ومحتوى',
         maintenance: 'صيانة / إصلاح تقني',
         other: 'فكرة أخرى / نطاق متكامل',
       },
@@ -1651,7 +1585,7 @@ export const translations: Record<Lang, TranslationBundle> = {
       },
     },
     footer: {
-      tagline: 'استوديو رقمي: مواقع، تطبيقات، SEO، هوية بصرية ومحتوى.',
+      tagline: 'استوديو رقمي: مواقع، تطبيقات، SEO وهوية بصرية.',
       location: 'تونس',
       legalLinks: {
         privacy: 'سياسة الخصوصية',
@@ -1701,7 +1635,7 @@ export const translations: Record<Lang, TranslationBundle> = {
         clauses: [
           {
             title: '1. موضوع الخدمات',
-            body: 'يقدم كوثيرا ستوديو خدمات تصميم وتطوير الحلول الرقمية المخصصة بما في ذلك المواقع والمتاجر، وتطبيقات الويب والجوال، وأنظمة الحجز، وتهيئة محركات البحث SEO، والهوية البصرية، والمحتوى المرئي.',
+            body: 'يقدم كوثيرا ستوديو خدمات تصميم وتطوير الحلول الرقمية المخصصة بما في ذلك المواقع والمتاجر، وتطبيقات الويب والجوال، وأنظمة الحجز، وتهيئة محركات البحث SEO، والهوية البصرية.',
           },
           {
             title: '2. تحديد النطاق وعرض السعر',

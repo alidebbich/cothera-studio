@@ -65,7 +65,7 @@ export function buildProfessionalServiceJsonLd() {
     name: siteName,
     url: CANONICAL_ORIGIN,
     description:
-      'Studio indépendant de conception web et développement digital en Tunisie : sites web, boutiques en ligne, applications web et mobile, systèmes de réservation, SEO, identité visuelle et contenu.',
+      'Studio indépendant de conception web et développement digital en Tunisie : sites web, boutiques en ligne, applications web et mobile, systèmes de réservation, SEO et identité visuelle.',
     areaServed: {
       '@type': 'Country',
       name: 'Tunisia',
@@ -77,7 +77,6 @@ export function buildProfessionalServiceJsonLd() {
       'Systèmes de réservation et tableaux de bord',
       'SEO et visibilité Google',
       'Logo et identité visuelle',
-      'Montage vidéo et création de visuels',
     ],
   };
 

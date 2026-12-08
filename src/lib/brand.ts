@@ -2,7 +2,7 @@
 
 export const siteName = 'Cothéra Studio';
 export const siteDescription =
-  'Cothéra Studio — Studio digital en Tunisie : sites web, applications web et mobile, systèmes de réservation, SEO, identité visuelle et contenu sur mesure.';
+  'Cothéra Studio — Studio digital en Tunisie : sites web, applications web et mobile, systèmes de réservation, SEO et identité visuelle sur mesure.';
 
 export const brandVisual = {
   themeColor: '#090d12',
