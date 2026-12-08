@@ -1508,9 +1508,498 @@ body {
   gap: 1rem;
 }
 
+/* ==========================================================================
+   Phase 2: Cinematic Journey ("Descent into the Cothon")
+   GPU-only (transform + opacity). Flat Phase 1 fallback when data-motion="flat".
+   ========================================================================== */
+
+/* Scene 0: Preloader */
+.ct-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  background: var(--ct-midnight);
+  color: var(--ct-limestone);
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ct-preloader[data-exiting="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ct-preloader-skip {
+  position: absolute;
+  inset-block-start: 1.15rem;
+  inset-inline-end: 1.15rem;
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 123, 79, 0.45);
+  background: rgba(20, 35, 57, 0.85);
+  color: var(--ct-limestone);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ct-preloader-skip:hover,
+.ct-preloader-skip:focus-visible {
+  border-color: var(--ct-bronze-bright);
+  color: var(--ct-bronze-bright);
+}
+
+.ct-preloader-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+.ct-preloader-ring {
+  stroke-dasharray: 165;
+  stroke-dashoffset: 165;
+  animation: ct-ring-draw 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ct-preloader-island {
+  opacity: 0;
+  transform-origin: center;
+  animation: ct-fade-in 0.5s ease 0.45s forwards;
+}
+
+.ct-preloader-wordmark {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: ct-rise-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+}
+
+.ct-preloader-sub {
+  color: var(--ct-bronze-bright);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: ct-fade-in 0.55s ease 0.75s forwards;
+}
+
+@keyframes ct-ring-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ct-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ct-rise-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slow Grain Overlay & Subtle Punic Mosaic Pattern */
+.ct-grain-overlay {
+  position: fixed;
+  inset: -12%;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(232, 223, 203, 0.65) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+  animation: ct-grain-drift 9s steps(4) infinite;
+}
+
+@keyframes ct-grain-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-1.5%, 1%, 0);
+  }
+  50% {
+    transform: translate3d(1%, -1.5%, 0);
+  }
+  75% {
+    transform: translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ct-mosaic-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(30deg, rgba(168, 123, 79, 0.45) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(168, 123, 79, 0.45) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Desktop-only Custom Cursor */
+.ct-custom-cursor {
+  position: fixed;
+  top: -16px;
+  left: -16px;
+  z-index: 110;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ct-bronze-bright);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    width 0.22s ease,
+    height 0.22s ease,
+    border-color 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.ct-custom-cursor[data-hover="true"] {
+  width: 46px;
+  height: 46px;
+  top: -23px;
+  left: -23px;
+  border-color: var(--ct-limestone);
+  background: rgba(168, 123, 79, 0.14);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ct-custom-cursor {
+    display: none;
+  }
+}
+
+/* Scene Artwork Layers */
+.ct-scene-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ct-art-layer {
+  position: absolute;
+  inset: -4%;
+  will-change: transform;
+}
+
+.ct-scene-svg,
+.ct-scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ct-ship-drift-a {
+  animation: ct-ship-a 16s ease-in-out infinite alternate;
+}
+
+.ct-ship-drift-b {
+  animation: ct-ship-b 20s ease-in-out infinite alternate;
+}
+
+.ct-lantern-dot {
+  animation: ct-lantern-flicker 3.6s ease-in-out infinite;
+}
+
+.ct-lantern-delay-1 {
+  animation-delay: 1.1s;
+}
+
+.ct-lantern-delay-2 {
+  animation-delay: 2.2s;
+}
+
+@keyframes ct-ship-a {
+  from {
+    transform: translate3d(-12px, 0, 0);
+  }
+  to {
+    transform: translate3d(28px, -2px, 0);
+  }
+}
+
+@keyframes ct-ship-b {
+  from {
+    transform: translate3d(14px, 0, 0);
+  }
+  to {
+    transform: translate3d(-24px, 2px, 0);
+  }
+}
+
+[dir="rtl"] .ct-ship-drift-a {
+  animation-name: ct-ship-b;
+}
+
+[dir="rtl"] .ct-ship-drift-b {
+  animation-name: ct-ship-a;
+}
+
+@keyframes ct-lantern-flicker {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Descent Stage: Flat fallback vs Pinned Cinematic Stage */
+.ct-page[data-motion="flat"] .ct-descent-stage {
+  position: relative;
+}
+
+.ct-page[data-motion="flat"] .ct-stage-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.ct-page[data-motion="flat"] .ct-stage-hero .ct-hero {
+  position: relative;
+  z-index: 2;
+}
+
+.ct-page[data-motion="flat"] .ct-stage-hero .ct-hero-art {
+  opacity: 0.55;
+}
+
+.ct-page[data-motion="flat"] .ct-stage-gallery,
+.ct-page[data-motion="flat"] .ct-stage-cafe {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 7vw, 6.25rem);
+  border-block-start: 1px solid rgba(168, 123, 79, 0.18);
+}
+
+.ct-page[data-motion="flat"] .ct-ship-drift-a,
+.ct-page[data-motion="flat"] .ct-ship-drift-b,
+.ct-page[data-motion="flat"] .ct-lantern-dot {
+  animation: none;
+}
+
+.ct-page[data-motion="cinematic"] .ct-descent-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
+}
+
+.ct-page[data-motion="cinematic"] .ct-stage-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow-y: auto;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ct-page[data-motion="cinematic"] .ct-stage-layer[data-active="true"] {
+  pointer-events: auto;
+  z-index: 4;
+}
+
+.ct-page[data-motion="cinematic"] .ct-stage-hero .ct-hero {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-block: clamp(2rem, 5vh, 4rem);
+}
+
+.ct-arch-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ct-arch-caption {
+  position: relative;
+  z-index: 2;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Scene 3 Gallery Paintings + Hover Light-Sweep */
+.ct-gallery-wrap {
+  width: 100%;
+  padding-block: 1.5rem;
+}
+
+.ct-gallery-viewport {
+  overflow: hidden;
+}
+
+.ct-page[data-motion="cinematic"] .ct-gallery-rail {
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .ct-page[data-motion="cinematic"] .ct-gallery-rail {
+    width: 132%;
+  }
+}
+
+.ct-painting-card {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(168, 123, 79, 0.55);
+  box-shadow:
+    inset 0 0 0 6px rgba(14, 26, 43, 0.65),
+    0 20px 44px rgba(0, 0, 0, 0.42);
+}
+
+.ct-painting-card::after {
+  content: "";
+  position: absolute;
+  inset-block: -20%;
+  inset-inline-start: -65%;
+  width: 48%;
+  background: linear-gradient(90deg, transparent, rgba(232, 223, 203, 0.16), transparent);
+  transform: skewX(-18deg) translateX(0);
+  pointer-events: none;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ct-painting-card:hover::after,
+.ct-painting-card:focus-within::after {
+  transform: skewX(-18deg) translateX(460%);
+}
+
+.ct-painting-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.72;
+  transition: opacity 0.45s ease;
+}
+
+.ct-painting-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ct-painting-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scene 4 Café Painting Compact Fit inside Viewport */
+.ct-cafe-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ct-cafe-painting-frame {
+  position: relative;
+  z-index: 2;
+}
+
+.ct-mask-clip {
+  overflow: hidden;
+}
+
+.ct-page[data-motion="cinematic"] .ct-stage-cafe .ct-cafe-painting-frame {
+  padding-block: 1rem;
+}
+
+.ct-page[data-motion="cinematic"] .ct-stage-cafe .ct-section-head {
+  margin-block-end: 1rem;
+}
+
+.ct-page[data-motion="cinematic"] .ct-stage-cafe .ct-h2 {
+  font-size: clamp(1.65rem, 3.2vw, 2.6rem);
+}
+
+@media (max-width: 859px) {
+  .ct-page[data-motion="cinematic"] .ct-stage-cafe .ct-demo-stage {
+    padding: 0.85rem;
+  }
+  .ct-page[data-motion="cinematic"] .ct-stage-cafe .ct-demo-workbench {
+    gap: 0.9rem;
+  }
+  .ct-page[data-motion="cinematic"] .ct-stage-cafe .ct-demo-control-card {
+    padding: 0.85rem;
+    gap: 0.65rem;
+  }
+  .ct-page[data-motion="cinematic"] .ct-stage-cafe .ct-phone-frame {
+    padding: 0.55rem;
+  }
+  .ct-page[data-motion="cinematic"] .ct-stage-cafe .ct-phone-screen {
+    padding: 0.85rem;
+    gap: 0.6rem;
+  }
+}
+
+/* Scene 7 Night Harbour Return */
+.ct-section-why {
+  position: relative;
+  overflow: hidden;
+}
+
+.ct-night-harbour-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ct-why-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.ct-night-kicker {
+  margin-block-end: 1rem;
+}
+
+/* Legal Page Calm Entrance Transition */
+.ct-legal-page {
+  animation: ct-legal-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ct-legal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .ct-preloader,
+  .ct-grain-overlay,
+  .ct-custom-cursor,
+  .ct-arch-overlay {
+    display: none;
   }
   *,
   *::before,

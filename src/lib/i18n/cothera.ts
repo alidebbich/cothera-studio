@@ -54,6 +54,16 @@ export interface TranslationBundle {
     contact: string;
     whatsappCta: string;
   };
+  preloader: {
+    skip: string;
+    tagline: string;
+  };
+  cinema: {
+    scrollCue: string;
+    archLabel: string;
+    galleryTitle: string;
+    nightReturnEyebrow: string;
+  };
   whatsapp: {
     prefillMessage: string;
     floatingLabel: string;
@@ -287,6 +297,16 @@ export const translations: Record<Lang, TranslationBundle> = {
       faq: 'FAQ',
       contact: 'Contact',
       whatsappCta: 'WhatsApp',
+    },
+    preloader: {
+      skip: 'Passer l’intro',
+      tagline: 'Port circulaire · Carthage',
+    },
+    cinema: {
+      scrollCue: 'Faites défiler pour entrer dans le port',
+      archLabel: 'Passage vers l’îlot central',
+      galleryTitle: 'Galerie des trois quais',
+      nightReturnEyebrow: 'Sortie du port · Nuit sur le bassin',
     },
     whatsapp: {
       prefillMessage:
@@ -676,6 +696,16 @@ export const translations: Record<Lang, TranslationBundle> = {
       contact: 'Contact',
       whatsappCta: 'WhatsApp',
     },
+    preloader: {
+      skip: 'Skip intro',
+      tagline: 'Circular harbour · Carthage',
+    },
+    cinema: {
+      scrollCue: 'Scroll to enter the harbour',
+      archLabel: 'Archway to the central island',
+      galleryTitle: 'Gallery of the three quays',
+      nightReturnEyebrow: 'Leaving the harbour · Night over the basin',
+    },
     whatsapp: {
       prefillMessage: 'Hello Cothéra Studio, I would like to see a demo for my café or restaurant.',
       floatingLabel: 'Message on WhatsApp',
@@ -1053,6 +1083,16 @@ export const translations: Record<Lang, TranslationBundle> = {
       faq: 'الأسئلة',
       contact: 'تواصل',
       whatsappCta: 'واتساب',
+    },
+    preloader: {
+      skip: 'تخطي المقدمة',
+      tagline: 'الميناء الدائري · قرطاج',
+    },
+    cinema: {
+      scrollCue: 'مرّر للدخول إلى الميناء',
+      archLabel: 'بوابة الجزيرة الوسطى',
+      galleryTitle: 'رواق الأرصفة الثلاثة',
+      nightReturnEyebrow: 'الخروج من الميناء · ليل على الحوض',
     },
     whatsapp: {
       prefillMessage: 'مرحباً كوثيرا ستوديو، أرغب في الحصول على عرض تجريبي لمقهاي أو مطعمي.',
