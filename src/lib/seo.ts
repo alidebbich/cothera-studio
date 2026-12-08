@@ -54,8 +54,8 @@ export function buildPageMetadata({
 }
 
 /**
- * Generates Schema.org ProfessionalService JSON-LD containing ONLY real,
- * non-empty configuration fields (never invented prices, stats, or reviews).
+ * Generates Schema.org ProfessionalService JSON-LD for a general web design and
+ * development studio, containing only real, non-empty configuration fields.
  */
 export function buildProfessionalServiceJsonLd() {
   const payload: Record<string, unknown> = {
@@ -65,16 +65,19 @@ export function buildProfessionalServiceJsonLd() {
     name: siteName,
     url: CANONICAL_ORIGIN,
     description:
-      'Studio web indépendant en Tunisie spécialisé dans les sites vitrines, menus QR modifiables et tableaux de bord simples pour cafés et restaurants.',
+      'Studio indépendant de conception web et développement digital en Tunisie : sites web, boutiques en ligne, applications web et mobile, systèmes de réservation, SEO, identité visuelle et contenu.',
     areaServed: {
       '@type': 'Country',
       name: 'Tunisia',
     },
     availableLanguage: ['fr', 'en', 'ar'],
     serviceType: [
-      'Site vitrine pour café et restaurant',
-      'Menu QR modifiable',
-      'Tableau de bord simple',
+      'Sites web et boutiques en ligne',
+      'Applications web et mobile',
+      'Systèmes de réservation et tableaux de bord',
+      'SEO et visibilité Google',
+      'Logo et identité visuelle',
+      'Montage vidéo et création de visuels',
     ],
   };
 

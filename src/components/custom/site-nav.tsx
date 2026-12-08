@@ -51,7 +51,7 @@ export function SiteNav() {
   const translateLabel = (item: NavItem) => {
     if (item.href === '/#services') return t.nav.services;
     if (item.href === '/#demo') return t.nav.demo;
-    if (item.href === '/#pricing') return t.nav.pricing;
+    if (item.href === '/#quote') return t.nav.quote;
     if (item.href === '/#contact') return t.nav.contact;
     return item.label;
   };

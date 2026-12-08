@@ -1,6 +1,14 @@
 // @polsia:user-owned — Central configuration and placeholders for Cothéra Studio.
-// Empty strings mean "not provided yet": UI components MUST omit/hide those elements
-// rather than rendering placeholder text publicly.
+// Empty strings / false booleans mean "not provided or confirmed yet": UI components MUST hide
+// those elements rather than rendering placeholder text or unconfirmed promises publicly.
+
+export interface ExtraDemoConfig {
+  id: string;
+  badge: string;
+  title: string;
+  summary: string;
+  url?: string;
+}
 
 export const cotheraConfig = {
   /**
@@ -24,13 +32,23 @@ export const cotheraConfig = {
   /** [[DEMO_SCREENSHOT_OR_VIDEO]] — optional preview image/video path or URL. */
   demoMediaUrl: '',
 
-  /** [[PRONUNCIATION_AUDIO_URL]] — optional audio clip URL for the pronunciation chip. */
+  /** [[EXTRA_DEMOS]] — additional Concept / Demo slots appended to "Démos & concepts" when provided. */
+  extraDemos: [] as ExtraDemoConfig[],
+
+  /** [[PRONUNCIATION_AUDIO_URL]] — optional audio clip URL for the pronunciation mark. */
   pronunciationAudioUrl: '',
 
-  /** [[FOUNDER_NAME]] — founder name displayed in "Pourquoi Cothéra ?". */
+  /** [[FOUNDER_NAME]] — studio founder name. */
   founderName: 'Ali Debbich',
 
-  /** Package prices in DT (Tunisian Dinar). Hidden when empty. */
+  /**
+   * [[FIRST_PREVIEW_OFFER_CONFIRMED]] — Founder confirmation gate for the teaser promise:
+   * "Chaque projet reçoit un premier aperçu offert avant tout paiement."
+   * Keep false until explicitly confirmed before publishing.
+   */
+  firstPreviewOfferConfirmed: false,
+
+  /** Optional transparent package prices in DT (Tunisian Dinar). Hidden when empty. */
   prices: {
     /** [[PRICE_1]] */
     vitrine: '',

@@ -1,6 +1,6 @@
-// @polsia:user-owned — Cothéra Studio Editorial Architecture
-// Obsidian Harbour studio aesthetic: full-bleed atmospheric Cothon hero (no framed card),
-// normal editorial scrolling with restrained architectural lens zoom on scroll & hover.
+// @polsia:user-owned — Cothéra Studio Home
+// General digital studio positioning with Need Selector, 6 Harbour Crates,
+// interactive vertical demo showcase, Lenis inertia smooth scrolling, and unpinned camera zoom.
 'use client';
 
 import gsap from 'gsap';
@@ -10,6 +10,7 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Check,
+  ExternalLink,
   Mail,
   Menu,
   MessageCircle,
@@ -22,16 +23,16 @@ import { CotheraLogo } from '@/components/custom/cothera-logo';
 import {
   ArchwayTransitionLayer,
   CafePaintingBackdrop,
-  GalleryHallBackdrop,
   HeroCothonBackdrop,
   NightHarbourBackdrop,
-  PaintingCanvasArt,
 } from '@/components/custom/cothon-art';
 import { CothonPreloader } from '@/components/custom/cothon-preloader';
 import { CustomCursor } from '@/components/custom/custom-cursor';
 import { DemoMiniApp } from '@/components/custom/demo-mini-app';
 import { FaqAccordion } from '@/components/custom/faq-accordion';
+import { HarbourCrates } from '@/components/custom/harbour-crates';
 import { LangSwitcher } from '@/components/custom/lang-switcher';
+import { NeedSelector } from '@/components/custom/need-selector';
 import { PronunciationChip } from '@/components/custom/pronunciation-chip';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -41,7 +42,6 @@ import {
   buildTelHref,
   buildWhatsAppHref,
   cotheraConfig,
-  hasValue,
 } from '@/lib/cothera-config';
 import { useI18n } from '@/lib/i18n/context';
 
@@ -58,26 +58,21 @@ export function CotheraHome() {
   const lenisRef = React.useRef<Lenis | null>(null);
 
   const whatsappHref = buildWhatsAppHref(t.whatsapp.prefillMessage);
+  const quoteWaHref = buildWhatsAppHref(t.quote.whatsappPrefill);
   const telHref = buildTelHref();
   const mailtoHref = buildMailtoHref();
-
-  const packagePriceMap = {
-    vitrine: cotheraConfig.prices.vitrine,
-    menuQrAdmin: cotheraConfig.prices.menuQrAdmin,
-    complet: cotheraConfig.prices.complet,
-  } as const;
 
   const navLinks = [
     { href: '#services', label: t.nav.services },
     { href: '#demo', label: t.nav.demo },
     { href: '#process', label: t.nav.process },
-    { href: '#pricing', label: t.nav.pricing },
+    { href: '#quote', label: t.nav.quote },
     { href: '#why', label: t.nav.why },
     { href: '#faq', label: t.nav.faq },
     { href: '#contact', label: t.nav.contact },
   ];
 
-  // Track Hero visibility so the floating WhatsApp bar stays hidden until Hero scrolls away.
+  // Track Hero visibility so the floating WhatsApp icon stays hidden until Hero scrolls out.
   React.useEffect(() => {
     const heroEl = heroRef.current;
     if (!heroEl) return;
@@ -108,17 +103,18 @@ export function CotheraHome() {
     };
   }, []);
 
-  // Smooth scrolling (Lenis) + subtle unpinned architectural zoom reveals & parallax.
+  // Silky Lenis inertia wheel scrolling + palpable GSAP scroll zoom & staggered reveals.
   React.useEffect(() => {
     if (!motion.cinematic || !rootRef.current) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
-      easing: (x) => Math.min(1, 1.001 - 2 ** (-10 * x)),
+      lerp: 0.085,
+      wheelMultiplier: 1.05,
       smoothWheel: true,
       syncTouch: false,
     });
     lenisRef.current = lenis;
+    document.documentElement.classList.add('lenis', 'lenis-smooth');
 
     const onLenisScroll = () => ScrollTrigger.update();
     lenis.on('scroll', onLenisScroll);
@@ -130,34 +126,60 @@ export function CotheraHome() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      // 1) Restrained Hero backdrop zoom-depth on scroll (starts scaled to crop raw edge border cleanly)
+      // Hero subtle entrance stagger
+      gsap.from('.ct-hero-stagger', {
+        y: 18,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      // 1) Hero atmospheric harbour camera glide
       gsap.fromTo(
         '.ct-hero-visual .ct-scene-img, .ct-hero-visual .ct-scene-svg',
         { scale: 1.13 },
         {
-          scale: 1.24,
+          scale: 1.3,
           ease: 'none',
           scrollTrigger: {
             trigger: '#hero-anchor',
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.9,
+            scrub: 0.65,
           },
         },
       );
 
-      // 2) Architectural Gateway Lens: unpinned optical zoom into the Cothon archway
+      // 2) Architectural Cothon Gateway Lens: noticeable unpinned scroll zoom
       gsap.fromTo(
         '.ct-lens-frame .ct-art-layer',
-        { scale: 1.06 },
+        { scale: 1.02 },
         {
-          scale: 1.26,
+          scale: 1.45,
           ease: 'none',
           scrollTrigger: {
             trigger: '.ct-lens-section',
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.9,
+            scrub: 0.6,
+          },
+        },
+      );
+
+      gsap.fromTo(
+        '.ct-lens-caption-wrap',
+        { y: 20, opacity: 0.7 },
+        {
+          y: -16,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.ct-lens-section',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6,
           },
         },
       );
@@ -165,7 +187,7 @@ export function CotheraHome() {
       // 3) Night Harbour zoom-out reveal
       gsap.fromTo(
         '.ct-night-harbour-art .ct-art-layer',
-        { scale: 1.15 },
+        { scale: 1.26 },
         {
           scale: 1,
           ease: 'none',
@@ -173,40 +195,58 @@ export function CotheraHome() {
             trigger: '#why',
             start: 'top bottom',
             end: 'center center',
-            scrub: 0.9,
+            scrub: 0.7,
           },
         },
       );
 
-      // 4) Clean editorial block reveals
+      // 4) Section reveal choreography
       gsap.utils.toArray<HTMLElement>('.ct-reveal-block').forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 20, opacity: 0 },
+          { y: 26, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.72,
+            duration: 0.78,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: el,
-              start: 'top 88%',
+              start: 'top 90%',
               once: true,
             },
           },
         );
       });
+
+      // 5) Staggered Harbour Crates entrance
+      gsap.fromTo(
+        '.ct-crate-card',
+        { y: 22, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.07,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.ct-crates-grid',
+            start: 'top 86%',
+            once: true,
+          },
+        },
+      );
     }, rootRef);
 
-    // Subtle pointer parallax on the Hero Cothon visual plane
+    // Pointer parallax on Hero Cothon visual layer
     const parallaxLayers = Array.from(
       rootRef.current.querySelectorAll<HTMLElement>('.ct-hero-visual .ct-art-layer[data-parallax]'),
     );
     const layerXSetters = parallaxLayers.map((el) =>
-      gsap.quickTo(el, 'x', { duration: 0.8, ease: 'power3.out' }),
+      gsap.quickTo(el, 'x', { duration: 0.75, ease: 'power3.out' }),
     );
     const layerYSetters = parallaxLayers.map((el) =>
-      gsap.quickTo(el, 'y', { duration: 0.8, ease: 'power3.out' }),
+      gsap.quickTo(el, 'y', { duration: 0.75, ease: 'power3.out' }),
     );
 
     const onPointerMove = (event: PointerEvent) => {
@@ -214,9 +254,9 @@ export function CotheraHome() {
       const nx = event.clientX / window.innerWidth - 0.5;
       const ny = event.clientY / window.innerHeight - 0.5;
       parallaxLayers.forEach((layer, idx) => {
-        const depth = Number(layer.dataset.parallax || 0.2) * 20;
+        const depth = Number(layer.dataset.parallax || 0.2) * 24;
         layerXSetters[idx]?.(nx * depth);
-        layerYSetters[idx]?.(ny * depth * 0.45);
+        layerYSetters[idx]?.(ny * depth * 0.5);
       });
     };
 
@@ -230,13 +270,13 @@ export function CotheraHome() {
 
       if (href === '#top') {
         event.preventDefault();
-        lenisRef.current?.scrollTo(0, { duration: 0.9 });
+        lenisRef.current?.scrollTo(0, { duration: 1.05 });
         return;
       }
       const targetEl = document.querySelector<HTMLElement>(href);
       if (targetEl && lenisRef.current) {
         event.preventDefault();
-        lenisRef.current.scrollTo(targetEl, { offset: -68, duration: 0.95 });
+        lenisRef.current.scrollTo(targetEl, { offset: -64, duration: 1.1 });
       }
     };
 
@@ -245,6 +285,7 @@ export function CotheraHome() {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
     return () => {
+      document.documentElement.classList.remove('lenis', 'lenis-smooth');
       rootNode.removeEventListener('click', onRootClick);
       window.removeEventListener('pointermove', onPointerMove);
       ctx.revert();
@@ -343,11 +384,11 @@ export function CotheraHome() {
       </header>
 
       <main id="main-content">
-        {/* Seamless Obsidian Harbour Hero — atmospheric dissolved backdrop, crisp left editorial typography */}
+        {/* 1) Seamless Obsidian Harbour Hero */}
         <section ref={heroRef} id="hero-anchor" className="ct-hero" aria-label={t.brand.name}>
           <div className="ct-hero-inner">
             <div className="ct-hero-copy">
-              <div className="ct-hero-meta-row">
+              <div className="ct-hero-meta-row ct-hero-stagger">
                 <p className="ct-kicker">
                   <span className="ct-kicker-dot" aria-hidden="true" />
                   <span>{t.hero.eyebrow}</span>
@@ -355,13 +396,13 @@ export function CotheraHome() {
                 <PronunciationChip />
               </div>
 
-              <h1 id="hero-title" className="ct-hero-title">
+              <h1 id="hero-title" className="ct-hero-title ct-hero-stagger">
                 {t.hero.h1}
               </h1>
 
-              <p className="ct-hero-sub">{t.hero.sub}</p>
+              <p className="ct-hero-sub ct-hero-stagger">{t.hero.sub}</p>
 
-              <div className="ct-hero-actions">
+              <div className="ct-hero-actions ct-hero-stagger">
                 {whatsappHref ? (
                   <a
                     href={whatsappHref}
@@ -378,13 +419,13 @@ export function CotheraHome() {
                     <ArrowDownRight size={16} strokeWidth={2} aria-hidden="true" />
                   </a>
                 )}
-                <a href="#demo" className="ct-hero-secondary-link">
-                  <span>{t.hero.demoCta}</span>
+                <a href="#services" className="ct-hero-secondary-link">
+                  <span>{t.hero.servicesCta}</span>
                   <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
                 </a>
               </div>
 
-              <p className="ct-hero-note">
+              <p className="ct-hero-note ct-hero-stagger">
                 {motion.cinematic ? t.cinema.scrollCue : t.hero.harbourNote}
               </p>
             </div>
@@ -395,7 +436,10 @@ export function CotheraHome() {
           </div>
         </section>
 
-        {/* Dedicated Unpinned Architectural Lens Band (scroll zoom aperture into the Cothon) */}
+        {/* 2) "What do you need?" Interactive Need Selector directly after Hero */}
+        <NeedSelector />
+
+        {/* Cothon Gateway Zoom Lens (prominent unpinned scroll depth zoom) */}
         <section className="ct-lens-section" aria-hidden="true">
           <div className="ct-lens-frame">
             <ArchwayTransitionLayer />
@@ -405,48 +449,10 @@ export function CotheraHome() {
           </div>
         </section>
 
-        {/* Section 01: Services — 3 Architectural Plates with interactive hover-zoom */}
-        <section
-          className="ct-section ct-section-services"
-          id="services"
-          aria-labelledby="services-title"
-        >
-          <GalleryHallBackdrop />
-          <div className="ct-container ct-section-z ct-reveal-block">
-            <div className="ct-section-head">
-              <p className="ct-eyebrow">
-                <span className="ct-eyebrow-dot" aria-hidden="true" />
-                <span>{t.services.eyebrow}</span>
-              </p>
-              <h2 id="services-title" className="ct-h2">
-                {t.services.heading}
-              </h2>
-              <p className="ct-section-intro">{t.services.intro}</p>
-            </div>
+        {/* 3) Services as 6 Sealed Harbour Crates */}
+        <HarbourCrates />
 
-            <div className="ct-services-grid">
-              {t.services.items.map((service, idx) => (
-                <article key={service.quai} className="ct-service-card ct-painting-card">
-                  <div className="ct-painting-canvas" aria-hidden="true">
-                    <PaintingCanvasArt variant={(idx % 3) as 0 | 1 | 2} />
-                  </div>
-                  <div className="ct-painting-content">
-                    <div className="ct-service-top">
-                      <span className="ct-index-tag">{service.quai}</span>
-                      <span className="ct-index-num" aria-hidden="true">
-                        0{idx + 1}
-                      </span>
-                    </div>
-                    <h3 className="ct-h3">{service.title}</h3>
-                    <p className="ct-card-copy">{service.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Section 02: Interactive Café QR-Menu Demo */}
+        {/* 5) Proof Section: "Démos & concepts" */}
         <section className="ct-section ct-section-demo" id="demo" aria-labelledby="demo-title">
           <CafePaintingBackdrop />
           <div className="ct-container ct-section-z ct-reveal-block">
@@ -458,13 +464,42 @@ export function CotheraHome() {
               <h2 id="demo-title" className="ct-h2">
                 {t.demo.heading}
               </h2>
+              <p className="ct-section-intro">{t.demo.intro}</p>
+            </div>
+
+            <div className="ct-demo-badges-row">
+              <span className="ct-index-tag">{t.demo.badgeLiveDemo}</span>
+              <span className="ct-demo-example-badge">{t.demo.badgeVerticalExample}</span>
             </div>
 
             <DemoMiniApp />
+
+            {cotheraConfig.extraDemos.length > 0 ? (
+              <div className="ct-extra-demos-grid">
+                {cotheraConfig.extraDemos.map((item) => (
+                  <article key={item.id} className="ct-extra-demo-card">
+                    <span className="ct-index-tag">{item.badge}</span>
+                    <h3 className="ct-h3">{item.title}</h3>
+                    <p className="ct-card-copy">{item.summary}</p>
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ct-hero-secondary-link ct-extra-demo-link"
+                      >
+                        <span>{t.demo.externalButton}</span>
+                        <ExternalLink size={14} strokeWidth={1.8} aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+            ) : null}
           </div>
         </section>
 
-        {/* Section 03: Method — 3 Harbour Steps */}
+        {/* 6) Comment on travaille (3 steps) + Demander un devis */}
         <section className="ct-section" id="process" aria-labelledby="process-title">
           <div className="ct-container ct-reveal-block">
             <div className="ct-section-head">
@@ -491,77 +526,52 @@ export function CotheraHome() {
           </div>
         </section>
 
-        {/* Section 04: Packages — Three Docks */}
-        <section
-          className="ct-section ct-section-slate"
-          id="pricing"
-          aria-labelledby="pricing-title"
-        >
+        {/* Tailored Quote Block (replaces the 3 café price cards) */}
+        <section className="ct-section ct-section-slate" id="quote" aria-labelledby="quote-title">
           <div className="ct-container ct-reveal-block">
-            <div className="ct-section-head">
-              <p className="ct-eyebrow">
-                <span className="ct-eyebrow-dot" aria-hidden="true" />
-                <span>{t.pricing.eyebrow}</span>
-              </p>
-              <h2 id="pricing-title" className="ct-h2">
-                {t.pricing.heading}
-              </h2>
-              <p className="ct-section-intro">{t.pricing.intro}</p>
-            </div>
+            <div className="ct-quote-panel">
+              <div className="ct-quote-copy">
+                <p className="ct-eyebrow">
+                  <span className="ct-eyebrow-dot" aria-hidden="true" />
+                  <span>{t.quote.eyebrow}</span>
+                </p>
+                <h2 id="quote-title" className="ct-h2">
+                  {t.quote.heading}
+                </h2>
+                <p className="ct-section-intro">{t.quote.summary}</p>
 
-            <div className="ct-docks-track">
-              {t.pricing.packages.map((pkg) => {
-                const rawPrice = packagePriceMap[pkg.id];
-                const showPrice = hasValue(rawPrice);
-                return (
-                  <article
-                    key={pkg.id}
-                    className="ct-dock-card"
-                    data-recommended={pkg.recommended ? 'true' : 'false'}
+                <ul className="ct-quote-points">
+                  {t.quote.points.map((pt) => (
+                    <li key={pt}>
+                      <Check size={15} strokeWidth={2.2} aria-hidden="true" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="ct-quote-actions-card">
+                {quoteWaHref ? (
+                  <a
+                    href={quoteWaHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ct-btn-primary ct-quote-wa-btn"
                   >
-                    <div className="ct-dock-top">
-                      <span className="ct-index-tag">{pkg.dock}</span>
-                      {pkg.recommended ? (
-                        <span className="ct-recommended-badge">{t.pricing.recommendedTag}</span>
-                      ) : null}
-                    </div>
-
-                    <h3 className="ct-h3">{pkg.name}</h3>
-
-                    {showPrice ? (
-                      <p className="ct-dock-price">
-                        <span>{rawPrice}</span>{' '}
-                        <span className="ct-dock-currency">{t.pricing.currency}</span>
-                      </p>
-                    ) : null}
-
-                    <p className="ct-card-copy">{pkg.summary}</p>
-
-                    <ul className="ct-dock-features">
-                      {pkg.features.map((feat) => (
-                        <li key={feat}>
-                          <Check size={15} strokeWidth={2} aria-hidden="true" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                );
-              })}
+                    <MessageCircle size={16} strokeWidth={2} aria-hidden="true" />
+                    <span>{t.quote.whatsappCta}</span>
+                  </a>
+                ) : null}
+                <a href="#contact" className="ct-hero-secondary-link">
+                  <span>{t.quote.formCta}</span>
+                  <ArrowDownRight size={15} strokeWidth={1.8} aria-hidden="true" />
+                </a>
+              </div>
             </div>
-
-            {hasValue(cotheraConfig.prices.maintenance) ? (
-              <p className="ct-maintenance-line">
-                {t.pricing.maintenancePrefix}{' '}
-                <strong>
-                  {cotheraConfig.prices.maintenance} {t.pricing.maintenanceSuffix}
-                </strong>
-              </p>
-            ) : null}
           </div>
         </section>
 
-        {/* Section 05: Heritage & Ethos — Night Cothon + Pourquoi Cothéra ? */}
+        {/* 7) About / Why Cothéra — Cothon Harbour Metaphor */}
         <section className="ct-section ct-section-why" id="why" aria-labelledby="why-title">
           <div className="ct-night-banner">
             <NightHarbourBackdrop />
@@ -587,18 +597,13 @@ export function CotheraHome() {
 
               <div className="ct-why-body">
                 <p className="ct-why-story">{t.why.story}</p>
-                <p className="ct-why-studio">
-                  {t.why.locationLine}
-                  {hasValue(cotheraConfig.founderName)
-                    ? ` ${cotheraConfig.founderName} ${t.why.founderSuffix}`
-                    : ''}
-                </p>
+                <p className="ct-why-studio">{t.why.locationLine}</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Section 06: FAQ (6 concise items) */}
+        {/* 8) General Studio FAQ */}
         <section className="ct-section" id="faq" aria-labelledby="faq-title">
           <div className="ct-container ct-faq-container ct-reveal-block">
             <div className="ct-section-head">
@@ -616,7 +621,7 @@ export function CotheraHome() {
           </div>
         </section>
 
-        {/* Section 07: Contact — WhatsApp Primary, Phone, Email, Secondary Form */}
+        {/* Contact — WhatsApp Primary + Phone, Email, Secondary Inquiry Form */}
         <section
           className="ct-section ct-section-slate ct-section-contact"
           id="contact"

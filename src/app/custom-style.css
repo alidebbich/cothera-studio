@@ -127,7 +127,6 @@
    ========================================================================== */
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -137,6 +136,15 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
 }
 
 .ct-page {
@@ -635,7 +643,8 @@ html[lang="ar"] .ct-h3 {
 }
 
 /* Tailored compact architectural CTA button (NO giant pill) */
-.ct-btn-primary {
+.ct-btn-primary,
+.ct-btn-bronze {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -657,7 +666,8 @@ html[lang="ar"] .ct-h3 {
     transform 0.18s ease;
 }
 
-.ct-btn-primary:hover {
+.ct-btn-primary:hover,
+.ct-btn-bronze:hover {
   background: var(--sun);
   border-color: var(--sun);
   transform: translateY(-1px);
@@ -763,7 +773,87 @@ html[lang="ar"] .ct-h3 {
 }
 
 /* ==========================================================================
-   Dedicated Unpinned Architectural Lens Band (Tasteful Scroll Zoom)
+   "What do you need?" Interactive Selector
+   ========================================================================== */
+.ct-section-need {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background: var(--paper-elevated);
+}
+
+.ct-need-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 2.75rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .ct-need-layout {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  }
+}
+
+.ct-need-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ct-need-chip {
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 3px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background 0.18s ease;
+}
+
+.ct-need-chip:hover,
+.ct-need-chip:focus-visible {
+  border-color: var(--copper);
+  color: var(--ink);
+}
+
+.ct-need-chip[data-active="true"] {
+  border-color: var(--copper);
+  background: rgba(200, 152, 94, 0.16);
+  color: var(--sun);
+  font-weight: 600;
+}
+
+.ct-need-panel {
+  margin-block-start: 1.1rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  border-inline-start: 2px solid var(--copper);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.ct-need-tailored {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.96rem;
+  line-height: 1.58;
+}
+
+/* ==========================================================================
+   Dedicated Unpinned Architectural Lens Band (Prominent Scroll Zoom)
    ========================================================================== */
 .ct-lens-section {
   position: relative;
@@ -773,7 +863,7 @@ html[lang="ar"] .ct-h3 {
 
 .ct-lens-frame {
   position: relative;
-  height: clamp(190px, 26vw, 310px);
+  height: clamp(260px, 44vh, 450px);
   overflow: hidden;
   display: flex;
   align-items: flex-end;
@@ -786,21 +876,21 @@ html[lang="ar"] .ct-h3 {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(9, 13, 18, 0.75) 0%,
-    rgba(9, 13, 18, 0.18) 50%,
-    rgba(9, 13, 18, 0.88) 100%
+    rgba(9, 13, 18, 0.78) 0%,
+    rgba(9, 13, 18, 0.08) 46%,
+    rgba(9, 13, 18, 0.86) 100%
   );
 }
 
 .ct-lens-caption-wrap {
   position: relative;
   z-index: 2;
-  padding-block: 1.15rem;
+  padding-block: 1.35rem;
 }
 
 .ct-lens-label {
   display: inline-block;
-  color: var(--ink-muted);
+  color: var(--sand);
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -811,6 +901,7 @@ html[lang="ar"] .ct-h3 {
    Scene Canvas Backdrops (Galleries / Demo / Night)
    ========================================================================== */
 .ct-scene-art,
+.ct-arch-overlay,
 .ct-gallery-art,
 .ct-cafe-art,
 .ct-night-harbour-art {
@@ -869,7 +960,7 @@ html[lang="ar"] .ct-h3 {
 }
 
 /* ==========================================================================
-   Editorial Tags & Services Plates (Interactive Hover-Zoom)
+   Six "Harbour Crates" Services Grid & Interactive Proof Badges
    ========================================================================== */
 .ct-index-tag {
   display: inline-flex;
@@ -885,32 +976,36 @@ html[lang="ar"] .ct-h3 {
   text-transform: uppercase;
 }
 
-.ct-services-grid {
+.ct-crates-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.1rem;
+  gap: 1rem;
+  align-items: start;
 }
 
 @media (min-width: 768px) {
-  .ct-services-grid {
+  .ct-crates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .ct-crates-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-.ct-service-card {
+.ct-crate-card {
   position: relative;
   overflow: hidden;
-  padding: 1.5rem;
   border: 1px solid var(--hairline);
   border-radius: 4px;
-  background: rgba(12, 18, 26, 0.9);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  background: rgba(12, 18, 26, 0.92);
   transition: border-color 0.25s ease;
 }
 
-.ct-service-card:hover {
+.ct-crate-card:hover,
+.ct-crate-card[data-open="true"] {
   border-color: var(--hairline-bronze);
 }
 
@@ -918,16 +1013,17 @@ html[lang="ar"] .ct-h3 {
   position: absolute;
   inset: 0;
   z-index: 0;
-  opacity: 0.26;
+  opacity: 0.2;
   transform: scale(1);
   transition:
     transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.45s ease;
 }
 
-.ct-painting-card:hover .ct-painting-canvas {
+.ct-painting-card:hover .ct-painting-canvas,
+.ct-crate-card[data-open="true"] .ct-painting-canvas {
   transform: scale(1.08);
-  opacity: 0.44;
+  opacity: 0.34;
 }
 
 .ct-painting-svg {
@@ -936,24 +1032,176 @@ html[lang="ar"] .ct-h3 {
   display: block;
 }
 
-.ct-painting-content {
+.ct-crate-inner {
   position: relative;
   z-index: 1;
-  width: 100%;
 }
 
-.ct-service-top {
+.ct-crate-trigger {
+  width: 100%;
+  padding: 1.35rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ct-crate-trigger:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: -2px;
+}
+
+.ct-crate-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-block-end: 1.15rem;
+  margin-block-end: 0.95rem;
 }
 
-.ct-index-num {
-  font-size: 0.76rem;
+.ct-crate-state-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 2px;
+  border: 1px solid var(--hairline);
+  color: var(--copper);
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+}
+
+.ct-crate-card[data-open="true"] .ct-crate-state-icon {
+  transform: rotate(45deg);
+  border-color: var(--copper);
+}
+
+.ct-crate-details {
+  border-block-start: 1px solid var(--hairline);
+}
+
+.ct-crate-details-inner {
+  padding: 1rem 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.ct-crate-bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ct-crate-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ct-crate-bullets svg {
+  margin-block-start: 0.22rem;
+  color: var(--copper);
+  flex-shrink: 0;
+}
+
+.ct-crate-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  width: fit-content;
+  padding: 0.42rem 0.78rem;
+  border-radius: 3px;
+  border: 1px solid var(--hairline-bronze);
+  background: rgba(200, 152, 94, 0.12);
+  color: var(--sun);
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+
+.ct-crate-wa-link:hover {
+  background: rgba(200, 152, 94, 0.24);
+}
+
+.ct-crates-footer-row {
+  margin-block-start: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ct-crates-other-line {
+  margin: 0;
   color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.ct-preview-teaser {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 2px solid var(--copper);
+  background: rgba(200, 152, 94, 0.08);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.ct-demo-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-block-end: 1rem;
+}
+
+.ct-demo-example-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 2px;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(237, 230, 216, 0.06);
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ct-extra-demos-grid {
+  margin-block-start: 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .ct-extra-demos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ct-extra-demo-card {
+  padding: 1.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  background: rgba(12, 18, 26, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
 }
 
 /* ==========================================================================
@@ -1281,81 +1529,28 @@ html[lang="ar"] .ct-h3 {
   font-weight: 500;
 }
 
-.ct-docks-track {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-block-end: 0.75rem;
-  -webkit-overflow-scrolling: touch;
-}
-
-@media (min-width: 900px) {
-  .ct-docks-track {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow-x: visible;
-    padding-block-end: 0;
-  }
-}
-
-.ct-dock-card {
-  flex: 0 0 84%;
-  scroll-snap-align: start;
-  padding: 1.65rem;
+/* ==========================================================================
+   Demander un devis (Custom Quote Panel)
+   ========================================================================== */
+.ct-quote-panel {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
   border-radius: 4px;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-bronze);
   background: var(--paper);
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem 2.5rem;
+  align-items: center;
 }
 
-@media (min-width: 900px) {
-  .ct-dock-card {
-    flex: initial;
+@media (min-width: 880px) {
+  .ct-quote-panel {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   }
 }
 
-.ct-dock-card[data-recommended="true"] {
-  border: 1px solid var(--copper);
-  background: #101721;
-}
-
-.ct-dock-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-
-.ct-recommended-badge {
-  padding: 0.18rem 0.55rem;
-  border-radius: 2px;
-  background: var(--copper);
-  color: #090d12;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.ct-dock-price {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 500;
-  color: var(--sun);
-  line-height: 1.1;
-}
-
-.ct-dock-currency {
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.ct-dock-features {
-  margin: 0.35rem 0 0;
+.ct-quote-points {
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
   display: flex;
@@ -1363,24 +1558,33 @@ html[lang="ar"] .ct-h3 {
   gap: 0.55rem;
 }
 
-.ct-dock-features li {
+.ct-quote-points li {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
   color: var(--ink);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
 }
 
-.ct-dock-features svg {
+.ct-quote-points svg {
   margin-block-start: 0.24rem;
   color: var(--copper);
   flex-shrink: 0;
 }
 
-.ct-maintenance-line {
-  margin: 1.4rem 0 0;
-  color: var(--ink-muted);
-  font-size: 0.95rem;
+.ct-quote-actions-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  background: var(--paper-elevated);
+}
+
+.ct-quote-wa-btn {
+  width: 100%;
 }
 
 /* ==========================================================================

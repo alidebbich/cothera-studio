@@ -10,6 +10,22 @@ export interface LegalClause {
   body: string;
 }
 
+export interface NeedOption {
+  id: 'website' | 'app' | 'seo' | 'branding' | 'booking' | 'video' | 'other';
+  label: string;
+  tailoredLine: string;
+  whatsappPrefill: string;
+}
+
+export interface HarbourCrate {
+  id: string;
+  crateTag: string;
+  title: string;
+  summary: string;
+  bullets: string[];
+  whatsappPrefill: string;
+}
+
 export interface TranslationBundle {
   lang: Lang;
   dir: 'ltr' | 'rtl';
@@ -48,7 +64,7 @@ export interface TranslationBundle {
     services: string;
     demo: string;
     process: string;
-    pricing: string;
+    quote: string;
     why: string;
     faq: string;
     contact: string;
@@ -61,7 +77,6 @@ export interface TranslationBundle {
   cinema: {
     scrollCue: string;
     archLabel: string;
-    galleryTitle: string;
     nightReturnEyebrow: string;
   };
   whatsapp: {
@@ -74,23 +89,35 @@ export interface TranslationBundle {
     eyebrow: string;
     h1: string;
     sub: string;
-    demoCta: string;
+    servicesCta: string;
     contactFallbackCta: string;
     harbourNote: string;
   };
-  services: {
+  needSelector: {
+    eyebrow: string;
+    heading: string;
+    ctaButton: string;
+    items: NeedOption[];
+  };
+  crates: {
     eyebrow: string;
     heading: string;
     intro: string;
-    items: Array<{
-      quai: string;
-      title: string;
-      description: string;
-    }>;
+    openAction: string;
+    closeAction: string;
+    crateWhatsappCta: string;
+    otherIdeaLine: string;
+    otherIdeaCta: string;
+    otherIdeaPrefill: string;
+    firstPreviewTeaser: string;
+    items: HarbourCrate[];
   };
   demo: {
     eyebrow: string;
     heading: string;
+    intro: string;
+    badgeLiveDemo: string;
+    badgeVerticalExample: string;
     caption: string;
     externalButton: string;
     mediaAlt: string;
@@ -119,29 +146,20 @@ export interface TranslationBundle {
     }>;
     paymentLine: string;
   };
-  pricing: {
+  quote: {
     eyebrow: string;
     heading: string;
-    intro: string;
-    recommendedTag: string;
-    currency: string;
-    maintenancePrefix: string;
-    maintenanceSuffix: string;
-    packages: Array<{
-      id: 'vitrine' | 'menuQrAdmin' | 'complet';
-      dock: string;
-      name: string;
-      summary: string;
-      features: string[];
-      recommended?: boolean;
-    }>;
+    summary: string;
+    points: string[];
+    whatsappCta: string;
+    whatsappPrefill: string;
+    formCta: string;
   };
   why: {
     eyebrow: string;
     heading: string;
     story: string;
     locationLine: string;
-    founderSuffix: string;
   };
   faq: {
     eyebrow: string;
@@ -254,20 +272,20 @@ export const translations: Record<Lang, TranslationBundle> = {
     lang: 'fr',
     dir: 'ltr',
     meta: {
-      homeTitle: 'Cothéra Studio — Sites et menus QR pour cafés et restaurants en Tunisie',
+      homeTitle: 'Cothéra Studio — Studio de conception web et développement digital en Tunisie',
       homeDescription:
-        'Un site et un menu QR pour votre café ou restaurant en Tunisie. Modifiez vos prix, vos photos et vos plats en une minute depuis votre téléphone. Démo gratuite avant tout paiement.',
+        'Sites, applications web et mobile, réservation en ligne, SEO, identité visuelle et contenu vidéo : tout ce qu’il faut pour faire exister votre projet en ligne.',
       privacyTitle: 'Politique de confidentialité',
       privacyDescription:
         'Comment Cothéra Studio collecte et traite les demandes envoyées depuis le formulaire de contact, conformément à la loi tunisienne 2004-63.',
       termsTitle: 'Conditions générales de service',
       termsDescription:
-        'Conditions générales encadrant la conception de sites vitrines, menus QR et tableaux de bord par Cothéra Studio.',
+        'Conditions générales encadrant la conception de sites, d’applications, de SEO et de supports visuels par Cothéra Studio.',
       legalNoticeTitle: 'Mentions légales',
       legalNoticeDescription: 'Informations légales et hébergement du site Cothéra Studio.',
       faqTitle: 'Questions fréquentes',
       faqDescription:
-        'Réponses claires sur la démo gratuite, le menu QR modifiable et la mise en ligne pour cafés et restaurants en Tunisie.',
+        'Réponses claires sur les délais, devis sur mesure, applications, maintenance, paiement par étapes et révisions.',
     },
     a11y: {
       skipToContent: 'Aller au contenu principal',
@@ -290,10 +308,10 @@ export const translations: Record<Lang, TranslationBundle> = {
     },
     nav: {
       services: 'Services',
-      demo: 'Démo',
-      process: 'Parcours',
-      pricing: 'Formules',
-      why: 'Pourquoi Cothéra',
+      demo: 'Démos & concepts',
+      process: 'Comment on travaille',
+      quote: 'Devis',
+      why: 'Le studio',
       faq: 'FAQ',
       contact: 'Contact',
       whatsappCta: 'WhatsApp',
@@ -303,223 +321,332 @@ export const translations: Record<Lang, TranslationBundle> = {
       tagline: 'Port circulaire · Carthage',
     },
     cinema: {
-      scrollCue: 'Faites défiler pour entrer dans le port',
-      archLabel: 'Passage vers l’îlot central',
-      galleryTitle: 'Galerie des trois quais',
+      scrollCue: 'Défiler pour entrer dans le port',
+      archLabel: 'Passage vers l’atelier du port',
       nightReturnEyebrow: 'Sortie du port · Nuit sur le bassin',
     },
     whatsapp: {
-      prefillMessage:
-        'Bonjour Cothéra Studio, je souhaite voir une démo pour mon café ou restaurant.',
+      prefillMessage: 'Bonjour Cothéra Studio, j’ai un projet digital à vous présenter.',
       floatingLabel: 'Écrire sur WhatsApp',
       heroCta: 'Écrire sur WhatsApp',
       contactCta: 'Écrire sur WhatsApp',
     },
     hero: {
-      eyebrow: 'Port numérique · Tunisie',
-      h1: 'Un site et un menu QR pour votre café ou restaurant.',
-      sub: 'Modifiez vos prix, vos photos et vos plats vous-même, en une minute, depuis votre téléphone. Démo gratuite avant tout paiement.',
-      demoCta: 'Voir la démo',
-      contactFallbackCta: 'Demander une démo',
-      harbourNote: 'Conçu pour être consulté et géré depuis votre téléphone',
+      eyebrow: 'COTHÉRA STUDIO · TUNISIE',
+      h1: 'Chaque projet digital trouve son port.',
+      sub: 'Sites, applications, SEO, identité visuelle : tout ce qu’il faut pour faire exister votre projet en ligne, conçu et livré rapidement.',
+      servicesCta: 'Voir ce qu’on fait',
+      contactFallbackCta: 'Demander un devis',
+      harbourNote: 'Pour entreprises, startups, marques et agences',
     },
-    services: {
-      eyebrow: 'À quai',
-      heading: 'Trois livrables clairs pour votre établissement.',
-      intro:
-        'Chaque projet rassemble l’essentiel pour attirer vos clients et garder la main sur votre carte sans dépendre d’un prestataire.',
+    needSelector: {
+      eyebrow: 'Orientation directe',
+      heading: 'De quoi avez-vous besoin ?',
+      ctaButton: 'En discuter sur WhatsApp',
       items: [
         {
-          quai: 'Quai 1',
-          title: 'Site vitrine',
-          description:
-            'Une page rapide à l’image de votre café ou restaurant, avec horaires, localisation, photos et accès direct à votre carte.',
+          id: 'website',
+          label: 'Site web',
+          tailoredLine:
+            'Site vitrine, page de conversion ou boutique rapide : conçu sur mesure et prêt pour mobile et Google.',
+          whatsappPrefill: 'Bonjour Cothéra Studio, j’ai besoin d’un site web pour mon activité.',
         },
         {
-          quai: 'Quai 2',
-          title: 'Menu QR modifiable',
-          description:
-            'Un menu scannable à table qui s’ouvre instantanément sur téléphone, sans application à télécharger ni PDF illisible.',
+          id: 'app',
+          label: 'Application',
+          tailoredLine:
+            'Application web ou mobile sur mesure, espace client ou outil interne pensé pour vos utilisateurs.',
+          whatsappPrefill: 'Bonjour Cothéra Studio, j’ai un projet d’application web ou mobile.',
         },
         {
-          quai: 'Quai 3',
-          title: 'Tableau de bord simple',
-          description:
-            'Un espace privé pensé pour le mobile pour ajuster un prix, masquer un plat épuisé ou changer une photo en quelques secondes.',
+          id: 'seo',
+          label: 'SEO',
+          tailoredLine:
+            'Visibilité Google locale et nationale : structure technique propre, fiches Google et pages optimisées.',
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, je souhaite améliorer mon SEO et ma visibilité sur Google.',
+        },
+        {
+          id: 'branding',
+          label: 'Logo & identité',
+          tailoredLine:
+            'Un logo mémorable, une direction typographique et une palette cohérente prête pour le web et les réseaux.',
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, je cherche un logo et une identité visuelle pour ma marque.',
+        },
+        {
+          id: 'booking',
+          label: 'Réservation en ligne',
+          tailoredLine:
+            'Prise de rendez-vous, réservations et tableau de bord simple pour gérer votre activité depuis votre téléphone.',
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, je veux mettre en place un système de réservation en ligne.',
+        },
+        {
+          id: 'video',
+          label: 'Montage vidéo',
+          tailoredLine:
+            'Reels, vidéos courtes, habillage et visuels nets pour capter l’attention sur Instagram et les réseaux.',
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, j’ai besoin de montage vidéo et de visuels pour mon contenu.',
+        },
+        {
+          id: 'other',
+          label: 'Autre idée',
+          tailoredLine:
+            'Automatisation, correction d’un site existant ou projet spécifique : expliquez votre besoin en quelques mots.',
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, j’ai une autre idée ou un besoin digital sur mesure.',
+        },
+      ],
+    },
+    crates: {
+      eyebrow: 'Ce que nous construisons',
+      heading: 'Six caisses de quai, un studio complet.',
+      intro:
+        'Sites web, applications, réservation, SEO, identité visuelle et contenu : sélectionnez une caisse pour voir ce qui est livré.',
+      openAction: 'Ouvrir',
+      closeAction: 'Fermer',
+      crateWhatsappCta: 'En parler sur WhatsApp',
+      otherIdeaLine: 'Autre idée ? Racontez-la nous.',
+      otherIdeaCta: 'Décrire mon besoin sur WhatsApp',
+      otherIdeaPrefill:
+        'Bonjour Cothéra Studio, j’ai une autre idée de projet digital à vous raconter.',
+      firstPreviewTeaser: 'Chaque projet reçoit un premier aperçu offert avant tout paiement.',
+      items: [
+        {
+          id: 'websites',
+          crateTag: 'Caisse 01',
+          title: 'Sites & boutiques en ligne',
+          summary: 'Des sites rapides et clairs pour présenter votre activité ou vendre en ligne.',
+          bullets: [
+            'Site vitrine, page de lancement ou boutique e-commerce légère',
+            'Adaptation mobile soignée et temps de chargement rapides',
+            'Connexion directe vers WhatsApp, formulaires ou prise de contact',
+            'Reprise, refonte ou correction de site existant',
+          ],
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, je veux en savoir plus sur la création de sites & boutiques en ligne.',
+        },
+        {
+          id: 'apps',
+          crateTag: 'Caisse 02',
+          title: 'Applications web & mobile',
+          summary: 'Des outils sur mesure, plateformes métier et applications iOS / Android.',
+          bullets: [
+            'Applications web interactives (React / Next.js) et interfaces d’administration',
+            'Applications mobiles pensées pour un usage fluide au quotidien',
+            'Authentification, bases de données et connexions API sur mesure',
+            'Débuggage, optimisation et ajout de fonctionnalités sur produit existant',
+          ],
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, je souhaite discuter d’une application web ou mobile.',
+        },
+        {
+          id: 'booking',
+          crateTag: 'Caisse 03',
+          title: 'Systèmes de réservation & tableaux de bord',
+          summary: 'Centralisez vos créneaux, commandes ou menus depuis votre téléphone.',
+          bullets: [
+            'Calendrier de rendez-vous ou réservation en ligne sans friction',
+            'Tableau de bord privé pour modifier prix, stocks ou horaires en un clic',
+            'Alertes automatiques par email ou suivi structuré des demandes',
+            'Interface pensée pour être gérée sans compétence technique',
+          ],
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, je m’intéresse aux systèmes de réservation et tableaux de bord.',
+        },
+        {
+          id: 'seo',
+          crateTag: 'Caisse 04',
+          title: 'SEO & visibilité Google',
+          summary: 'Aidez vos clients à vous trouver sur Google et Google Maps.',
+          bullets: [
+            'Optimisation de votre fiche Google Business Profile',
+            'Structure HTML, balises méta, données structurées et performance technique',
+            'SEO local ciblé sur votre secteur et votre zone en Tunisie ou ailleurs',
+            'Correction des blocages qui freinent l’indexation du site',
+          ],
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, je voudrais améliorer mon SEO et ma visibilité Google.',
+        },
+        {
+          id: 'branding',
+          crateTag: 'Caisse 05',
+          title: 'Logo & identité visuelle',
+          summary: 'Une image nette, reconnaissable et cohérente sur tous vos supports.',
+          bullets: [
+            'Création de logotype original et déclinaisons (clair, sombre, icône)',
+            'Choix des couleurs et typographies adaptées à votre positionnement',
+            'Kit visuel prêt pour Instagram, votre site et vos présentations',
+            'Fichiers sources vectoriels propres prêts à l’usage',
+          ],
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, j’ai besoin d’un logo et d’une identité visuelle.',
+        },
+        {
+          id: 'content',
+          crateTag: 'Caisse 06',
+          title: 'Montage & contenu (vidéo, visuels)',
+          summary: 'Des vidéos dynamiques et visuels propres pour nourrir votre présence.',
+          bullets: [
+            'Montage de vidéos courtes pour Instagram Reels, TikTok ou YouTube',
+            'Titrage, rythme, transitions propres et habillage à vos couleurs',
+            'Retouche photo et création de visuels cohérents pour votre flux',
+            'Formats prêts à publier pour campagnes ou lancement d’offre',
+          ],
+          whatsappPrefill:
+            'Bonjour Cothéra Studio, je souhaite discuter de montage vidéo et de création de visuels.',
         },
       ],
     },
     demo: {
-      eyebrow: 'Dans l’atelier',
-      heading: 'Testez la mise à jour d’un tarif en direct.',
+      eyebrow: 'Démos & concepts',
+      heading: 'Démos & concepts en direct.',
+      intro:
+        'Testez un exemple concret issu de notre atelier. Ce module montre un cas d’usage complet — nous adaptons la même rigueur à chaque métier.',
+      badgeLiveDemo: 'Démo interactive',
+      badgeVerticalExample: 'Exemple : restaurant / café',
       caption:
-        'Exemple de site réalisé avec notre système. Votre version sera à l’image de votre établissement.',
+        'Concept fonctionnel réalisé avec notre système. D’autres secteurs et types d’outils sont conçus sur mesure selon votre projet.',
       externalButton: 'Ouvrir la démo complète',
-      mediaAlt: 'Aperçu visuel du système de site et menu QR pour café et restaurant',
-      adminTitle: 'Votre téléphone · Gestion rapide',
+      mediaAlt: 'Aperçu visuel de la démo interactive Cothéra Studio',
+      adminTitle: 'Interface téléphone · Exemple de gestion en direct',
       adminHint:
-        'Changez le tarif ou l’état ci-dessous : le menu client se met à jour tout de suite.',
+        'Modifiez le prix ou le statut ci-dessous : l’aperçu client réagit instantanément.',
       itemLabelCaption: 'Article',
       itemExampleName: 'Exemple',
       itemNoteCaption: 'Description',
-      itemDefaultNote: 'Plat ou boisson modifiable à tout moment depuis votre téléphone.',
-      priceInputLabel: 'Prix (DT)',
+      itemDefaultNote: 'Élément modifiable en temps réel depuis votre propre tableau de bord.',
+      priceInputLabel: 'Tarif test (DT)',
       currency: 'DT',
-      availabilityLabel: 'Disponibilité sur le menu',
+      availabilityLabel: 'Statut en ligne',
       availableText: 'Disponible',
-      soldOutText: 'Épuisé aujourd’hui',
-      previewHeader: 'Aperçu menu QR client',
-      previewCafeName: 'Votre établissement',
-      previewQrHint: 'Vue client après scan du QR code',
+      soldOutText: 'Indisponible aujourd’hui',
+      previewHeader: 'Aperçu QR / Mobile',
+      previewCafeName: 'Exemple : restaurant / café',
+      previewQrHint: 'Rendu client instantané après mise à jour',
     },
     process: {
-      eyebrow: 'Traversée en trois temps',
-      heading: 'Du premier message à la mise en ligne, sans complication.',
+      eyebrow: 'Comment on travaille',
+      heading: 'Un parcours direct du premier message à la livraison.',
       steps: [
         {
           number: '01',
           title: 'Accostage',
-          description: 'Accostage : on discute 10 minutes.',
+          description:
+            'On échange 15 minutes sur votre objectif, vos besoins précis et vos priorités.',
         },
         {
           number: '02',
-          title: 'Chargement',
-          description: 'Chargement : vous recevez une démo à votre nom.',
+          title: 'Construction',
+          description:
+            'Conception et développement avec aperçus concrets pendant l’avancement du projet.',
         },
         {
           number: '03',
-          title: 'Appareillage',
+          title: 'Livraison',
           description:
-            'Appareillage : vous validez, on met en ligne et on vous montre comment modifier.',
+            'Mise en ligne propre, prise en main expliquée clairement et suivi selon vos besoins.',
         },
       ],
-      paymentLine: 'Paiement en deux étapes : acompte, puis solde à la livraison.',
+      paymentLine: 'Paiement par étapes : acompte au démarrage, solde à la livraison.',
     },
-    pricing: {
-      eyebrow: 'Les trois quais',
-      heading: 'Choisissez la formule adaptée à votre établissement.',
-      intro:
-        'Vous recevez d’abord une démo gratuite à votre nom. Le règlement ne démarre qu’après validation.',
-      recommendedTag: 'Recommandé',
-      currency: 'DT',
-      maintenancePrefix: 'Option maintenance & mises à jour :',
-      maintenanceSuffix: 'DT/mois',
-      packages: [
-        {
-          id: 'vitrine',
-          dock: 'Quai 1',
-          name: 'Vitrine',
-          summary: 'Pour présenter votre établissement clairement sur mobile et Google.',
-          features: [
-            'Site vitrine responsive aux couleurs de votre lieu',
-            'Horaires, adresse, itinéraire et bouton WhatsApp',
-            'Formulaire ou accès contact direct',
-          ],
-        },
-        {
-          id: 'menuQrAdmin',
-          dock: 'Quai 2',
-          name: 'Menu QR + Admin',
-          recommended: true,
-          summary: 'Pour piloter votre carte et vos prix vous-même au quotidien.',
-          features: [
-            'Tout le contenu du quai Vitrine',
-            'Menu QR rapide optimisé pour téléphone',
-            'Tableau de bord simple pour prix, plats et photos',
-          ],
-        },
-        {
-          id: 'complet',
-          dock: 'Quai 3',
-          name: 'Complet',
-          summary: 'Pour combiner site, menu QR et visibilité locale complète.',
-          features: [
-            'Tout le contenu du quai Menu QR + Admin',
-            'Optimisation fiche Google Business Profile',
-            'SEO local structuré pour votre ville et quartier',
-          ],
-        },
+    quote: {
+      eyebrow: 'Budget sur mesure',
+      heading: 'Demander un devis',
+      summary:
+        'Un site vitrine, une application ou une refonte complète n’ont pas le même périmètre. Chaque devis est chiffré selon ce dont vous avez réellement besoin — rien de superflu.',
+      points: [
+        'Réponse claire sur le délai, le périmètre et les livrables',
+        'Adapté aux PME, indépendants, startups et agences partenaires',
+        'Sans engagement avant validation écrite du devis',
       ],
+      whatsappCta: 'Demander un devis sur WhatsApp',
+      whatsappPrefill: 'Bonjour Cothéra Studio, je souhaite demander un devis pour mon projet.',
+      formCta: 'Ou remplir le formulaire',
     },
     why: {
       eyebrow: 'Pourquoi Cothéra ?',
-      heading: 'Un port d’attache pensé pour les lieux d’accueil.',
+      heading: 'Un port d’attache pour vos projets.',
       story:
-        'Le Cothon était le port artificiel de Carthage, bâti autour d’un bassin circulaire avec une île au centre. C’est l’image du studio : un port d’attache qui accueille votre projet et vous livre vite ce dont vous avez besoin.',
+        'Le Cothon était le port artificiel de Carthage, bâti autour d’un bassin circulaire et d’une île centrale. Un port d’attache pour vos projets : on les accueille, on les construit, on les livre vite.',
       locationLine: 'Studio web indépendant, basé en Tunisie.',
-      founderSuffix: 'conçoit chaque site lui-même.',
     },
     faq: {
       eyebrow: 'Questions fréquentes',
-      heading: 'Réponses directes avant de commencer.',
-      intro: 'Tout ce qu’il faut savoir sur la démo gratuite, le menu QR et le suivi.',
+      heading: 'Réponses directes avant de démarrer.',
+      intro: 'Délais, devis, applications, maintenance, paiement et révisions en clair.',
       items: [
         {
-          id: 'free-demo',
-          question: 'Comment fonctionne la démo gratuite avant paiement ?',
+          id: 'timeline',
+          question: 'Quels sont vos délais habituels de réalisation ?',
           answer:
-            'Après un échange de 10 minutes sur votre établissement et votre carte, nous préparons une première version fonctionnelle à votre nom. Vous la testez sur votre téléphone avant de décider de poursuivre.',
+            'Tout dépend de l’ampleur : une identité visuelle ou une landing page rapide demande quelques jours, un site complet ou système de réservation demande généralement une à trois semaines, et une application sur mesure est planifiée par jalons clairs dès le départ.',
         },
         {
-          id: 'mobile-edit',
-          question: 'Puis-je changer mes prix et mes plats seul depuis mon téléphone ?',
+          id: 'quote',
+          question: 'Comment fonctionne la demande de devis ?',
           answer:
-            'Oui. Le tableau de bord est conçu pour un usage sur smartphone : vous modifiez un prix, masquez un plat indisponible ou mettez à jour une photo en moins d’une minute, sans compétence technique.',
+            'Vous nous expliquez votre objectif sur WhatsApp ou via le formulaire. Nous cadrons les fonctionnalités utiles ensemble et vous recevez une proposition claire avec périmètre, délai et tarif avant de vous engager.',
         },
         {
-          id: 'qr-speed',
-          question: 'Pourquoi un menu QR web plutôt qu’un fichier PDF ?',
+          id: 'apps',
+          question: 'Faites-vous aussi des applications web, mobiles ou du code sur mesure ?',
           answer:
-            'Un PDF oblige vos clients à zoomer et reste figé dès qu’un tarif change. Le menu web s’adapte à chaque écran, charge vite sur réseau mobile et reflète immédiatement vos modifications.',
-        },
-        {
-          id: 'payment-steps',
-          question: 'Comment se déroule le paiement ?',
-          answer:
-            'Une fois la démo validée, le paiement se fait en deux étapes : un acompte au lancement du projet, puis le solde à la livraison au moment de la mise en ligne.',
-        },
-        {
-          id: 'handover',
-          question: 'Est-ce que vous nous montrez comment utiliser l’outil ?',
-          answer:
-            'Oui. À l’étape Appareillage, nous mettons le site en ligne et nous vous montrons concrètement comment modifier vos plats, tarifs et photos depuis votre téléphone.',
+            'Oui. Au-delà des sites vitrines et e-commerce, le studio conçoit et corrige des applications React/Next.js, des espaces clients, des tableaux de bord, des APIs et des applications mobiles adaptées à votre activité.',
         },
         {
           id: 'maintenance',
-          question: 'Que se passe-t-il après la mise en ligne ?',
+          question: 'Proposez-vous de la maintenance après la mise en ligne ?',
           answer:
-            'Vous restez autonome pour vos modifications quotidiennes. Si vous souhaitez un suivi technique continu, des ajustements réguliers ou l’assistance d’hébergement, l’option de maintenance mensuelle est disponible.',
+            'Oui. Nous pouvons assurer le suivi technique, les mises à jour de sécurité, l’hébergement ou l’ajout de nouvelles sections et contenus selon vos besoins, ponctuellement ou via un suivi régulier.',
+        },
+        {
+          id: 'payment',
+          question: 'Comment s’organise le paiement ?',
+          answer:
+            'Le règlement se fait par étapes : un acompte à la validation du devis pour lancer le travail, puis le solde final au moment de la livraison et de la mise en ligne.',
+        },
+        {
+          id: 'revisions',
+          question: 'Les révisions et ajustements sont-ils inclus ?',
+          answer:
+            'Oui. Chaque phase de conception prévoit des échanges et retours afin d’ajuster le design, les textes ou les détails techniques avant la validation finale et le déploiement.',
         },
       ],
-      pageCtaTitle: 'Prêt à voir une démo à votre nom ?',
+      pageCtaTitle: 'Un projet à chiffrer ou débloquer ?',
       pageCtaButton: 'Nous contacter',
     },
     contact: {
       eyebrow: 'Accoster au studio',
-      heading: 'Parlons de votre café ou restaurant.',
+      heading: 'Parlons de votre projet.',
       intro:
-        'Le plus rapide est de nous écrire sur WhatsApp pour recevoir une démo à votre nom. Vous pouvez aussi utiliser le formulaire secondaire ci-contre.',
+        'Le plus direct est de nous écrire sur WhatsApp avec votre idée ou votre lien existant. Le formulaire ci-contre reste disponible si vous préférez un échange par email.',
       primaryChannelLabel: 'Canal principal · Réponse rapide',
       phoneLabel: 'Téléphone',
       emailLabel: 'Email',
       formHeading: 'Demande écrite (secondaire)',
-      formSub: 'Décrivez votre établissement et ce dont vous avez besoin.',
+      formSub: 'Décrivez votre besoin, votre activité ou votre délai souhaité.',
       fields: {
-        name: 'Nom et établissement',
+        name: 'Nom ou entreprise',
         email: 'Email de réponse',
-        projectType: 'Formule souhaitée',
-        projectTypePlaceholder: 'Choisir une formule',
+        projectType: 'Type de besoin',
+        projectTypePlaceholder: 'Choisir un domaine',
         phoneOrBudget: 'Téléphone / WhatsApp',
         phoneOrBudgetOptional: 'Optionnel',
-        phoneOrBudgetHint: 'Indiquez votre numéro si vous préférez être recontacté par message.',
+        phoneOrBudgetHint: 'Indiquez votre numéro si vous préférez une réponse sur WhatsApp.',
         message: 'Votre projet en quelques lignes',
       },
       projectTypes: {
-        vitrine: 'Vitrine',
-        menu_qr_admin: 'Menu QR + Admin',
-        complet: 'Complet (Site + Menu QR + Google)',
-        maintenance: 'Maintenance mensuelle',
-        other: 'Autre / à définir ensemble',
+        website: 'Site web ou boutique en ligne',
+        app: 'Application web ou mobile',
+        booking_dashboard: 'Système de réservation / tableau de bord',
+        seo: 'SEO & visibilité Google',
+        branding_logo: 'Logo & identité visuelle',
+        video_content: 'Montage vidéo & contenu',
+        maintenance: 'Maintenance / correction technique',
+        other: 'Autre idée / projet mixte',
       },
       submitLabel: 'Envoyer la demande',
       submittingLabel: 'Envoi en cours…',
@@ -533,17 +660,17 @@ export const translations: Record<Lang, TranslationBundle> = {
       toastError:
         'Impossible d’envoyer le formulaire pour le moment. Réessayez ou écrivez sur WhatsApp.',
       errors: {
-        name_min: 'Indiquez votre nom ou celui de votre établissement (2 caractères minimum).',
+        name_min: 'Indiquez votre nom ou celui de votre structure (2 caractères minimum).',
         name_max: 'Maximum 120 caractères.',
         email_invalid: 'Saisissez une adresse email valide.',
-        project_type_required: 'Choisissez une formule ou « Autre / à définir ensemble ».',
+        project_type_required: 'Choisissez un domaine ou « Autre idée / projet mixte ».',
         budget_max: 'Maximum 120 caractères.',
         message_min: 'Décrivez votre besoin en quelques mots (10 caractères minimum).',
         message_max: 'Maximum 5 000 caractères.',
       },
     },
     footer: {
-      tagline: 'Sites vitrines et menus QR modifiables pour cafés et restaurants.',
+      tagline: 'Studio digital : sites, applications, SEO, identité visuelle et contenu.',
       location: 'Tunisie',
       legalLinks: {
         privacy: 'Politique de confidentialité',
@@ -565,11 +692,11 @@ export const translations: Record<Lang, TranslationBundle> = {
         clauses: [
           {
             title: '1. Données collectées',
-            body: 'Le formulaire de contact recueille uniquement votre nom, votre adresse email de réponse, la formule souhaitée, un numéro ou une précision facultative, ainsi que le contenu de votre message.',
+            body: 'Le formulaire de contact recueille uniquement votre nom ou structure, votre adresse email de réponse, le type de besoin choisi, un numéro ou une précision facultative, ainsi que le contenu de votre message.',
           },
           {
             title: '2. Finalité du traitement',
-            body: 'Ces données servent exclusivement à préparer une démonstration, répondre à votre demande de renseignements ou établir un devis pour votre établissement. Elles ne sont ni vendues ni cédées à des tiers.',
+            body: 'Ces données servent exclusivement à analyser votre demande, répondre à vos questions ou préparer un devis pour votre projet digital. Elles ne sont ni vendues ni cédées à des tiers.',
           },
           {
             title: '3. Conservation et hébergement',
@@ -585,7 +712,7 @@ export const translations: Record<Lang, TranslationBundle> = {
         eyebrow: 'Cothéra Studio · Conditions',
         title: 'Conditions générales de service',
         harbourWord:
-          'Parole de port : chaque étape et chaque paiement sont validés clairement à l’avance.',
+          'Parole de port : chaque étape, livrable et paiement est validé clairement à l’avance.',
         labels: {
           delivery: 'Délai indicatif de livraison',
           revisions: 'Révisions incluses',
@@ -594,31 +721,31 @@ export const translations: Record<Lang, TranslationBundle> = {
         clauses: [
           {
             title: '1. Objet des prestations',
-            body: 'Cothéra Studio conçoit des sites vitrines, des menus QR modifiables, des tableaux de bord simples et des prestations de visibilité locale destinés aux cafés, restaurants et établissements de proximité.',
+            body: 'Cothéra Studio assure la conception, le développement et la maintenance de solutions digitales sur mesure : sites web, boutiques en ligne, applications web et mobile, systèmes de réservation, optimisation SEO, identité visuelle et contenu média.',
           },
           {
-            title: '2. Démonstration et devis',
-            body: 'Une première démonstration personnalisée peut être présentée gratuitement avant tout engagement. Toute prestation payante fait l’objet d’un périmètre écrit et d’un devis validé par le client.',
+            title: '2. Cadrage et devis',
+            body: 'Chaque projet débute par un échange de cadrage aboutissant à un devis ou périmètre écrit précisant les livrables et délais. Aucune prestation payante n’est engagée sans validation préalable du client.',
           },
           {
             title: '3. Modalités de paiement',
-            body: 'Le règlement s’effectue en deux étapes : un acompte à la validation de la commande, puis le solde à la livraison lors de la mise en ligne.',
+            body: 'Sauf mention contraire sur le devis, le règlement s’effectue par étapes : un acompte à la validation de la commande, puis le solde à la livraison.',
           },
           {
-            title: '4. Livraison, retours et transfert de propriété',
-            body: 'Le studio livre le site et forme le client à la modification de son menu. La propriété des livrables réalisés pour le client est transférée intégralement après paiement complet du solde.',
+            title: '4. Livraison, révisions et transfert de propriété',
+            body: 'Le studio intègre les révisions prévues au périmètre avant la mise en ligne ou remise des fichiers finaux. La propriété intellectuelle des livrables spécifiques créés pour le client est transférée intégralement après paiement complet du solde.',
           },
           {
             title: '5. Hébergement et maintenance',
-            body: 'L’hébergement et la maintenance mensuelle font l’objet d’une formule ou d’un accord séparé précisant les mises à jour techniques et le support inclus.',
+            body: 'L’hébergement, les noms de domaine et la maintenance évolutive font l’objet d’une prestation dédiée précisant les interventions et niveaux de support convenus.',
           },
           {
             title: '6. Responsabilités du client',
-            body: 'Le client garantit disposer des droits sur les textes, logos, tarifs et photographies qu’il fournit et reste responsable de l’exactitude des prix et mentions affichés sur son menu.',
+            body: 'Le client garantit disposer des droits sur les textes, marques, données, médias et éléments fournis et reste responsable de la conformité légale et commerciale des contenus publiés.',
           },
           {
             title: '7. Limitation de responsabilité et résiliation',
-            body: 'La responsabilité du studio est limitée au montant des sommes effectivement perçues pour la prestation concernée. Chacune des parties peut mettre fin à un accompagnement récurrent selon le préavis convenu au devis.',
+            body: 'La responsabilité du studio est limitée au montant des sommes effectivement perçues pour la prestation concernée. Tout accompagnement récurrent peut être résilié selon le préavis indiqué au devis.',
           },
         ],
       },
@@ -642,7 +769,7 @@ export const translations: Record<Lang, TranslationBundle> = {
         },
         intellectualPropertyTitle: '3. Propriété intellectuelle',
         intellectualPropertyBody:
-          'L’ensemble des textes, illustrations, marques et éléments graphiques présentés sur ce site appartient à Cothéra Studio, sauf mention contraire. Toute reproduction sans autorisation écrite est interdite.',
+          'L’ensemble des textes, illustrations, marques, codes et éléments graphiques présentés sur ce site appartient à Cothéra Studio, sauf mention contraire. Toute reproduction sans autorisation écrite est interdite.',
       },
     },
   },
@@ -651,21 +778,20 @@ export const translations: Record<Lang, TranslationBundle> = {
     lang: 'en',
     dir: 'ltr',
     meta: {
-      homeTitle:
-        'Cothéra Studio — Websites and editable QR menus for cafés & restaurants in Tunisia',
+      homeTitle: 'Cothéra Studio — Web Design & Digital Development Studio in Tunisia',
       homeDescription:
-        'A website and editable QR menu for your café or restaurant in Tunisia. Update prices, photos, and dishes yourself in one minute from your phone. Free demo before any payment.',
+        'Websites, web and mobile apps, booking systems, SEO, brand identity, and video content: everything your digital project needs to exist online, built and delivered fast.',
       privacyTitle: 'Privacy Policy',
       privacyDescription:
         'How Cothéra Studio collects and processes contact inquiries under Tunisian Organic Law 2004-63.',
       termsTitle: 'Terms of Service',
       termsDescription:
-        'Terms governing website, QR menu, and simple dashboard services provided by Cothéra Studio.',
+        'General terms governing websites, apps, SEO, design, and custom development by Cothéra Studio.',
       legalNoticeTitle: 'Legal Notice',
       legalNoticeDescription: 'Legal publisher and hosting information for Cothéra Studio.',
       faqTitle: 'Frequently Asked Questions',
       faqDescription:
-        'Clear answers about the free demo, phone-editable QR menu, and launch process.',
+        'Clear answers on delivery timelines, custom quotes, web and mobile apps, maintenance, payment stages, and revisions.',
     },
     a11y: {
       skipToContent: 'Skip to main content',
@@ -688,10 +814,10 @@ export const translations: Record<Lang, TranslationBundle> = {
     },
     nav: {
       services: 'Services',
-      demo: 'Live demo',
-      process: 'Process',
-      pricing: 'Packages',
-      why: 'Why Cothéra',
+      demo: 'Demos & concepts',
+      process: 'How we work',
+      quote: 'Quote',
+      why: 'Studio',
       faq: 'FAQ',
       contact: 'Contact',
       whatsappCta: 'WhatsApp',
@@ -702,217 +828,326 @@ export const translations: Record<Lang, TranslationBundle> = {
     },
     cinema: {
       scrollCue: 'Scroll to enter the harbour',
-      archLabel: 'Archway to the central island',
-      galleryTitle: 'Gallery of the three quays',
+      archLabel: 'Gateway into the workshop',
       nightReturnEyebrow: 'Leaving the harbour · Night over the basin',
     },
     whatsapp: {
-      prefillMessage: 'Hello Cothéra Studio, I would like to see a demo for my café or restaurant.',
+      prefillMessage: 'Hello Cothéra Studio, I have a digital project to discuss.',
       floatingLabel: 'Message on WhatsApp',
       heroCta: 'Message on WhatsApp',
       contactCta: 'Message on WhatsApp',
     },
     hero: {
-      eyebrow: 'Digital harbour · Tunisia',
-      h1: 'A website and QR menu for your café or restaurant.',
-      sub: 'Edit your prices, photos, and dishes yourself in one minute from your phone. Free demo before any payment.',
-      demoCta: 'View the demo',
-      contactFallbackCta: 'Request a demo',
-      harbourNote: 'Built to be opened and updated straight from your phone',
+      eyebrow: 'COTHÉRA STUDIO · TUNISIA',
+      h1: 'Every digital project finds its harbour.',
+      sub: 'Websites, apps, SEO, brand identity: everything needed to establish your project online, crafted and shipped fast.',
+      servicesCta: 'See what we build',
+      contactFallbackCta: 'Request a quote',
+      harbourNote: 'Built for local businesses, startups, brands, and agencies',
     },
-    services: {
-      eyebrow: 'At the dock',
-      heading: 'Three clear deliverables for your venue.',
-      intro:
-        'Every build brings together what brings guests through your door and lets you update your menu without waiting on a developer.',
+    needSelector: {
+      eyebrow: 'Direct routing',
+      heading: 'What do you need?',
+      ctaButton: 'Discuss on WhatsApp',
       items: [
         {
-          quai: 'Quay 1',
-          title: 'Showcase website',
-          description:
-            'A fast mobile page shaped around your café or restaurant, with opening hours, map location, photos, and direct menu access.',
+          id: 'website',
+          label: 'Website',
+          tailoredLine:
+            'Fast marketing site, landing page, or online store shaped for mobile conversion and search.',
+          whatsappPrefill: 'Hello Cothéra Studio, I need a website for my business.',
         },
         {
-          quai: 'Quay 2',
-          title: 'Editable QR menu',
-          description:
-            'A table-ready menu that opens instantly in any phone browser—no app download and no pinching a blurry PDF.',
+          id: 'app',
+          label: 'Application',
+          tailoredLine:
+            'Custom web or mobile application, client portal, or internal tool engineered for real users.',
+          whatsappPrefill: 'Hello Cothéra Studio, I am looking to build a web or mobile app.',
         },
         {
-          quai: 'Quay 3',
-          title: 'Simple dashboard',
-          description:
-            'A clean private phone interface to adjust a price, hide a sold-out dish, or swap a photo in seconds.',
+          id: 'seo',
+          label: 'SEO',
+          tailoredLine:
+            'Clean technical structure, Google Business setup, and search optimization so customers find you first.',
+          whatsappPrefill:
+            'Hello Cothéra Studio, I want to improve my SEO and Google search visibility.',
+        },
+        {
+          id: 'branding',
+          label: 'Logo & identity',
+          tailoredLine:
+            'Distinctive logo, color system, and typography ready for your website, social channels, and print.',
+          whatsappPrefill: 'Hello Cothéra Studio, I need a logo and brand identity.',
+        },
+        {
+          id: 'booking',
+          label: 'Online booking',
+          tailoredLine:
+            'Booking flows and phone-friendly dashboards to manage slots, requests, or menus in seconds.',
+          whatsappPrefill:
+            'Hello Cothéra Studio, I need an online booking system or management dashboard.',
+        },
+        {
+          id: 'video',
+          label: 'Video editing',
+          tailoredLine:
+            'Sharp short-form cuts, Reels, captions, and cohesive social visuals built to hold attention.',
+          whatsappPrefill: 'Hello Cothéra Studio, I need video editing and visual content.',
+        },
+        {
+          id: 'other',
+          label: 'Other idea',
+          tailoredLine:
+            'Fixing a broken build, custom integrations, or a unique product: tell us what needs solving.',
+          whatsappPrefill:
+            'Hello Cothéra Studio, I have another digital idea or custom fix in mind.',
+        },
+      ],
+    },
+    crates: {
+      eyebrow: 'Studio capabilities',
+      heading: 'Six harbour crates. One digital studio.',
+      intro:
+        'Websites, apps, booking dashboards, SEO, branding, and content: open any crate to inspect what is delivered.',
+      openAction: 'Open',
+      closeAction: 'Close',
+      crateWhatsappCta: 'Discuss on WhatsApp',
+      otherIdeaLine: 'Have another idea? Tell us about it.',
+      otherIdeaCta: 'Pitch your idea on WhatsApp',
+      otherIdeaPrefill: 'Hello Cothéra Studio, I have another project idea to tell you about.',
+      firstPreviewTeaser:
+        'Every project receives a complimentary first preview before any payment.',
+      items: [
+        {
+          id: 'websites',
+          crateTag: 'Crate 01',
+          title: 'Websites & online stores',
+          summary: 'Fast, clear websites built to present your work or sell online.',
+          bullets: [
+            'Company showcase sites, launch pages, or lightweight online stores',
+            'Mobile-first speed and clean responsive structure',
+            'Direct WhatsApp routing, lead capture forms, and analytics hooks',
+            'Redesigns or technical rescues of existing slow websites',
+          ],
+          whatsappPrefill:
+            'Hello Cothéra Studio, I want to talk about building a website or online store.',
+        },
+        {
+          id: 'apps',
+          crateTag: 'Crate 02',
+          title: 'Web & mobile applications',
+          summary: 'Custom React/Next.js apps, portals, and mobile software.',
+          bullets: [
+            'Interactive web applications, portals, and custom admin tools',
+            'Mobile apps engineered for smooth everyday performance',
+            'Authentication, structured databases, and API integrations',
+            'Bug fixing, performance tuning, and feature expansion',
+          ],
+          whatsappPrefill: 'Hello Cothéra Studio, I want to discuss a web or mobile application.',
+        },
+        {
+          id: 'booking',
+          crateTag: 'Crate 03',
+          title: 'Booking systems & dashboards',
+          summary: 'Manage appointments, slots, menus, or inventory straight from your phone.',
+          bullets: [
+            'Frictionless appointment or table booking workflows',
+            'Simple private dashboard to update prices, hours, or items live',
+            'Automated email alerts and organized inquiry logging',
+            'Built for business owners—no developer required after launch',
+          ],
+          whatsappPrefill:
+            'Hello Cothéra Studio, I am interested in a booking system or custom dashboard.',
+        },
+        {
+          id: 'seo',
+          crateTag: 'Crate 04',
+          title: 'SEO & Google visibility',
+          summary: 'Get discovered on Google Search and local Maps.',
+          bullets: [
+            'Google Business Profile setup and local search structuring',
+            'Clean semantic markup, metadata, sitemaps, and Schema JSON-LD',
+            'Technical speed fixes and crawlability improvements',
+            'Clear search structure built around real customer queries',
+          ],
+          whatsappPrefill:
+            'Hello Cothéra Studio, I would like to improve my SEO and Google ranking.',
+        },
+        {
+          id: 'branding',
+          crateTag: 'Crate 05',
+          title: 'Logo & visual identity',
+          summary: 'Sharp, memorable branding tailored across web and social platforms.',
+          bullets: [
+            'Original logo mark with dark, light, and icon variations',
+            'Cohesive color palette and typography pairing',
+            'Social profile kit ready for Instagram and launch visuals',
+            'Clean vector master files delivered ready for print and digital',
+          ],
+          whatsappPrefill: 'Hello Cothéra Studio, I need a logo and visual identity system.',
+        },
+        {
+          id: 'content',
+          crateTag: 'Crate 06',
+          title: 'Editing & content (video, visuals)',
+          summary: 'Clean video cuts and social visuals crafted to fit your brand.',
+          bullets: [
+            'Short-form video editing for Instagram Reels, TikTok, and YouTube',
+            'Motion titles, clean pacing, color polish, and branded framing',
+            'Product image retouching and cohesive feed graphics',
+            'Exported ready to publish across your social channels',
+          ],
+          whatsappPrefill:
+            'Hello Cothéra Studio, I need video editing or visual content production.',
         },
       ],
     },
     demo: {
-      eyebrow: 'Inside the workshop',
-      heading: 'Try updating a menu price live.',
-      caption: 'Example of a site built with our system. Your version will reflect your own venue.',
+      eyebrow: 'Proof & concepts',
+      heading: 'Demos & concepts',
+      intro:
+        'Test a working interactive example straight from our workshop. Hospitality is just one vertical we build—every system is adapted to your own business.',
+      badgeLiveDemo: 'Interactive demo',
+      badgeVerticalExample: 'Example: restaurant / café',
+      caption:
+        'Working system concept built by our studio. Additional demos across different industries can be plugged in here.',
       externalButton: 'Open full live demo',
-      mediaAlt: 'Visual preview of the café and restaurant website and QR menu system',
-      adminTitle: 'Your phone · Quick editor',
-      adminHint: 'Change the price or status below and watch the guest QR menu update live.',
+      mediaAlt: 'Visual preview of the Cothéra Studio interactive concept',
+      adminTitle: 'Phone editor · Live control example',
+      adminHint: 'Change the price or stock status below and watch the guest preview update live.',
       itemLabelCaption: 'Item',
       itemExampleName: 'Example',
       itemNoteCaption: 'Description',
-      itemDefaultNote: 'Dish or drink editable anytime straight from your phone.',
-      priceInputLabel: 'Price (DT)',
+      itemDefaultNote: 'Editable item updated in real time from your phone dashboard.',
+      priceInputLabel: 'Test price (DT)',
       currency: 'DT',
-      availabilityLabel: 'Menu availability',
+      availabilityLabel: 'Live availability',
       availableText: 'Available',
       soldOutText: 'Sold out today',
-      previewHeader: 'Guest QR menu preview',
-      previewCafeName: 'Your venue',
-      previewQrHint: 'Guest view after scanning the table QR code',
+      previewHeader: 'Mobile / QR preview',
+      previewCafeName: 'Example: restaurant / café',
+      previewQrHint: 'Instant public view after live edit',
     },
     process: {
-      eyebrow: 'Three-step crossing',
-      heading: 'From first message to launch, kept straightforward.',
+      eyebrow: 'How we work',
+      heading: 'From first message to live launch without friction.',
       steps: [
         {
           number: '01',
           title: 'Docking',
-          description: 'Docking: we talk for 10 minutes.',
+          description:
+            'A focused 15-minute conversation to lock scope, priorities, and target launch.',
         },
         {
           number: '02',
-          title: 'Loading',
-          description: 'Loading: you receive a demo in your venue’s name.',
+          title: 'Build',
+          description: 'Design and development with clickable progress checkpoints along the way.',
         },
         {
           number: '03',
-          title: 'Setting sail',
-          description: 'Setting sail: you approve, we launch online, and we show you how to edit.',
+          title: 'Launch',
+          description:
+            'Production deployment, straightforward walkthrough, and optional ongoing support.',
         },
       ],
-      paymentLine: 'Two-step payment: deposit at kickoff, balance on delivery.',
+      paymentLine: 'Milestone payment: deposit at kickoff, balance on final delivery.',
     },
-    pricing: {
-      eyebrow: 'Three docks',
-      heading: 'Choose the package that fits your venue.',
-      intro: 'You receive a free demo in your name first. Payment only starts once you approve.',
-      recommendedTag: 'Recommended',
-      currency: 'DT',
-      maintenancePrefix: 'Optional maintenance & updates:',
-      maintenanceSuffix: 'DT/month',
-      packages: [
-        {
-          id: 'vitrine',
-          dock: 'Quay 1',
-          name: 'Vitrine',
-          summary: 'Present your café or restaurant clearly on mobile and search.',
-          features: [
-            'Responsive showcase site tailored to your brand',
-            'Hours, address, directions, and WhatsApp button',
-            'Direct contact path and inquiry form',
-          ],
-        },
-        {
-          id: 'menuQrAdmin',
-          dock: 'Quay 2',
-          name: 'Menu QR + Admin',
-          recommended: true,
-          summary: 'Manage your menu items, photos, and prices yourself every day.',
-          features: [
-            'Everything included in Vitrine',
-            'Fast mobile-first QR menu',
-            'Simple phone dashboard for prices, dishes, and photos',
-          ],
-        },
-        {
-          id: 'complet',
-          dock: 'Quay 3',
-          name: 'Complet',
-          summary: 'Combine website, QR menu, and full local search visibility.',
-          features: [
-            'Everything included in Menu QR + Admin',
-            'Google Business Profile optimization',
-            'Structured local SEO for your city and neighborhood',
-          ],
-        },
+    quote: {
+      eyebrow: 'Tailored scope',
+      heading: 'Request a quote',
+      summary:
+        'A sharp marketing site, an application, or a full visual rebrand each require a different build. Pricing follows real scope—no bloated retainers.',
+      points: [
+        'Clear breakdown of timeline, deliverables, and total budget',
+        'Suited to small businesses, startups, founders, and agencies',
+        'Zero obligation before you sign off on the written quote',
       ],
+      whatsappCta: 'Request a quote on WhatsApp',
+      whatsappPrefill: 'Hello Cothéra Studio, I would like to request a quote for my project.',
+      formCta: 'Or use the contact form',
     },
     why: {
       eyebrow: 'Why Cothéra?',
-      heading: 'A home harbour built for hospitality businesses.',
+      heading: 'A home harbour for your digital projects.',
       story:
-        'The Cothon was the artificial harbour of ancient Carthage, built around a circular basin with an island at its center. It is the studio’s image: a home port that welcomes your project and delivers what you need fast.',
+        'The Cothon was the artificial harbour of ancient Carthage, built with a circular basin and central island. A home port for your projects: we welcome them in, build them cleanly, and deliver them fast.',
       locationLine: 'Independent web studio based in Tunisia.',
-      founderSuffix: 'designs and builds every site personally.',
     },
     faq: {
       eyebrow: 'Frequently asked questions',
-      heading: 'Clear answers before we get started.',
-      intro: 'Everything you need to know about the free demo, QR menu, and handover.',
+      heading: 'Straight answers before we start.',
+      intro:
+        'Everything to know about timelines, quotes, apps, maintenance, payment, and revisions.',
       items: [
         {
-          id: 'free-demo',
-          question: 'How does the free demo before payment work?',
+          id: 'timeline',
+          question: 'How fast can a project be delivered?',
           answer:
-            'After a 10-minute chat about your café or restaurant and your menu, we build a working preview under your venue’s name. You test it on your phone before deciding to move forward.',
+            'Timelines match project size: a visual identity or focused landing page typically ships in a few days, a full website or booking dashboard in one to three weeks, and custom applications follow a milestone schedule agreed upfront.',
         },
         {
-          id: 'mobile-edit',
-          question: 'Can I update prices and dishes myself from my phone?',
+          id: 'quote',
+          question: 'How does requesting a quote work?',
           answer:
-            'Yes. The dashboard is built for mobile use: change a price, hide a sold-out dish, or swap a photo in under a minute without technical skills.',
+            'Tell us what you want to build on WhatsApp or via the form. We clarify the exact features needed and send a structured quote covering deliverables, timeline, and cost before anything begins.',
         },
         {
-          id: 'qr-speed',
-          question: 'Why use a web QR menu instead of a PDF?',
+          id: 'apps',
+          question: 'Do you build web apps, mobile apps, and custom tools too?',
           answer:
-            'PDFs force guests to pinch and zoom and go stale the moment a price changes. A web menu fits every phone screen, loads quickly on mobile data, and shows your edits right away.',
-        },
-        {
-          id: 'payment-steps',
-          question: 'How does payment work?',
-          answer:
-            'Once you approve your demo, payment happens in two steps: a deposit to begin full setup and the remaining balance on delivery when your site goes live.',
-        },
-        {
-          id: 'handover',
-          question: 'Will you show us how to use the editor?',
-          answer:
-            'Yes. At launch, we walk you through adding dishes, updating prices, and changing photos from your phone.',
+            'Yes. Beyond showcase websites, the studio builds and fixes React/Next.js applications, client portals, booking dashboards, custom APIs, and mobile applications.',
         },
         {
           id: 'maintenance',
-          question: 'What happens after launch?',
+          question: 'Do you offer ongoing maintenance after launch?',
           answer:
-            'You stay in control of everyday updates. If you want ongoing technical upkeep, periodic adjustments, or hosting support, our optional monthly maintenance plan is available.',
+            'Yes. After launch you can stay self-reliant for content edits or opt into ongoing technical maintenance, hosting oversight, updates, and new feature additions.',
+        },
+        {
+          id: 'payment',
+          question: 'How is payment structured?',
+          answer:
+            'Payment is split across clear milestones: an initial deposit upon quote approval to start building, and the final balance upon delivery.',
+        },
+        {
+          id: 'revisions',
+          question: 'Are design and functional revisions included?',
+          answer:
+            'Yes. Every build includes structured review checkpoints to refine layout, copy, and technical details prior to final sign-off and deployment.',
         },
       ],
-      pageCtaTitle: 'Ready to see a demo in your venue’s name?',
+      pageCtaTitle: 'Have a project to scope or fix?',
       pageCtaButton: 'Contact us',
     },
     contact: {
       eyebrow: 'Come into harbour',
-      heading: 'Let’s talk about your café or restaurant.',
+      heading: 'Let’s talk about your project.',
       intro:
-        'The fastest way is to message us on WhatsApp to receive a free demo under your name. You can also use the secondary form alongside.',
+        'Message us on WhatsApp for the fastest response—whether you have a fresh idea, an existing link to fix, or a tight deadline. The written form stays available alongside.',
       primaryChannelLabel: 'Primary channel · Fast reply',
       phoneLabel: 'Phone',
       emailLabel: 'Email',
       formHeading: 'Written inquiry (secondary)',
-      formSub: 'Share a few details about your venue and what you need.',
+      formSub: 'Share what you need built, fixed, or designed.',
       fields: {
-        name: 'Your name & venue',
+        name: 'Name or company',
         email: 'Reply email',
-        projectType: 'Package',
-        projectTypePlaceholder: 'Select a package',
+        projectType: 'Service area',
+        projectTypePlaceholder: 'Select an area',
         phoneOrBudget: 'Phone / WhatsApp',
         phoneOrBudgetOptional: 'Optional',
-        phoneOrBudgetHint: 'Share your number if you prefer a reply by message.',
-        message: 'Tell us about your project',
+        phoneOrBudgetHint: 'Share your number if you prefer a WhatsApp reply.',
+        message: 'Project summary',
       },
       projectTypes: {
-        vitrine: 'Vitrine',
-        menu_qr_admin: 'Menu QR + Admin',
-        complet: 'Complet (Site + QR Menu + Google)',
-        maintenance: 'Monthly maintenance',
-        other: 'Other / decide together',
+        website: 'Website or online store',
+        app: 'Web or mobile application',
+        booking_dashboard: 'Booking system / dashboard',
+        seo: 'SEO & Google visibility',
+        branding_logo: 'Logo & brand identity',
+        video_content: 'Video editing & visuals',
+        maintenance: 'Maintenance / bug fix',
+        other: 'Other idea / mixed scope',
       },
       submitLabel: 'Send inquiry',
       submittingLabel: 'Sending…',
@@ -924,17 +1159,17 @@ export const translations: Record<Lang, TranslationBundle> = {
       toastSuccess: 'Your inquiry was sent.',
       toastError: 'Could not send right now. Please retry or message us on WhatsApp.',
       errors: {
-        name_min: 'Enter your name or venue name (at least 2 characters).',
+        name_min: 'Enter your name or company (at least 2 characters).',
         name_max: 'Keep under 120 characters.',
         email_invalid: 'Enter a valid reply email address.',
-        project_type_required: 'Select a package or “Other / decide together”.',
+        project_type_required: 'Select a service area or “Other idea / mixed scope”.',
         budget_max: 'Keep under 120 characters.',
         message_min: 'Share a bit more detail (at least 10 characters).',
         message_max: 'Keep under 5,000 characters.',
       },
     },
     footer: {
-      tagline: 'Websites and phone-editable QR menus for cafés and restaurants.',
+      tagline: 'Digital studio: websites, apps, SEO, brand identity, and content.',
       location: 'Tunisia',
       legalLinks: {
         privacy: 'Privacy Policy',
@@ -956,11 +1191,11 @@ export const translations: Record<Lang, TranslationBundle> = {
         clauses: [
           {
             title: '1. Data collected',
-            body: 'The contact form only asks for your name, reply email address, selected package, an optional phone or note, and your message.',
+            body: 'The contact form only requests your name or company, reply email address, selected service area, an optional phone or note, and your message.',
           },
           {
             title: '2. Purpose of processing',
-            body: 'Submitted details are used solely to prepare your free demo, answer questions, or issue a quote for your venue. We never sell or share your data with third-party brokers.',
+            body: 'Submitted details are used solely to review your inquiry, answer questions, or prepare a quote for your digital project. We never sell or share your data with third-party brokers.',
           },
           {
             title: '3. Storage and hosting',
@@ -975,7 +1210,8 @@ export const translations: Record<Lang, TranslationBundle> = {
       terms: {
         eyebrow: 'Cothéra Studio · Terms',
         title: 'Terms of Service',
-        harbourWord: 'Harbour word: scope, timeline, and two-step payment are agreed upfront.',
+        harbourWord:
+          'Harbour word: deliverables, timeline, and milestone payment are agreed upfront.',
         labels: {
           delivery: 'Estimated delivery',
           revisions: 'Included revisions',
@@ -984,31 +1220,31 @@ export const translations: Record<Lang, TranslationBundle> = {
         clauses: [
           {
             title: '1. Scope of services',
-            body: 'Cothéra Studio designs and builds showcase websites, editable QR menus, simple mobile dashboards, and local SEO setup for cafés, restaurants, and hospitality businesses.',
+            body: 'Cothéra Studio provides custom digital design and development services including websites, e-commerce storefronts, web and mobile applications, booking systems, SEO setup, brand identity, and media content.',
           },
           {
-            title: '2. Free demo and quotes',
-            body: 'An initial custom demo may be presented free of charge before commitment. Paid work begins only after written scope and quote approval.',
+            title: '2. Scoping and quotes',
+            body: 'Each engagement begins with a scoping discussion followed by a written quote outlining deliverables and timeline. Paid work only starts after client sign-off.',
           },
           {
             title: '3. Payment schedule',
-            body: 'Payment takes place in two stages: an initial deposit upon order confirmation, and the remaining balance on delivery when going live.',
+            body: 'Unless stated otherwise in the quote, payment follows clear milestones: an initial deposit upon confirmation and the final balance upon delivery.',
           },
           {
             title: '4. Delivery, revisions, and ownership',
-            body: 'The studio delivers the site and walks the client through editing their menu. Ownership of custom deliverables transfers to the client once full payment is completed.',
+            body: 'Included revisions are completed prior to final deployment or source handoff. Intellectual property rights to custom client deliverables transfer in full upon complete settlement of the balance.',
           },
           {
             title: '5. Hosting and maintenance',
-            body: 'Hosting and ongoing monthly maintenance are governed by an explicit add-on or separate agreement detailing included support.',
+            body: 'Hosting, domains, and ongoing maintenance or updates are covered by a dedicated scope detailing support terms.',
           },
           {
             title: '6. Client responsibilities',
-            body: 'The client confirms they hold rights to all supplied copy, logos, prices, and photos, and remains responsible for the accuracy of published menu pricing and disclosures.',
+            body: 'The client confirms rights to all supplied copy, trademarks, data, and media, and remains responsible for statutory disclosures published on their properties.',
           },
           {
             title: '7. Liability and termination',
-            body: 'Studio liability is limited to fees actually paid for the relevant project. Recurring maintenance may be terminated by either party according to the notice period stated in the quote.',
+            body: 'Studio liability is limited to fees actually paid for the relevant project. Recurring retainers may be terminated by either party according to the agreed notice period.',
           },
         ],
       },
@@ -1031,7 +1267,7 @@ export const translations: Record<Lang, TranslationBundle> = {
         },
         intellectualPropertyTitle: '3. Intellectual property',
         intellectualPropertyBody:
-          'All text, artwork, marks, and graphic assets on this website belong to Cothéra Studio unless otherwise noted. Unauthorized reproduction is prohibited.',
+          'All text, artwork, marks, code, and graphic assets on this website belong to Cothéra Studio unless otherwise noted. Unauthorized reproduction is prohibited.',
       },
     },
   },
@@ -1040,20 +1276,20 @@ export const translations: Record<Lang, TranslationBundle> = {
     lang: 'ar',
     dir: 'rtl',
     meta: {
-      homeTitle: 'كوثيرا ستوديو — مواقع وقوائم QR قابلة للتعديل للمقاهي والمطاعم في تونس',
+      homeTitle: 'كوثيرا ستوديو — استوديو تصميم المواقع والتطوير الرقمي في تونس',
       homeDescription:
-        'موقع وقائمة QR قابلة للتعديل لمقهاك أو مطعمك في تونس. عدّل الأسعار والصور والأطباق بنفسك خلال دقيقة من هاتفك. عرض تجريبي مجاني قبل أي دفع.',
+        'مواقع إلكترونية، تطبيقات ويب وجوال، أنظمة حجز، SEO، هوية بصرية ومونتاج فيديو: كل ما يحتاجه مشروعك ليظهر باحترافية على الإنترنت وبسرعة.',
       privacyTitle: 'سياسة الخصوصية',
       privacyDescription:
         'كيف يعالج كوثيرا ستوديو بيانات نموذج التواصل وفق القانون الأساسي التونسي عدد 63 لسنة 2004.',
       termsTitle: 'شروط الخدمة العامة',
       termsDescription:
-        'الشروط العامة المنظمة لتصميم المواقع وقوائم QR ولوحات التحكم البسيطة من كوثيرا ستوديو.',
+        'الشروط العامة المنظمة لخدمات تصميم المواقع والتطبيقات وSEO والهوية البصرية من كوثيرا ستوديو.',
       legalNoticeTitle: 'البيانات القانونية',
       legalNoticeDescription: 'بيانات الناشر والاستضافة الخاصة بموقع كوثيرا ستوديو.',
       faqTitle: 'الأسئلة الشائعة',
       faqDescription:
-        'إجابات واضحة حول العرض التجريبي المجاني وقائمة QR القابلة للتعديل من الهاتف.',
+        'إجابات واضحة حول مدة الإنجاز، طلب العرض المالي، التطبيقات، الصيانة، مراحل الدفع والتعديلات.',
     },
     a11y: {
       skipToContent: 'الانتقال إلى المحتوى الرئيسي',
@@ -1076,10 +1312,10 @@ export const translations: Record<Lang, TranslationBundle> = {
     },
     nav: {
       services: 'الخدمات',
-      demo: 'التجربة',
-      process: 'المسار',
-      pricing: 'الباقات',
-      why: 'لماذا كوثيرا',
+      demo: 'نماذج وتجارب',
+      process: 'كيف نعمل',
+      quote: 'طلب عرض',
+      why: 'الاستوديو',
       faq: 'الأسئلة',
       contact: 'تواصل',
       whatsappCta: 'واتساب',
@@ -1090,216 +1326,310 @@ export const translations: Record<Lang, TranslationBundle> = {
     },
     cinema: {
       scrollCue: 'مرّر للدخول إلى الميناء',
-      archLabel: 'بوابة الجزيرة الوسطى',
-      galleryTitle: 'رواق الأرصفة الثلاثة',
+      archLabel: 'بوابة العبور إلى ورشة الاستوديو',
       nightReturnEyebrow: 'الخروج من الميناء · ليل على الحوض',
     },
     whatsapp: {
-      prefillMessage: 'مرحباً كوثيرا ستوديو، أرغب في الحصول على عرض تجريبي لمقهاي أو مطعمي.',
+      prefillMessage: 'مرحباً كوثيرا ستوديو، لدي مشروع رقمي أرغب في مناقشته معكم.',
       floatingLabel: 'تواصل عبر واتساب',
       heroCta: 'راسلنا على واتساب',
       contactCta: 'راسلنا على واتساب',
     },
     hero: {
-      eyebrow: 'ميناء رقمي · تونس',
-      h1: 'موقع وقائمة QR لمقهاك أو مطعمك.',
-      sub: 'عدّل أسعارك وصورك وأطباقك بنفسك خلال دقيقة واحدة من هاتفك. عرض تجريبي مجاني قبل أي دفع.',
-      demoCta: 'شاهد التجربة',
-      contactFallbackCta: 'اطلب عرضاً تجريبياً',
-      harbourNote: 'مصمم للتصفح والتعديل السريع مباشرة من الهاتف',
+      eyebrow: 'كوثيرا ستوديو · تونس',
+      h1: 'كل مشروع رقمي يجد ميناءه.',
+      sub: 'مواقع، تطبيقات، تهيئة لمحركات البحث وهوية بصرية: كل ما يلزم لوجود مشروعك على الإنترنت، مصمم ومنجز بسرعة.',
+      servicesCta: 'اكتشف ما نصنعه',
+      contactFallbackCta: 'اطلب عرض سعر',
+      harbourNote: 'للشركات الناشئة والأعمال التجارية والعلامات والوكالات',
     },
-    services: {
-      eyebrow: 'على الرصيف',
-      heading: 'ثلاث خدمات واضحة لمشروعك.',
-      intro: 'كل مشروع يجمع ما يحتاجه زبائنك مع إمكانية تعديل قائمتك بنفسك دون انتظار أي مبرمج.',
+    needSelector: {
+      eyebrow: 'توجيه فوري',
+      heading: 'ما الذي تحتاجه الآن؟',
+      ctaButton: 'تحدث معنا على واتساب',
       items: [
         {
-          quai: 'رصيف 1',
-          title: 'موقع تعريفي',
-          description:
-            'صفحة سريعة تعكس هوية مقهاك أو مطعمك مع أوقات العمل والموقع الجغرافي والصور ورابط القائمة.',
+          id: 'website',
+          label: 'موقع ويب',
+          tailoredLine:
+            'موقع تعريفي سريع، صفحة مبيعات أو متجر إلكتروني متجاوب جاهز للهاتف ومحركات البحث.',
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أحتاج إلى إنشاء موقع ويب لمشروعي.',
         },
         {
-          quai: 'رصيف 2',
-          title: 'قائمة QR قابلة للتعديل',
-          description:
-            'قائمة تُفتح فوراً عند مسح الرمز على الطاولة، دون تحميل تطبيق ودون ملفات PDF صعبة القراءة.',
+          id: 'app',
+          label: 'تطبيق',
+          tailoredLine:
+            'تطبيق ويب أو جوال مخصص، بوابة عملاء أو أداة عمل داخلية مصممة خصيصاً لفريقك وزبائنك.',
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، لدي مشروع تطبيق ويب أو جوال.',
         },
         {
-          quai: 'رصيف 3',
-          title: 'لوحة تحكم بسيطة',
-          description:
-            'مساحة خاصة للهاتف لتغيير سعر أو إخفاء طبق غير متوفر أو تحديث صورة خلال ثوانٍ.',
+          id: 'seo',
+          label: 'SEO',
+          tailoredLine: 'تهيئة تقنية سليمة، إعداد ملف Google Business وظهور أقوى في نتائج البحث.',
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أريد تحسين ظهور موقعي في محرك بحث Google.',
+        },
+        {
+          id: 'branding',
+          label: 'شعار وهوية بصرية',
+          tailoredLine: 'تصميم شعار احترافي مع ألوان وخطوط متناسقة جاهزة لموقعك وحساباتك.',
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أحتاج إلى شعار وهوية بصرية لمشروعي.',
+        },
+        {
+          id: 'booking',
+          label: 'نظام حجز إلكتروني',
+          tailoredLine:
+            'حجز مواعيد أو طاولات عبر الإنترنت مع لوحة تحكم سهلة الإدارة مباشرة من الهاتف.',
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أرغب في بناء نظام حجز إلكتروني أو لوحة تحكم.',
+        },
+        {
+          id: 'video',
+          label: 'مونتاج فيديو',
+          tailoredLine: 'مونتاج مقاطع قصيرة متقنة لـ Reels وتيك توك مع نصوص وتصميمات جذابة للنشر.',
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أحتاج إلى خدمة مونتاج فيديو ومحتوى مرئي.',
+        },
+        {
+          id: 'other',
+          label: 'فكرة أخرى',
+          tailoredLine: 'إصلاح موقع قائم، ربط تقني خاص أو مشروع مختلف: اشرح لنا فكرتك باختصار.',
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، لدي فكرة رقمية أخرى أود مناقشتها معكم.',
+        },
+      ],
+    },
+    crates: {
+      eyebrow: 'قدرات الاستوديو',
+      heading: 'ست حاويات على الرصيف، استوديو متكامل.',
+      intro:
+        'مواقع، تطبيقات، أنظمة حجز، SEO، هوية بصرية ومحتوى: افتح أي حاوية للاطلاع على التفاصيل.',
+      openAction: 'فتح',
+      closeAction: 'إغلاق',
+      crateWhatsappCta: 'ناقش هذا الخيار عبر واتساب',
+      otherIdeaLine: 'فكرة أخرى؟ احكِ لنا عنها.',
+      otherIdeaCta: 'اشرح فكرتك على واتساب',
+      otherIdeaPrefill: 'مرحباً كوثيرا ستوديو، لدي فكرة أخرى لمشروع رقمي.',
+      firstPreviewTeaser: 'يحصل كل مشروع على معاينة أولى مجانية قبل أي دفع.',
+      items: [
+        {
+          id: 'websites',
+          crateTag: 'حاوية 01',
+          title: 'مواقع ومتاجر إلكترونية',
+          summary: 'مواقع سريعة وواضحة لعرض نشاطك أو البيع عبر الإنترنت.',
+          bullets: [
+            'مواقع تعريفية، صفحات إطلاق أو متاجر إلكترونية خفيفة',
+            'تجربة سريعة ومتجاوبة على مختلف الهواتف',
+            'ربط مباشر مع واتساب ونماذج الطلبات',
+            'تحديث وإصلاح المواقع الحالية البطيئة أو القديمة',
+          ],
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أود الاستفسار عن إنشاء موقع أو متجر إلكتروني.',
+        },
+        {
+          id: 'apps',
+          crateTag: 'حاوية 02',
+          title: 'تطبيقات الويب والجوال',
+          summary: 'منصات مخصصة وتطبيقات تفاعلية مصممة حسب طبيعة عملك.',
+          bullets: [
+            'تطبيقات ويب حديثة (React / Next.js) وبوابات إدارة',
+            'تطبيقات جوال سلسة ومهيأة للاستخدام اليومي',
+            'حسابات مستخدمين وقواعد بيانات وربط واجهات API',
+            'معالجة الأخطاء التقنية وإضافة ميزات جديدة لمشروع قائم',
+          ],
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أرغب في مناقشة بناء تطبيق ويب أو جوال.',
+        },
+        {
+          id: 'booking',
+          crateTag: 'حاوية 03',
+          title: 'أنظمة الحجز ولوحات التحكم',
+          summary: 'تنظيم المواعيد والطلبات والأسعار مباشرة من الهاتف.',
+          bullets: [
+            'واجهة حجز مواعيد أو خدمات بسهولة تامة للزبائن',
+            'لوحة تحكم خاصة لتعديل الأسعار أو الأوقات أو المنتجات في ثوانٍ',
+            'إشعارات فورية عبر البريد الإلكتروني وسجل منظم للطلبات',
+            'مصممة لتعمل بسلاسة دون الحاجة إلى خبرة تقنية',
+          ],
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أحتاج إلى نظام حجز أو لوحة تحكم مخصصة.',
+        },
+        {
+          id: 'seo',
+          crateTag: 'حاوية 04',
+          title: 'SEO والظهور على Google',
+          summary: 'اجعل عملاءك يعثرون عليك أولاً في نتائج البحث والخرائط.',
+          bullets: [
+            'تهيئة وتحسين ملف النشاط التجاري على Google',
+            'بنية صفحات سليمة مع بيانات مهيكلة ووسوم واضحة',
+            'تسريع الموقع ومعالجة مشاكل الأرشفة والفهرسة',
+            'استهداف كلمات البحث الفعلية لجمهورك المحلي',
+          ],
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أريد تحسين ترتيب موقعي والظهور على Google.',
+        },
+        {
+          id: 'branding',
+          crateTag: 'حاوية 05',
+          title: 'الشعار والهوية البصرية',
+          summary: 'مظهر احترافي متناسق يميّز علامتك على الويب ومنصات التواصل.',
+          bullets: [
+            'تصميم شعار أصلي بنسخ فاتحة وداكنة وأيقونة مصغّرة',
+            'تحديد لوحة ألوان وخطوط عربية ولاتينية متناسقة',
+            'حزمة بصرية جاهزة لحساب إنستغرام والصفحات الرقمية',
+            'تسليم ملفات متجهة نظيفة جاهزة للطباعة والنشر',
+          ],
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أحتاج إلى تصميم شعار وهوية بصرية.',
+        },
+        {
+          id: 'content',
+          crateTag: 'حاوية 06',
+          title: 'المونتاج والمحتوى المرئي',
+          summary: 'مقاطع فيديو قصيرة وتصميمات نظيفة تدعم حضورك الرقمي.',
+          bullets: [
+            'مونتاج مقاطع قصيرة لمنصات Reels وTikTok وYouTube',
+            'إضافة عناوين متحركة وإيقاع بصري واضح ومتناسق',
+            'معالجة صور المنتجات وإعداد تصاميم منسجمة للهوية',
+            'مخرجات جاهزة للنشر الفوري في الحملات والمحتوى اليومي',
+          ],
+          whatsappPrefill: 'مرحباً كوثيرا ستوديو، أرغب في خدمات مونتاج الفيديو أو المحتوى.',
         },
       ],
     },
     demo: {
-      eyebrow: 'داخل الورشة',
-      heading: 'جرّب تعديل السعر مباشرة الآن.',
-      caption: 'مثال لموقع مُنجز بنظامنا. نسختك الخاصة ستكون بهوية مطعمك أو مقهاك.',
+      eyebrow: 'نماذج وتجارب حيّة',
+      heading: 'نماذج وتجارب',
+      intro:
+        'جرّب مثالاً تفاعلياً حقيقياً من ورشة الاستوديو. قطاع المطاعم والمقاهي هو مجرد مثال واحد — نطبّق نفس الدقة على كل مجال.',
+      badgeLiveDemo: 'تجربة تفاعلية',
+      badgeVerticalExample: 'مثال: مطعم / مقهى',
+      caption: 'نموذج حيّ من نظامنا. يمكن إضافة نماذج لمجالات أخرى مع توسّع المشاريع.',
       externalButton: 'فتح التجربة الكاملة',
-      mediaAlt: 'معاينة نظام الموقع وقائمة QR للمقاهي والمطاعم',
-      adminTitle: 'هاتفك · تعديل سريع',
-      adminHint: 'غيّر السعر أو الحالة هنا لترى التحديث فوراً في معاينة قائمة الزبون.',
-      itemLabelCaption: 'الصنف',
+      mediaAlt: 'معاينة النموذج التفاعلي من كوثيرا ستوديو',
+      adminTitle: 'محرر الهاتف · مثال للتحكم الفوري',
+      adminHint: 'غيّر السعر أو الحالة هنا لترى التحديث ينعكس مباشرة في معاينة الزبون.',
+      itemLabelCaption: 'العنصر',
       itemExampleName: 'مثال',
       itemNoteCaption: 'الوصف',
-      itemDefaultNote: 'طبق أو مشروب قابل للتعديل في أي وقت من هاتفك.',
-      priceInputLabel: 'السعر (د.ت)',
+      itemDefaultNote: 'عنصر يتم تحديثه مباشرة من لوحة التحكم الخاصة بك.',
+      priceInputLabel: 'سعر تجريبي (د.ت)',
       currency: 'د.ت',
-      availabilityLabel: 'التوفر في القائمة',
+      availabilityLabel: 'الحالة على الإنترنت',
       availableText: 'متوفر',
       soldOutText: 'غير متوفر اليوم',
-      previewHeader: 'معاينة قائمة QR للزبون',
-      previewCafeName: 'محلك التجاري',
-      previewQrHint: 'ما يراه الزبون بعد مسح رمز QR',
+      previewHeader: 'معاينة الجوال / QR',
+      previewCafeName: 'مثال: مطعم / مقهى',
+      previewQrHint: 'العرض المباشر فور حفظ التعديل',
     },
     process: {
-      eyebrow: 'مسار من ثلاث خطوات',
-      heading: 'من أول رسالة إلى الإطلاق دون تعقيد.',
+      eyebrow: 'كيف نعمل',
+      heading: 'مسار واضح من أول رسالة حتى الإطلاق.',
       steps: [
         {
           number: '01',
           title: 'الرسو',
-          description: 'الرسو: نتحدث لمدة 10 دقائق.',
+          description: 'محادثة مركّزة لمدة 15 دقيقة لفهم الهدف والنطاق والأولويات.',
         },
         {
           number: '02',
-          title: 'التحميل',
-          description: 'التحميل: تصلك نسخة تجريبية باسم محلك.',
+          title: 'البناء',
+          description: 'تصميم وتطوير تدريجي مع معاينات واضحة أثناء التنفيذ.',
         },
         {
           number: '03',
-          title: 'الإبحار',
-          description: 'الإبحار: توافق، نطلق الموقع ونشرح لك طريقة التعديل.',
+          title: 'التسليم',
+          description: 'إطلاق منظم، شرح عملي للاستخدام ومتابعة حسب احتياجك.',
         },
       ],
-      paymentLine: 'الدفع على مرحلتين: دفعة أولى، ثم الباقي عند التسليم.',
+      paymentLine: 'الدفع على مراحل: دفعة أولى عند الانطلاق، والباقي عند التسليم.',
     },
-    pricing: {
-      eyebrow: 'الأرصفة الثلاثة',
-      heading: 'اختر الباقة المناسبة لمشروعك.',
-      intro: 'تستلم أولاً عرضاً تجريبياً مجانياً باسمك. لا يبدأ الدفع إلا بعد موافقتك.',
-      recommendedTag: 'موصى به',
-      currency: 'د.ت',
-      maintenancePrefix: 'إضافة الصيانة والتحديثات الشهرية:',
-      maintenanceSuffix: 'د.ت / شهر',
-      packages: [
-        {
-          id: 'vitrine',
-          dock: 'رصيف 1',
-          name: 'تعريفي (Vitrine)',
-          summary: 'لعرض مقهاك أو مطعمك بوضوح على الهاتف ومحركات البحث.',
-          features: [
-            'موقع تعريفي متجاوب بألوان وهوية مكانك',
-            'أوقات العمل والموقع على الخريطة وزر واتساب',
-            'نموذج تواصل مباشر',
-          ],
-        },
-        {
-          id: 'menuQrAdmin',
-          dock: 'رصيف 2',
-          name: 'قائمة QR + إدارة',
-          recommended: true,
-          summary: 'لإدارة أطباقك وأسعارك وصورك بنفسك يومياً.',
-          features: [
-            'كل ميزات باقة الموقع التعريفي',
-            'قائمة QR سريعة مخصصة للهاتف',
-            'لوحة تحكم بسيطة لتعديل الأسعار والأطباق والصور',
-          ],
-        },
-        {
-          id: 'complet',
-          dock: 'رصيف 3',
-          name: 'الباقة الكاملة',
-          summary: 'لجمع الموقع وقائمة QR والظهور المحلي على خرائط غوغل.',
-          features: [
-            'كل ميزات باقة قائمة QR + إدارة',
-            'تحسين ملف النشاط التجاري على Google',
-            'تهيئة SEO محلي لمدينتك ومنطقتك',
-          ],
-        },
+    quote: {
+      eyebrow: 'تسعير حسب النطاق',
+      heading: 'اطلب عرض سعر',
+      summary:
+        'الموقع التعريفي والتطبيق الكامل وإعادة الهوية البصرية تختلف في المتطلبات. نحدد السعر وفق ما يحتاجه مشروعك فعلاً دون إضافات زائدة.',
+      points: [
+        'توضيح المدة والمخرجات والتكلفة قبل بدء التنفيذ',
+        'مرونة تامة للشركات الصغيرة والناشئة والوكالات',
+        'دون أي التزام قبل موافقتك على العرض المكتوب',
       ],
+      whatsappCta: 'اطلب عرض سعر عبر واتساب',
+      whatsappPrefill: 'مرحباً كوثيرا ستوديو، أود طلب عرض سعر لمشروعي.',
+      formCta: 'أو استخدم نموذج التواصل',
     },
     why: {
       eyebrow: 'لماذا كوثيرا؟',
-      heading: 'ميناء آمن لأصحاب المقاهي والمطاعم.',
+      heading: 'ميناء انطلاق لمشاريعك الرقمية.',
       story:
-        'كان الكوثون ميناء قرطاج الاصطناعي، مبنياً حول حوض دائري تتوسطه جزيرة. هذه هي صورة الاستوديو: ميناء استقبال يحتضن مشروعك ويسلّمك بسرعة ما تحتاجه فعلاً.',
-      locationLine: 'استوديو ويب مستقل مقره في تونس.',
-      founderSuffix: 'يصمم وينجز كل موقع بنفسه.',
+        'كان الكوثون ميناء قرطاج الاصطناعي، مبنياً حول حوض دائري تتوسطه جزيرة. ميناء آمن لمشاريعك: نستقبلها، نبنيها بإتقان، ونسلّمها بسرعة.',
+      locationLine: 'استوديو ويب مستقل، مقره في تونس.',
     },
     faq: {
       eyebrow: 'الأسئلة الشائعة',
-      heading: 'إجابات واضحة قبل أن نبدأ.',
-      intro: 'كل ما تحتاج معرفته حول التجربة المجانية وقائمة QR والتسليم.',
+      heading: 'إجابات مباشرة قبل أن نبدأ.',
+      intro: 'المدة، عروض الأسعار، التطبيقات، الصيانة، مراحل الدفع والتعديلات.',
       items: [
         {
-          id: 'free-demo',
-          question: 'كيف يعمل العرض التجريبي المجاني قبل الدفع؟',
+          id: 'timeline',
+          question: 'كم يستغرق تنفيذ المشروع عادة؟',
           answer:
-            'بعد حديث سريع لمدة 10 دقائق حول مقهاك أو مطعمك وقائمتك، نجهّز نسخة أولية تعمل باسم مكانك لتجربها على هاتفك قبل اتخاذ أي قرار.',
+            'تتناسب المدة مع حجم العمل: الهوية البصرية أو الصفحة الواحدة تُنجز خلال أيام، والمواقع وأنظمة الحجز خلال أسبوع إلى ثلاثة أسابيع، أما التطبيقات المخصصة فتُنفذ وفق جدول مراحل واضح من البداية.',
         },
         {
-          id: 'mobile-edit',
-          question: 'هل أستطيع تعديل الأسعار والأطباق بنفسي من الهاتف؟',
+          id: 'quote',
+          question: 'كيف تتم عملية طلب عرض السعر؟',
           answer:
-            'نعم. لوحة التحكم مصممة للهاتف لتتمكن من تغيير السعر أو إخفاء طبق غير متوفر أو تحديث صورة خلال أقل من دقيقة دون خبرة تقنية.',
+            'تشرح لنا فكرتك على واتساب أو عبر النموذج، نحدد المزايا الفعلية المطلوبة ونرسل لك عرضاً واضحاً يشمل المدة والمخرجات والتكلفة قبل أي التزام.',
         },
         {
-          id: 'qr-speed',
-          question: 'لماذا قائمة QR على الويب بدلاً من ملف PDF؟',
+          id: 'apps',
+          question: 'هل تبنون تطبيقات ويب وجوال أو حلولاً برمجية خاصة؟',
           answer:
-            'ملف PDF يجبر الزبون على التكبير ويصبح قديماً فور تغيّر أي سعر. قائمة الويب تتكيف مع شاشة الهاتف وتفتح بسرعة وتعرض تعديلاتك فوراً.',
-        },
-        {
-          id: 'payment-steps',
-          question: 'كيف يتم الدفع؟',
-          answer:
-            'بعد موافقتك على العرض التجريبي، يتم الدفع على مرحلتين: دفعة أولى عند الانطلاق، والباقي عند التسليم وإطلاق الموقع.',
-        },
-        {
-          id: 'handover',
-          question: 'هل تشرحون لنا طريقة التعديل بعد الإطلاق؟',
-          answer:
-            'نعم. عند التسليم وإطلاق الموقع نريك عملياً كيف تعدّل الأطباق والأسعار والصور من هاتفك.',
+            'نعم. إلى جانب المواقع، يطوّر الاستوديو ويُصلح تطبيقات React وNext.js، بوابات العملاء، لوحات التحكم، واجهات API وتطبيقات الجوال.',
         },
         {
           id: 'maintenance',
-          question: 'ماذا بعد إطلاق الموقع؟',
+          question: 'هل تتوفر خدمة الصيانة بعد التسليم؟',
           answer:
-            'تبقى مستقلاً في تعديلاتك اليومية. وإذا رغبت في متابعة تقنية مستمرة أو تحديثات دورية، تتوفر إضافة الصيانة الشهرية.',
+            'نعم. يمكنك الاستقلال بإدارة محتواك أو الاعتماد على متابعة تقنية مستمرة تشمل التحديثات والأمان والاستضافة وإضافة ميزات جديدة.',
+        },
+        {
+          id: 'payment',
+          question: 'كيف يتم نظام الدفع؟',
+          answer:
+            'يتم الدفع على مراحل واضحة: دفعة أولى عند اعتماد عرض السعر لبدء البناء، والدفعة النهائية عند التسليم والإطلاق.',
+        },
+        {
+          id: 'revisions',
+          question: 'هل التعديلات والمراجعات مشمولة أثناء العمل؟',
+          answer:
+            'نعم. يتضمن كل مشروع نقاط مراجعة محددة لضبط التصميم والنصوص والتفاصيل التقنية قبل التسليم النهائي.',
         },
       ],
-      pageCtaTitle: 'هل تود رؤية عرض تجريبي باسم مكانك؟',
+      pageCtaTitle: 'لديك مشروع جاهز للتنفيذ أو التطوير؟',
       pageCtaButton: 'تواصل معنا',
     },
     contact: {
       eyebrow: 'الرسو في الاستوديو',
-      heading: 'لنتحدث عن مقهاك أو مطعمك.',
+      heading: 'لنتحدث عن مشروعك.',
       intro:
-        'أسرع طريقة هي مراسلتنا على واتساب للحصول على عرض تجريبي باسم مكانك، كما يمكنك استخدام النموذج الثانوي هنا.',
+        'راسلنا على واتساب للرد السريع حول مشروع جديد أو إصلاح موقع قائم، أو استخدم نموذج التواصل الثانوي عبر البريد.',
       primaryChannelLabel: 'القناة الأساسية · رد سريع',
       phoneLabel: 'الهاتف',
       emailLabel: 'البريد الإلكتروني',
       formHeading: 'طلب مكتوب (ثانوي)',
-      formSub: 'شاركنا تفاصيل مشروعك وما تحتاجه.',
+      formSub: 'شاركنا ما تريد بناءه أو تطويره أو إصلاحه.',
       fields: {
-        name: 'الاسم واسم المحل',
+        name: 'الاسم أو الشركة',
         email: 'البريد الإلكتروني للرد',
-        projectType: 'الباقة المطلوبة',
-        projectTypePlaceholder: 'اختر الباقة',
+        projectType: 'مجال الطلب',
+        projectTypePlaceholder: 'اختر المجال',
         phoneOrBudget: 'رقم الهاتف / واتساب',
         phoneOrBudgetOptional: 'اختياري',
-        phoneOrBudgetHint: 'أضف رقمك إذا كنت تفضّل الرد عبر رسالة.',
-        message: 'تفاصيل مشروعك باختصار',
+        phoneOrBudgetHint: 'أضف رقمك إذا كنت تفضّل الرد عبر واتساب.',
+        message: 'ملخص مشروعك',
       },
       projectTypes: {
-        vitrine: 'موقع تعريفي (Vitrine)',
-        menu_qr_admin: 'قائمة QR + إدارة',
-        complet: 'الباقة الكاملة (موقع + QR + Google)',
-        maintenance: 'صيانة شهرية',
-        other: 'أخرى / نتفق معاً',
+        website: 'موقع ويب أو متجر إلكتروني',
+        app: 'تطبيق ويب أو جوال',
+        booking_dashboard: 'نظام حجز / لوحة تحكم',
+        seo: 'SEO والظهور على Google',
+        branding_logo: 'شعار وهوية بصرية',
+        video_content: 'مونتاج فيديو ومحتوى',
+        maintenance: 'صيانة / إصلاح تقني',
+        other: 'فكرة أخرى / نطاق متكامل',
       },
       submitLabel: 'إرسال الطلب',
       submittingLabel: 'جارٍ الإرسال…',
@@ -1311,17 +1641,17 @@ export const translations: Record<Lang, TranslationBundle> = {
       toastSuccess: 'تم إرسال طلبك بنجاح.',
       toastError: 'تعذر الإرسال حالياً. يرجى المحاولة مجدداً أو مراسلتنا على واتساب.',
       errors: {
-        name_min: 'أدخل اسمك أو اسم المحل (حرفان على الأقل).',
+        name_min: 'أدخل اسمك أو اسم الجهة (حرفان على الأقل).',
         name_max: 'الحد الأقصى 120 حرفاً.',
         email_invalid: 'أدخل بريداً إلكترونياً صحيحاً.',
-        project_type_required: 'اختر باقة أو «أخرى / نتفق معاً».',
+        project_type_required: 'اختر مجالاً أو «فكرة أخرى / نطاق متكامل».',
         budget_max: 'الحد الأقصى 120 حرفاً.',
         message_min: 'اكتب نبذة قصيرة عن طلبك (10 أحرف على الأقل).',
         message_max: 'الحد الأقصى 5000 حرف.',
       },
     },
     footer: {
-      tagline: 'مواقع وقوائم QR قابلة للتعديل من الهاتف للمقاهي والمطاعم.',
+      tagline: 'استوديو رقمي: مواقع، تطبيقات، SEO، هوية بصرية ومحتوى.',
       location: 'تونس',
       legalLinks: {
         privacy: 'سياسة الخصوصية',
@@ -1343,11 +1673,11 @@ export const translations: Record<Lang, TranslationBundle> = {
         clauses: [
           {
             title: '1. البيانات التي يتم جمعها',
-            body: 'يطلب نموذج التواصل فقط الاسم، وبريد الرد الإلكتروني، والباقة المختارة، وملاحظة اختيارية، ونص الرسالة.',
+            body: 'يطلب نموذج التواصل فقط الاسم أو الجهة، وبريد الرد الإلكتروني، ومجال المشروع المختار، وملاحظة اختيارية، ونص الرسالة.',
           },
           {
             title: '2. الغرض من المعالجة',
-            body: 'تُستخدم البيانات حصراً لإعداد عرض تجريبي أو الإجابة عن استفسارك أو إعداد عرض سعر. لا نبيع ولا نشارك بياناتك مع أطراف تجارية.',
+            body: 'تُستخدم البيانات حصراً لدراسة طلبك أو الإجابة عن استفسارك أو إعداد عرض سعر لمشروعك الرقمي. لا نبيع ولا نشارك بياناتك مع أطراف تجارية.',
           },
           {
             title: '3. الحفظ والاستضافة',
@@ -1362,7 +1692,7 @@ export const translations: Record<Lang, TranslationBundle> = {
       terms: {
         eyebrow: 'كوثيرا ستوديو · الشروط',
         title: 'شروط الخدمة العامة',
-        harbourWord: 'كلمة ميناء: النطاق والمدة والدفع على مرحلتين محددان بوضوح منذ البداية.',
+        harbourWord: 'كلمة ميناء: النطاق والمخرجات والدفع على مراحل محددة بوضوح منذ البداية.',
         labels: {
           delivery: 'مدة التسليم التقديرية',
           revisions: 'التعديلات المشمولة',
@@ -1371,27 +1701,27 @@ export const translations: Record<Lang, TranslationBundle> = {
         clauses: [
           {
             title: '1. موضوع الخدمات',
-            body: 'يصمم كوثيرا ستوديو مواقع تعريفية وقوائم QR قابلة للتعديل ولوحات تحكم بسيطة وإعداد الظهور المحلي للمقاهي والمطاعم.',
+            body: 'يقدم كوثيرا ستوديو خدمات تصميم وتطوير الحلول الرقمية المخصصة بما في ذلك المواقع والمتاجر، وتطبيقات الويب والجوال، وأنظمة الحجز، وتهيئة محركات البحث SEO، والهوية البصرية، والمحتوى المرئي.',
           },
           {
-            title: '2. العرض التجريبي وعرض السعر',
-            body: 'يمكن تقديم نسخة تجريبية مجانية باسم العميل قبل أي التزام. لا يبدأ العمل المدفوع إلا بعد الموافقة الكتابية على النطاق وعرض السعر.',
+            title: '2. تحديد النطاق وعرض السعر',
+            body: 'يبدأ كل مشروع بمناقشة لتحديد النطاق يعقبها عرض سعر مكتوب يوضح المخرجات والمدة. لا يبدأ العمل المدفوع إلا بعد موافقة العميل.',
           },
           {
             title: '3. شروط الدفع',
-            body: 'يتم الدفع على مرحلتين: دفعة أولى عند تأكيد الطلب، ثم باقي المبلغ عند التسليم وإطلاق الموقع.',
+            body: 'ما لم يُذكر خلاف ذلك في العرض المالي، يتم الدفع على مراحل: دفعة أولى عند التأكيد، والدفعة النهائية عند التسليم.',
           },
           {
             title: '4. التسليم ونقل الملكية',
-            body: 'يسلّم الاستوديو الموقع ويشرح للعميل طريقة تعديل القائمة. تنتقل ملكية المخرجات المنجزة للعميل بالكامل بعد سداد كامل المبلغ.',
+            body: 'تُستكمل المراجعات المتفق عليها قبل الإطلاق أو تسليم الملفات النهائية. تنتقل ملكية المخرجات الخاصة للعميل بالكامل بعد سداد كامل المبلغ.',
           },
           {
             title: '5. الاستضافة والصيانة',
-            body: 'تخضع الاستضافة والصيانة الشهرية لاتفاق أو إضافة مستقلة تحدد التحديثات التقنية والدعم المشمول.',
+            body: 'تخضع الاستضافة والنطاقات والصيانة المستمرة لنطاق متفق عليه يحدد التحديثات والدعم المشمول.',
           },
           {
             title: '6. مسؤوليات العميل',
-            body: 'يضمن العميل امتلاكه حقوق النصوص والشعارات والأسعار والصور التي يزودنا بها، ويبقى مسؤولاً عن صحة الأسعار والمعلومات المنشورة في قائمته.',
+            body: 'يضمن العميل امتلاكه حقوق النصوص والعلامات والبيانات والصور التي يزودنا بها، ويبقى مسؤولاً عن دقة المعلومات المنشورة.',
           },
           {
             title: '7. حدود المسؤولية والإنهاء',
@@ -1417,7 +1747,7 @@ export const translations: Record<Lang, TranslationBundle> = {
         },
         intellectualPropertyTitle: '3. الملكية الفكرية',
         intellectualPropertyBody:
-          'جميع النصوص والرسومات والعلامات والعناصر البصرية في هذا الموقع ملك لكوثيرا ستوديو ما لم يُذكر خلاف ذلك، ويُمنع نسخها دون إذن كتابي.',
+          'جميع النصوص والرسومات والعلامات والأكواد والعناصر البصرية في هذا الموقع ملك لكوثيرا ستوديو ما لم يُذكر خلاف ذلك، ويُمنع نسخها دون إذن كتابي.',
       },
     },
   },

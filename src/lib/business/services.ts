@@ -1,9 +1,12 @@
 // @polsia:user-owned — Cothéra Studio inquiry project types.
 
 export const contactProjectTypes = [
-  'vitrine',
-  'menu_qr_admin',
-  'complet',
+  'website',
+  'app',
+  'booking_dashboard',
+  'seo',
+  'branding_logo',
+  'video_content',
   'maintenance',
   'other',
 ] as const;

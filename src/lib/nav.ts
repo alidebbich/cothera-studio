@@ -14,8 +14,8 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { label: 'Accueil', href: '/', group: 'primary', order: 0 },
   { label: 'Services', href: '/#services', group: 'primary', order: 1 },
-  { label: 'Démo', href: '/#demo', group: 'primary', order: 2 },
-  { label: 'Tarifs', href: '/#pricing', group: 'primary', order: 3 },
+  { label: 'Démos', href: '/#demo', group: 'primary', order: 2 },
+  { label: 'Devis', href: '/#quote', group: 'primary', order: 3 },
   { label: 'Contact', href: '/#contact', group: 'secondary', order: 0 },
   { label: 'Confidentialité', href: '/privacy', group: 'footer', order: 0 },
   { label: 'Conditions', href: '/terms', group: 'footer', order: 1 },

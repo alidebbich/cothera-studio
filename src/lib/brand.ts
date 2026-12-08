@@ -2,15 +2,15 @@
 
 export const siteName = 'Cothéra Studio';
 export const siteDescription =
-  'Cothéra Studio — Sites vitrines et menus QR modifiables pour cafés et restaurants en Tunisie. Démo gratuite avant tout paiement.';
+  'Cothéra Studio — Studio digital en Tunisie : sites web, applications web et mobile, systèmes de réservation, SEO, identité visuelle et contenu sur mesure.';
 
 export const brandVisual = {
-  themeColor: '#f7f5ef',
-  backgroundColor: '#f7f5ef',
+  themeColor: '#090d12',
+  backgroundColor: '#090d12',
   og: {
-    background: '#08201f',
-    foreground: '#f3e7cf',
-    tagline: 'Un site et un menu QR pour votre café ou restaurant.',
+    background: '#090d12',
+    foreground: '#ede6d8',
+    tagline: 'Chaque projet digital trouve son port.',
     image: '',
   },
 } as const;
