@@ -13,9 +13,8 @@ export interface ExtraDemoConfig {
 export const cotheraConfig = {
   /**
    * Single canonical origin used across canonical tags, Open Graph, JSON-LD, and hreflang.
-   * Currently pinned to the active Polsia deployment URL until a custom [[DOMAIN]] is connected.
    */
-  domain: 'https://morrowmesh-tn.polsia.io',
+  domain: 'https://cothera-studio.vercel.app',
 
   /** [[WHATSAPP_NUMBER]] — digits/prefix for WhatsApp wa.me links. */
   whatsappNumber: '+216 26475725',
