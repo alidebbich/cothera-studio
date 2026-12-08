@@ -1,0 +1,58 @@
+/* @polsia:user-owned — Cothéra Studio visual theme.
+ *
+ * Palette:
+ *   Midnight      #0E1A2B  (primary deep ground)
+ *   Limestone     #E8DFCB  (content panels & crisp light ink)
+ *   Aged Bronze   #A87B4F  (warm maritime brass/bronze light & primary actions)
+ *   Tyrian Purple #5E2750  (Phoenician royal accent)
+ */
+
+:root {
+  --ct-midnight: #0e1a2b;
+  --ct-midnight-elevated: #142339;
+  --ct-midnight-panel: #192b45;
+  --ct-limestone: #e8dfcb;
+  --ct-limestone-soft: #f2ecde;
+  --ct-bronze: #a87b4f;
+  --ct-bronze-bright: #cfa274;
+  --ct-bronze-deep: #7c5632;
+  --ct-purple: #5e2750;
+  --ct-purple-light: #d9a7cb;
+  --ct-ink-on-limestone: #111c2d;
+  --ct-muted-on-limestone: #434d5b;
+  --ct-muted-on-dark: #b6b1a4;
+
+  --brand-h: 32;
+  --brand-c: 0.08;
+  --brand-l: 0.56;
+  --radius: 0.5rem;
+
+  --background: #0e1a2b;
+  --foreground: #e8dfcb;
+  --card: #142339;
+  --card-foreground: #e8dfcb;
+  --popover: #142339;
+  --popover-foreground: #e8dfcb;
+  --primary: #a87b4f;
+  --primary-foreground: #0e1a2b;
+  --secondary: #192b45;
+  --secondary-foreground: #e8dfcb;
+  --muted: #16263d;
+  --muted-foreground: #b6b1a4;
+  --accent: #5e2750;
+  --accent-foreground: #e8dfcb;
+  --destructive: #d96b6b;
+  --border: rgba(168, 123, 79, 0.28);
+  --input: rgba(232, 223, 203, 0.22);
+  --ring: #cfa274;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --container-page: 78rem;
+}
+
+html[lang="ar"],
+[dir="rtl"] {
+  --font-display: "Reem Kufi", "Cairo", sans-serif;
+  --font-body: "Cairo", "Manrope", system-ui, sans-serif;
+}

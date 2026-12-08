@@ -1,0 +1,8 @@
+// @polsia:user-owned — App-wide providers wrapping the app in I18nProvider.
+'use client';
+
+import { I18nProvider } from '@/lib/i18n/context';
+
+export function AppProviders({ children }: { children: React.ReactNode }) {
+  return <I18nProvider>{children}</I18nProvider>;
+}
