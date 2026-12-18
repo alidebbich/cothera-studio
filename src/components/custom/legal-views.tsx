@@ -3,6 +3,7 @@
 
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import { Reveal } from '@/components/custom/motion-kit/reveal';
 import { FaqAccordion } from '@/components/custom/faq-accordion';
 import { buildMailtoHref, buildTelHref, cotheraConfig, hasValue } from '@/lib/cothera-config';
 import { useI18n } from '@/lib/i18n/context';
@@ -22,50 +23,54 @@ export function PrivacyView() {
           <span>{t.a11y.backHome}</span>
         </Link>
 
-        <header className="ct-legal-header">
+        <Reveal trigger="load" as="header" className="ct-legal-header">
           <p className="ct-eyebrow">
             <span className="ct-eyebrow-dot" aria-hidden="true" />
             <span>{page.eyebrow}</span>
           </p>
           <h1 className="ct-legal-title">{page.title}</h1>
           <p className="ct-harbour-word">{page.harbourWord}</p>
-        </header>
+        </Reveal>
 
         <div className="ct-legal-clauses">
-          {page.clauses.map((clause) => (
-            <section key={clause.title} className="ct-legal-clause">
-              <h2 className="ct-legal-clause-title">{clause.title}</h2>
-              <p className="ct-legal-clause-body">{clause.body}</p>
-            </section>
+          {page.clauses.map((clause, idx) => (
+            <Reveal key={clause.title} delay={idx * 0.08} className="ct-legal-clause-container">
+              <section className="ct-legal-clause">
+                <h2 className="ct-legal-clause-title">{clause.title}</h2>
+                <p className="ct-legal-clause-body">{clause.body}</p>
+              </section>
+            </Reveal>
           ))}
 
           {showRetention || showHosting || mailtoHref ? (
-            <section className="ct-legal-clause">
-              <dl className="ct-legal-dl">
-                {showRetention ? (
-                  <div className="ct-legal-dl-row">
-                    <dt>{page.labels.retention}</dt>
-                    <dd>{cotheraConfig.legal.retention}</dd>
-                  </div>
-                ) : null}
-                {showHosting ? (
-                  <div className="ct-legal-dl-row">
-                    <dt>{page.labels.hosting}</dt>
-                    <dd>{cotheraConfig.legal.hostingProvider}</dd>
-                  </div>
-                ) : null}
-                {mailtoHref ? (
-                  <div className="ct-legal-dl-row">
-                    <dt>{page.labels.contact}</dt>
-                    <dd>
-                      <a href={mailtoHref} className="ct-inline-link-dark">
-                        {cotheraConfig.email}
-                      </a>
-                    </dd>
-                  </div>
-                ) : null}
-              </dl>
-            </section>
+            <Reveal delay={page.clauses.length * 0.08 + 0.2} className="ct-legal-clause-container">
+              <section className="ct-legal-clause">
+                <dl className="ct-legal-dl">
+                  {showRetention ? (
+                    <div className="ct-legal-dl-row">
+                      <dt>{page.labels.retention}</dt>
+                      <dd>{cotheraConfig.legal.retention}</dd>
+                    </div>
+                  ) : null}
+                  {showHosting ? (
+                    <div className="ct-legal-dl-row">
+                      <dt>{page.labels.hosting}</dt>
+                      <dd>{cotheraConfig.legal.hostingProvider}</dd>
+                    </div>
+                  ) : null}
+                  {mailtoHref ? (
+                    <div className="ct-legal-dl-row">
+                      <dt>{page.labels.contact}</dt>
+                      <dd>
+                        <a href={mailtoHref} className="ct-inline-link-dark">
+                          {cotheraConfig.email}
+                        </a>
+                      </dd>
+                    </div>
+                  ) : null}
+                </dl>
+              </section>
+            </Reveal>
           ) : null}
         </div>
       </div>
@@ -88,46 +93,50 @@ export function TermsView() {
           <span>{t.a11y.backHome}</span>
         </Link>
 
-        <header className="ct-legal-header">
+        <Reveal trigger="load" as="header" className="ct-legal-header">
           <p className="ct-eyebrow">
             <span className="ct-eyebrow-dot" aria-hidden="true" />
             <span>{page.eyebrow}</span>
           </p>
           <h1 className="ct-legal-title">{page.title}</h1>
           <p className="ct-harbour-word">{page.harbourWord}</p>
-        </header>
+        </Reveal>
 
         <div className="ct-legal-clauses">
-          {page.clauses.map((clause) => (
-            <section key={clause.title} className="ct-legal-clause">
-              <h2 className="ct-legal-clause-title">{clause.title}</h2>
-              <p className="ct-legal-clause-body">{clause.body}</p>
-            </section>
+          {page.clauses.map((clause, idx) => (
+            <Reveal key={clause.title} delay={idx * 0.08} className="ct-legal-clause-container">
+              <section className="ct-legal-clause">
+                <h2 className="ct-legal-clause-title">{clause.title}</h2>
+                <p className="ct-legal-clause-body">{clause.body}</p>
+              </section>
+            </Reveal>
           ))}
 
           {showDelivery || showRevisions || showHosting ? (
-            <section className="ct-legal-clause">
-              <dl className="ct-legal-dl">
-                {showDelivery ? (
-                  <div className="ct-legal-dl-row">
-                    <dt>{page.labels.delivery}</dt>
-                    <dd>{cotheraConfig.legal.deliveryTime}</dd>
-                  </div>
-                ) : null}
-                {showRevisions ? (
-                  <div className="ct-legal-dl-row">
-                    <dt>{page.labels.revisions}</dt>
-                    <dd>{cotheraConfig.legal.revisions}</dd>
-                  </div>
-                ) : null}
-                {showHosting ? (
-                  <div className="ct-legal-dl-row">
-                    <dt>{page.labels.hosting}</dt>
-                    <dd>{cotheraConfig.legal.hostingProvider}</dd>
-                  </div>
-                ) : null}
-              </dl>
-            </section>
+            <Reveal delay={page.clauses.length * 0.08 + 0.2} className="ct-legal-clause-container">
+              <section className="ct-legal-clause">
+                <dl className="ct-legal-dl">
+                  {showDelivery ? (
+                    <div className="ct-legal-dl-row">
+                      <dt>{page.labels.delivery}</dt>
+                      <dd>{cotheraConfig.legal.deliveryTime}</dd>
+                    </div>
+                  ) : null}
+                  {showRevisions ? (
+                    <div className="ct-legal-dl-row">
+                      <dt>{page.labels.revisions}</dt>
+                      <dd>{cotheraConfig.legal.revisions}</dd>
+                    </div>
+                  ) : null}
+                  {showHosting ? (
+                    <div className="ct-legal-dl-row">
+                      <dt>{page.labels.hosting}</dt>
+                      <dd>{cotheraConfig.legal.hostingProvider}</dd>
+                    </div>
+                  ) : null}
+                </dl>
+              </section>
+            </Reveal>
           ) : null}
         </div>
       </div>
@@ -177,56 +186,62 @@ export function LegalNoticeView() {
           <span>{t.a11y.backHome}</span>
         </Link>
 
-        <header className="ct-legal-header">
+        <Reveal trigger="load" as="header" className="ct-legal-header">
           <p className="ct-eyebrow">
             <span className="ct-eyebrow-dot" aria-hidden="true" />
             <span>{page.eyebrow}</span>
           </p>
           <h1 className="ct-legal-title">{page.title}</h1>
           <p className="ct-harbour-word">{page.harbourWord}</p>
-        </header>
+        </Reveal>
 
         <div className="ct-legal-clauses">
-          <section className="ct-legal-clause">
-            <h2 className="ct-legal-clause-title">{page.publisherTitle}</h2>
-            {publisherRows.length > 0 ? (
-              <dl className="ct-legal-dl">
-                {publisherRows.map((row) => (
-                  <div key={row.label} className="ct-legal-dl-row">
-                    <dt>{row.label}</dt>
-                    <dd>
-                      {row.href ? (
-                        <a href={row.href} className="ct-inline-link-dark">
-                          {row.value}
-                        </a>
-                      ) : (
-                        row.value
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p className="ct-legal-clause-body">{page.pendingNote}</p>
-            )}
-          </section>
+          <Reveal delay={0} className="ct-legal-clause-container">
+            <section className="ct-legal-clause">
+              <h2 className="ct-legal-clause-title">{page.publisherTitle}</h2>
+              {publisherRows.length > 0 ? (
+                <dl className="ct-legal-dl">
+                  {publisherRows.map((row) => (
+                    <div key={row.label} className="ct-legal-dl-row">
+                      <dt>{row.label}</dt>
+                      <dd>
+                        {row.href ? (
+                          <a href={row.href} className="ct-inline-link-dark">
+                            {row.value}
+                          </a>
+                        ) : (
+                          row.value
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p className="ct-legal-clause-body">{page.pendingNote}</p>
+              )}
+            </section>
+          </Reveal>
 
           {hasValue(cotheraConfig.legal.hostingProvider) ? (
-            <section className="ct-legal-clause">
-              <h2 className="ct-legal-clause-title">{page.hostingTitle}</h2>
-              <dl className="ct-legal-dl">
-                <div className="ct-legal-dl-row">
-                  <dt>{page.labels.hostingProvider}</dt>
-                  <dd>{cotheraConfig.legal.hostingProvider}</dd>
-                </div>
-              </dl>
-            </section>
+            <Reveal delay={0.1} className="ct-legal-clause-container">
+              <section className="ct-legal-clause">
+                <h2 className="ct-legal-clause-title">{page.hostingTitle}</h2>
+                <dl className="ct-legal-dl">
+                  <div className="ct-legal-dl-row">
+                    <dt>{page.labels.hostingProvider}</dt>
+                    <dd>{cotheraConfig.legal.hostingProvider}</dd>
+                  </div>
+                </dl>
+              </section>
+            </Reveal>
           ) : null}
 
-          <section className="ct-legal-clause">
-            <h2 className="ct-legal-clause-title">{page.intellectualPropertyTitle}</h2>
-            <p className="ct-legal-clause-body">{page.intellectualPropertyBody}</p>
-          </section>
+          <Reveal delay={0.2} className="ct-legal-clause-container">
+            <section className="ct-legal-clause">
+              <h2 className="ct-legal-clause-title">{page.intellectualPropertyTitle}</h2>
+              <p className="ct-legal-clause-body">{page.intellectualPropertyBody}</p>
+            </section>
+          </Reveal>
         </div>
       </div>
     </main>
@@ -253,14 +268,16 @@ export function FaqPageView() {
           <p className="ct-harbour-word">{t.faq.intro}</p>
         </header>
 
-        <FaqAccordion items={t.faq.items} />
+        <Reveal delay={0.15} className="ct-legal-faq-container">
+          <FaqAccordion items={t.faq.items} />
+        </Reveal>
 
-        <section className="ct-legal-cta">
+        <Reveal delay={0.3} className="ct-legal-cta">
           <h2 className="ct-legal-clause-title">{t.faq.pageCtaTitle}</h2>
           <Link href="/#contact" className="ct-btn-bronze">
             {t.faq.pageCtaButton}
           </Link>
-        </section>
+        </Reveal>
       </div>
     </main>
   );

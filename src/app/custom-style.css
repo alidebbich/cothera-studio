@@ -2730,12 +2730,14 @@ html[lang="ar"] .ct-demo-step-tag {
   background: #090d12;
   color: var(--dark-ink);
   opacity: 1;
-  transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ct-preloader[data-exiting="true"] {
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(0.96);
 }
 
 .ct-preloader-skip {
@@ -2764,12 +2766,29 @@ html[lang="ar"] .ct-demo-step-tag {
 .ct-preloader-ring {
   stroke-dasharray: 165;
   stroke-dashoffset: 165;
-  animation: ct-ring-draw 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: ct-ring-draw 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .ct-preloader-island {
   opacity: 0;
-  animation: ct-fade-in 0.32s ease 0.25s forwards;
+  animation: ct-fade-in 0.28s ease 0.38s forwards;
+}
+
+.ct-preloader-island-bg {
+  opacity: 1;
+  animation: ct-scale-pulse 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ct-preloader-island-core {
+  opacity: 0;
+  transform: scale(0.4);
+  animation: ct-scale-pulse 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+}
+
+.ct-preloader-island-center {
+  opacity: 0;
+  transform: scale(0.3);
+  animation: ct-scale-pulse 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
 }
 
 .ct-preloader-wordmark {
@@ -2779,7 +2798,7 @@ html[lang="ar"] .ct-demo-step-tag {
   letter-spacing: -0.015em;
   opacity: 0;
   transform: translateY(8px);
-  animation: ct-rise-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  animation: ct-rise-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
 }
 
 .ct-preloader-sub {
@@ -2788,7 +2807,7 @@ html[lang="ar"] .ct-demo-step-tag {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0;
-  animation: ct-fade-in 0.35s ease 0.42s forwards;
+  animation: ct-fade-in 0.38s ease 0.5s forwards;
 }
 
 @keyframes ct-ring-draw {
@@ -2807,6 +2826,25 @@ html[lang="ar"] .ct-demo-step-tag {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes ct-scale-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 

@@ -23,7 +23,7 @@ export function CothonPreloader({ active, onComplete }: CothonPreloaderProps) {
     };
     window.addEventListener('keydown', onKeyDown);
 
-    const exitTimer = window.setTimeout(() => setExiting(true), 920);
+    const exitTimer = window.setTimeout(() => setExiting(true), 1100);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.clearTimeout(exitTimer);
@@ -61,8 +61,9 @@ export function CothonPreloader({ active, onComplete }: CothonPreloaderProps) {
             strokeLinecap="round"
             className="ct-preloader-ring"
           />
-          <circle cx="44" cy="44" r="5.5" fill="#EDE6D8" className="ct-preloader-island" />
-          <circle cx="44" cy="44" r="2.2" fill="#E2B46D" className="ct-preloader-island" />
+          <circle cx="44" cy="44" r="5.5" fill="#EDE6D8" className="ct-preloader-island ct-preloader-island-bg" />
+          <circle cx="44" cy="44" r="2.2" fill="#E2B46D" className="ct-preloader-island ct-preloader-island-core" />
+          <circle cx="44" cy="44" r="0.8" fill="#C8985E" className="ct-preloader-island ct-preloader-island-center" />
         </svg>
 
         <span className="ct-preloader-wordmark" dir="ltr">

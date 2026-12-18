@@ -893,7 +893,7 @@ export const translations: Record<Lang, TranslationBundle> = {
       ],
     },
     crates: {
-      eyebrow: 'Studio capabilities',
+      eyebrow: 'Harbour crates',
       heading: 'Five harbour crates. One digital studio.',
       intro:
         'Websites, apps, booking dashboards, SEO, and branding: open any crate to inspect what is delivered.',
@@ -1370,7 +1370,7 @@ export const translations: Record<Lang, TranslationBundle> = {
       ],
     },
     crates: {
-      eyebrow: 'قدرات الاستوديو',
+      eyebrow: 'حاويات الرصيف',
       heading: 'خمس حاويات على الرصيف، استوديو متكامل.',
       intro: 'مواقع، تطبيقات، أنظمة حجز، SEO وهوية بصرية: افتح أي حاوية للاطلاع على التفاصيل.',
       openAction: 'فتح',

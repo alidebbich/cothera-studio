@@ -137,10 +137,11 @@ export function CotheraHome() {
     if (!motion.cinematic || !rootRef.current) return;
 
     const lenis = new Lenis({
-      lerp: 0.085,
-      wheelMultiplier: 1.05,
+      lerp: 0.08,
+      wheelMultiplier: 1.15,
       smoothWheel: true,
       syncTouch: false,
+      autoResize: true,
     });
     lenisRef.current = lenis;
     document.documentElement.classList.add('lenis', 'lenis-smooth');
@@ -153,6 +154,13 @@ export function CotheraHome() {
     };
     gsap.ticker.add(tickerTick);
     gsap.ticker.lagSmoothing(0);
+
+    // Enhanced scroll responsiveness with optimized smoothWheel
+    gsap.ticker.addEventListener('tick', () => {
+      if (lenisRef.current) {
+        lenisRef.current.update();
+      }
+    });
 
     const ctx = gsap.context(() => {
       const rtlSign = dir === 'rtl' ? -1 : 1;
