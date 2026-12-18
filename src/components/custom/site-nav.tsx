@@ -86,7 +86,11 @@ export function SiteNav() {
                   <span className="sr-only">{t.a11y.mainNavLabel}</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" aria-describedby={undefined} className="ct-mobile-sheet">
+              <SheetContent
+                side={t.dir === 'rtl' ? 'left' : 'right'}
+                aria-describedby={undefined}
+                className="ct-mobile-sheet"
+              >
                 <SheetHeader>
                   <SheetTitle>
                     <CotheraLogo markSize={28} />

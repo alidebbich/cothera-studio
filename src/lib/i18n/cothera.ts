@@ -78,6 +78,10 @@ export interface TranslationBundle {
     scrollCue: string;
     archLabel: string;
     nightReturnEyebrow: string;
+    portalGhost: string;
+    portalLead: string;
+    portalAccent: string;
+    harbourFieldLabel: string;
   };
   whatsapp: {
     prefillMessage: string;
@@ -135,6 +139,9 @@ export interface TranslationBundle {
     previewHeader: string;
     previewCafeName: string;
     previewQrHint: string;
+    stepControlLabel: string;
+    stepPreviewLabel: string;
+    liveSyncLabel: string;
   };
   process: {
     eyebrow: string;
@@ -324,6 +331,10 @@ export const translations: Record<Lang, TranslationBundle> = {
       scrollCue: 'Défiler pour entrer dans le port',
       archLabel: 'Passage vers l’atelier du port',
       nightReturnEyebrow: 'Sortie du port · Nuit sur le bassin',
+      portalGhost: 'COTHON',
+      portalLead: 'De l’idée brute',
+      portalAccent: 'au port numérique',
+      harbourFieldLabel: 'Champ du Cothon',
     },
     whatsapp: {
       prefillMessage: 'Bonjour Cothéra Studio, j’ai un projet digital à vous présenter.',
@@ -504,6 +515,9 @@ export const translations: Record<Lang, TranslationBundle> = {
       previewHeader: 'Aperçu QR / Mobile',
       previewCafeName: 'Exemple : restaurant / café',
       previewQrHint: 'Rendu client instantané après mise à jour',
+      stepControlLabel: '01 · Votre espace (Admin)',
+      stepPreviewLabel: '02 · Écran de votre client',
+      liveSyncLabel: 'Synchro directe',
     },
     process: {
       eyebrow: 'Comment on travaille',
@@ -807,6 +821,10 @@ export const translations: Record<Lang, TranslationBundle> = {
       scrollCue: 'Scroll to enter the harbour',
       archLabel: 'Gateway into the workshop',
       nightReturnEyebrow: 'Leaving the harbour · Night over the basin',
+      portalGhost: 'COTHON',
+      portalLead: 'From raw concept',
+      portalAccent: 'to living harbour',
+      harbourFieldLabel: 'Cothon field',
     },
     whatsapp: {
       prefillMessage: 'Hello Cothéra Studio, I have a digital project to discuss.',
@@ -983,6 +1001,9 @@ export const translations: Record<Lang, TranslationBundle> = {
       previewHeader: 'Mobile / QR preview',
       previewCafeName: 'Example: restaurant / café',
       previewQrHint: 'Instant public view after live edit',
+      stepControlLabel: '01 · Your Admin Control',
+      stepPreviewLabel: '02 · Your Client’s Phone',
+      liveSyncLabel: 'Instant live sync',
     },
     process: {
       eyebrow: 'How we work',
@@ -1283,6 +1304,10 @@ export const translations: Record<Lang, TranslationBundle> = {
       scrollCue: 'مرّر للدخول إلى الميناء',
       archLabel: 'بوابة العبور إلى ورشة الاستوديو',
       nightReturnEyebrow: 'الخروج من الميناء · ليل على الحوض',
+      portalGhost: 'قرطاج',
+      portalLead: 'من الفكرة الخام',
+      portalAccent: 'إلى ميناء رقمي نابض',
+      harbourFieldLabel: 'مدار قرطاج',
     },
     whatsapp: {
       prefillMessage: 'مرحباً كوثيرا ستوديو، لدي مشروع رقمي أرغب في مناقشته معكم.',
@@ -1447,6 +1472,9 @@ export const translations: Record<Lang, TranslationBundle> = {
       previewHeader: 'معاينة الجوال / QR',
       previewCafeName: 'مثال: مطعم / مقهى',
       previewQrHint: 'العرض المباشر فور حفظ التعديل',
+      stepControlLabel: '01 · لوحة التحكم الخاصة بك',
+      stepPreviewLabel: '02 · ما يراه زبونك على هاتفه',
+      liveSyncLabel: 'تحديث فوري',
     },
     process: {
       eyebrow: 'كيف نعمل',

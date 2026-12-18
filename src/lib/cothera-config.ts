@@ -94,6 +94,27 @@ export function hasValue(value: string | null | undefined): value is string {
 }
 
 /**
+ * Allows only relative paths (starting with single `/`) or http(s) URLs.
+ * Blocks `javascript:`, `data:`, and protocol-relative `//` URLs.
+ */
+export function safePublicHref(value: string | null | undefined): string | null {
+  if (!hasValue(value)) return null;
+  const trimmed = value.trim();
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Builds a wa.me link with an encoded prefilled message, or returns null when
  * [[WHATSAPP_NUMBER]] is not configured.
  */

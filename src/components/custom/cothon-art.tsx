@@ -4,6 +4,7 @@
 
 import Image from 'next/image';
 import * as React from 'react';
+import { CothonFieldCanvas } from '@/components/custom/cothon-field-canvas';
 import { cotheraConfig, hasValue } from '@/lib/cothera-config';
 
 function SceneImageLayer({
@@ -408,5 +409,235 @@ export function NightHarbourBackdrop() {
         />
       </div>
     </div>
+  );
+}
+
+/** Smooth Carthage arch & twilight collar bridging dark cinematic scenes and light limestone sections. */
+export function SectionTransition({
+  direction,
+  tone = 'paper',
+}: {
+  direction: 'dark-to-light' | 'light-to-dark';
+  tone?: 'paper' | 'paper-2';
+}) {
+  const lightHex = tone === 'paper-2' ? '#EFE7D6' : '#F7F3EA';
+  const isDarkToLight = direction === 'dark-to-light';
+  const sourceBg = isDarkToLight ? '#090D12' : lightHex;
+  const targetBg = isDarkToLight ? lightHex : '#090D12';
+  const glowId = `ct-seam-glow-${direction}-${tone}`;
+
+  return (
+    <div className={`ct-seam ct-seam-${direction}`} data-tone={tone} aria-hidden="true">
+      <svg
+        viewBox="0 0 1440 88"
+        preserveAspectRatio="none"
+        className="ct-seam-svg"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <radialGradient id={glowId} cx="50%" cy={isDarkToLight ? '100%' : '0%'} r="55%">
+            <stop
+              offset="0%"
+              stopColor={isDarkToLight ? '#18354F' : '#8A5F34'}
+              stopOpacity="0.28"
+            />
+            <stop offset="55%" stopColor="#C8985E" stopOpacity="0.1" />
+            <stop offset="100%" stopColor={sourceBg} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="88" fill={sourceBg} />
+        <rect width="1440" height="88" fill={`url(#${glowId})`} />
+        {isDarkToLight ? (
+          <>
+            <path d="M0 88 V76 Q720 34 1440 76 V88 Z" fill={targetBg} />
+            <path
+              d="M0 76 Q720 34 1440 76"
+              fill="none"
+              stroke="#C8985E"
+              strokeOpacity="0.4"
+              strokeWidth="1.25"
+            />
+            <path
+              d="M120 79 Q720 42 1320 79"
+              fill="none"
+              stroke="#E2B46D"
+              strokeOpacity="0.2"
+              strokeWidth="0.9"
+            />
+          </>
+        ) : (
+          <>
+            <path d="M0 88 V12 Q720 58 1440 12 V88 Z" fill={targetBg} />
+            <path
+              d="M0 12 Q720 58 1440 12"
+              fill="none"
+              stroke="#8A5F34"
+              strokeOpacity="0.34"
+              strokeWidth="1.25"
+            />
+            <path
+              d="M120 15 Q720 50 1320 15"
+              fill="none"
+              stroke="#C8985E"
+              strokeOpacity="0.2"
+              strokeWidth="0.9"
+            />
+          </>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+/** Traditional Tunisian/Carthage 8-point brass & sapphire rosette seal that rotates on scroll. */
+export function CarthageCompassOrnament({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className={`ct-compass-seal ${className}`}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle
+        cx="32"
+        cy="32"
+        r="29"
+        fill="none"
+        stroke="#8A5F34"
+        strokeOpacity="0.32"
+        strokeWidth="1"
+      />
+      <circle
+        cx="32"
+        cy="32"
+        r="23"
+        fill="none"
+        stroke="#E0A32E"
+        strokeOpacity="0.42"
+        strokeWidth="0.9"
+        strokeDasharray="3 4"
+      />
+      <rect
+        x="17"
+        y="17"
+        width="30"
+        height="30"
+        fill="none"
+        stroke="#8A5F34"
+        strokeOpacity="0.55"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="17"
+        y="17"
+        width="30"
+        height="30"
+        transform="rotate(45 32 32)"
+        fill="none"
+        stroke="#E0A32E"
+        strokeOpacity="0.72"
+        strokeWidth="1.2"
+      />
+      <circle cx="32" cy="32" r="7" fill="#18354F" stroke="#E0A32E" strokeWidth="1.3" />
+      <circle cx="32" cy="32" r="2.2" fill="#F7F3EA" />
+    </svg>
+  );
+}
+
+/** 3D Scroll-scrubbed Closed-to-Open Carthage Medallion Portal Statement Band. */
+export function CothonPortalStatement({
+  ghost,
+  lead,
+  accent,
+  label,
+  cinematic,
+}: {
+  ghost: string;
+  lead: string;
+  accent: string;
+  label: string;
+  cinematic: boolean;
+}) {
+  return (
+    <section className="ct-portal-band" aria-label={`${lead} ${accent}`}>
+      <CothonFieldCanvas enabled={cinematic} interactive={false} variant="portal" />
+      <div className="ct-portal-mosaic-ribbon" aria-hidden="true" />
+      <div className="ct-portal-ghost" aria-hidden="true">
+        {ghost}
+      </div>
+
+      <div className="ct-container ct-portal-stage">
+        <div className="ct-portal-half ct-portal-half-start" aria-hidden="true">
+          <svg viewBox="0 0 130 240" className="ct-portal-half-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ct-medallion-gold-l" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#E2B46D" />
+                <stop offset="55%" stopColor="#C8985E" />
+                <stop offset="100%" stopColor="#8A5F34" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 126 16 A 104 104 0 1 0 126 224 L 126 204 A 84 84 0 1 1 126 36 Z"
+              fill="#14293D"
+              fillOpacity="0.62"
+              stroke="url(#ct-medallion-gold-l)"
+              strokeWidth="2.5"
+            />
+            <path
+              d="M 122 44 A 76 76 0 1 0 122 196"
+              fill="none"
+              stroke="#F7F3EA"
+              strokeWidth="1.2"
+              strokeOpacity="0.34"
+              strokeDasharray="5 7"
+            />
+            <polygon points="32,120 42,113 42,127" fill="#E2B46D" fillOpacity="0.85" />
+          </svg>
+        </div>
+
+        <div className="ct-portal-statement">
+          <div className="ct-portal-crest" aria-hidden="true">
+            <span className="ct-portal-crest-line" />
+            <span className="ct-portal-crest-diamond" />
+            <span className="ct-portal-crest-line" />
+          </div>
+          <p className="ct-portal-eyebrow">{label}</p>
+          <p className="ct-portal-headline">
+            <span className="ct-portal-lead">{lead}</span>{' '}
+            <em className="ct-portal-accent">{accent}</em>
+          </p>
+          <span className="ct-portal-island-dot" aria-hidden="true" />
+        </div>
+
+        <div className="ct-portal-half ct-portal-half-end" aria-hidden="true">
+          <svg viewBox="0 0 130 240" className="ct-portal-half-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ct-medallion-gold-r" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#E2B46D" />
+                <stop offset="55%" stopColor="#C8985E" />
+                <stop offset="100%" stopColor="#8A5F34" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 4 16 A 104 104 0 1 1 4 224 L 4 204 A 84 84 0 1 0 4 36 Z"
+              fill="#14293D"
+              fillOpacity="0.62"
+              stroke="url(#ct-medallion-gold-r)"
+              strokeWidth="2.5"
+            />
+            <path
+              d="M 8 44 A 76 76 0 1 1 8 196"
+              fill="none"
+              stroke="#F7F3EA"
+              strokeWidth="1.2"
+              strokeOpacity="0.34"
+              strokeDasharray="5 7"
+            />
+            <polygon points="98,120 88,113 88,127" fill="#E2B46D" fillOpacity="0.85" />
+          </svg>
+        </div>
+      </div>
+    </section>
   );
 }

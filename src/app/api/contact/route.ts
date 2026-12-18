@@ -17,12 +17,110 @@ import { sameOrigin } from '@/lib/same-origin';
 
 export const dynamic = 'force-dynamic';
 
+const MAX_BODY_BYTES = 32_768;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const MAX_REQUESTS_PER_WINDOW = 5;
+const MAX_RATE_BUCKETS = 1_000;
+
+const rateBuckets = new Map<string, number[]>();
+
+function extractClientIp(request: Request): string {
+  // Prefer proxy-overwritten edge headers first; fall back to rightmost untrusted hop.
+  const vercelIp = request.headers.get('x-vercel-forwarded-for')?.trim();
+  if (vercelIp) return vercelIp.split(',')[0]?.trim().slice(0, 64) || 'unknown';
+
+  const realIp = request.headers.get('x-real-ip')?.trim();
+  if (realIp) return realIp.slice(0, 64);
+
+  const forwarded = request.headers.get('x-forwarded-for');
+  if (forwarded) {
+    const parts = forwarded
+      .split(',')
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const rightmost = parts[parts.length - 1];
+    if (rightmost) return rightmost.slice(0, 64);
+  }
+  return 'unknown';
+}
+
+function checkRateLimit(ip: string, now: number): { allowed: boolean; retryAfterSec: number } {
+  const windowStart = now - RATE_WINDOW_MS;
+  const recent = (rateBuckets.get(ip) ?? []).filter((ts) => ts > windowStart);
+
+  if (recent.length >= MAX_REQUESTS_PER_WINDOW) {
+    rateBuckets.set(ip, recent);
+    const oldest = recent[0] ?? now;
+    const retryAfterSec = Math.max(1, Math.ceil((oldest + RATE_WINDOW_MS - now) / 1000));
+    return { allowed: false, retryAfterSec };
+  }
+
+  if (!rateBuckets.has(ip) && rateBuckets.size >= MAX_RATE_BUCKETS) {
+    const firstKey = rateBuckets.keys().next().value;
+    if (firstKey !== undefined) rateBuckets.delete(firstKey);
+  }
+
+  recent.push(now);
+  rateBuckets.set(ip, recent);
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function sanitizeHeaderValue(value: string): string {
+  let out = '';
+  for (const ch of value) {
+    const code = ch.charCodeAt(0);
+    out += code < 32 || code === 127 ? ' ' : ch;
+  }
+  return out.replace(/\s+/g, ' ').trim().slice(0, 120);
+}
+
 export async function POST(request: Request) {
   if (!sameOrigin(request)) {
     return NextResponse.json({ error: 'forbidden_origin' }, { status: 403 });
   }
 
-  const body: unknown = await request.json().catch(() => null);
+  const contentType = request.headers.get('content-type')?.toLowerCase() ?? '';
+  if (!contentType.includes('application/json')) {
+    return NextResponse.json({ error: 'unsupported_media_type' }, { status: 415 });
+  }
+
+  const contentLengthHeader = request.headers.get('content-length');
+  if (contentLengthHeader) {
+    const declaredLength = Number(contentLengthHeader);
+    if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: 'payload_too_large' }, { status: 413 });
+    }
+  }
+
+  const clientIp = extractClientIp(request);
+  const rateCheck = checkRateLimit(clientIp, Date.now());
+  if (!rateCheck.allowed) {
+    return NextResponse.json(
+      { error: 'rate_limit_exceeded' },
+      {
+        status: 429,
+        headers: { 'Retry-After': String(rateCheck.retryAfterSec) },
+      },
+    );
+  }
+
+  let rawBody = '';
+  try {
+    rawBody = await request.text();
+  } catch {
+    return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
+  }
+
+  if (Buffer.byteLength(rawBody, 'utf8') > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: 'payload_too_large' }, { status: 413 });
+  }
+
+  let body: unknown = null;
+  try {
+    body = JSON.parse(rawBody);
+  } catch {
+    return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
+  }
   const result = contactSchema.safeParse(body);
   if (!result.success) {
     const fieldErrors = result.error.flatten().fieldErrors;
@@ -139,8 +237,9 @@ async function notifyStudio(
     process.env.POLSIA_COMPANY_EMAIL?.trim();
   if (!recipient) return;
 
+  const safeSubjectName = sanitizeHeaderValue(input.name) || 'Visiteur';
   const emailContent = notificationEmail({
-    subject: `[Cothéra Studio] Nouvelle demande de ${input.name}`,
+    subject: `[Cothéra Studio] Nouvelle demande de ${safeSubjectName}`,
     title: 'Nouvelle demande — Cothéra Studio',
     lines: [`De : ${input.name} <${input.email}>`, message],
   });
@@ -155,8 +254,9 @@ async function notifyStudio(
         ...emailContent,
       });
       return;
-    } catch {
-      // Fall through to Polsia proxy if configured.
+    } catch (error) {
+      const tag = error instanceof Error ? error.message.slice(0, 32) : 'unknown';
+      process.stderr.write(`[contact] resend_failed:${tag}\n`);
     }
   }
 
@@ -168,6 +268,6 @@ async function notifyStudio(
       ...emailContent,
     });
   } catch {
-    // Best-effort after DB persistence so the visitor does not lose confirmation.
+    process.stderr.write('[contact] polsia_proxy_failed\n');
   }
 }

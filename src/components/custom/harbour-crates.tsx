@@ -4,12 +4,25 @@
 import { ArrowUpRight, Check, MessageCircle, Plus } from 'lucide-react';
 import * as React from 'react';
 import { GalleryHallBackdrop, PaintingCanvasArt } from '@/components/custom/cothon-art';
+import { useMotionProfile } from '@/hooks/use-motion-profile';
+import { attachTilt3d } from '@/hooks/use-tilt-3d';
 import { buildWhatsAppHref, cotheraConfig } from '@/lib/cothera-config';
 import { useI18n } from '@/lib/i18n/context';
 
 export function HarbourCrates() {
   const { t } = useI18n();
+  const motion = useMotionProfile();
+  const gridRef = React.useRef<HTMLDivElement | null>(null);
   const [openIds, setOpenIds] = React.useState<Record<string, boolean>>({});
+
+  React.useEffect(() => {
+    if (!motion.finePointer || !gridRef.current) return;
+    const cards = Array.from(gridRef.current.querySelectorAll<HTMLElement>('.ct-crate-card'));
+    const cleanups = cards.map((card) => attachTilt3d(card, { maxDeg: 5.5, scale: 1.012 }));
+    return () => {
+      for (const cleanup of cleanups) cleanup();
+    };
+  }, [motion.finePointer]);
 
   function toggleCrate(id: string) {
     setOpenIds((prev) => ({
@@ -39,7 +52,7 @@ export function HarbourCrates() {
           <p className="ct-section-intro">{t.crates.intro}</p>
         </div>
 
-        <div className="ct-crates-grid">
+        <div ref={gridRef} className="ct-crates-grid">
           {t.crates.items.map((crate, idx) => {
             const isOpen = Boolean(openIds[crate.id]);
             const panelId = `crate-panel-${crate.id}`;

@@ -40,5 +40,9 @@ export function CustomCursor({ enabled }: { enabled: boolean }) {
 
   if (!enabled) return null;
 
-  return <div ref={ringRef} className="ct-custom-cursor" aria-hidden="true" />;
+  return (
+    <div ref={ringRef} className="ct-custom-cursor" aria-hidden="true">
+      <span className="ct-custom-cursor-dot" />
+    </div>
+  );
 }

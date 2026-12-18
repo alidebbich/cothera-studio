@@ -3,14 +3,15 @@
 
 import { Volume2, VolumeX } from 'lucide-react';
 import * as React from 'react';
-import { cotheraConfig, hasValue } from '@/lib/cothera-config';
+import { cotheraConfig, safePublicHref } from '@/lib/cothera-config';
 import { useI18n } from '@/lib/i18n/context';
 
 export function PronunciationChip() {
   const { t, lang } = useI18n();
   const [playing, setPlaying] = React.useState(false);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
-  const hasAudio = hasValue(cotheraConfig.pronunciationAudioUrl);
+  const safeAudioUrl = safePublicHref(cotheraConfig.pronunciationAudioUrl);
+  const hasAudio = Boolean(safeAudioUrl);
 
   React.useEffect(() => {
     return () => {
@@ -22,14 +23,14 @@ export function PronunciationChip() {
   }, []);
 
   function toggleAudio() {
-    if (!hasAudio) return;
+    if (!safeAudioUrl) return;
     if (playing && audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
       setPlaying(false);
       return;
     }
-    const audio = new Audio(cotheraConfig.pronunciationAudioUrl);
+    const audio = new Audio(safeAudioUrl);
     audioRef.current = audio;
     audio.addEventListener('ended', () => setPlaying(false));
     audio.addEventListener('error', () => setPlaying(false));

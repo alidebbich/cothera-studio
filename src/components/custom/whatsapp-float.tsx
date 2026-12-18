@@ -79,7 +79,7 @@ export function WhatsAppFloat() {
     <a
       href={href}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       className="ct-whatsapp-float"
       data-visible="true"
       aria-label={t.whatsapp.floatingLabel}

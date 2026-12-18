@@ -23,7 +23,7 @@ export function CothonPreloader({ active, onComplete }: CothonPreloaderProps) {
     };
     window.addEventListener('keydown', onKeyDown);
 
-    const exitTimer = window.setTimeout(() => setExiting(true), 1350);
+    const exitTimer = window.setTimeout(() => setExiting(true), 920);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.clearTimeout(exitTimer);
@@ -32,7 +32,7 @@ export function CothonPreloader({ active, onComplete }: CothonPreloaderProps) {
 
   React.useEffect(() => {
     if (!exiting) return;
-    const doneTimer = window.setTimeout(onComplete, 480);
+    const doneTimer = window.setTimeout(onComplete, 360);
     return () => window.clearTimeout(doneTimer);
   }, [exiting, onComplete]);
 

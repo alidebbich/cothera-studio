@@ -1,35 +1,54 @@
-/* @polsia:user-owned — Cothéra Studio: "Carthage Obsidian" Architectural Editorial System.
+/* @polsia:user-owned — Cothéra Studio: "Carthage Limestone & Obsidian" Dual-Surface Editorial System.
  *
- * All core CSS variables preserved for instant swapping:
- *   Obsidian surface tokens + Deep Sea / Warm Limestone / Antique Bronze accents.
+ * Dark Cinematic Scenes: Hero, Cothon Gateway Lens, Harbour Crates, Night Harbour, Footer.
+ * Light Limestone Content Sections: Need Selector, Demos & Concepts, Process, Quote, Why Cothéra, FAQ, Contact.
  */
 
 :root {
-  /* Core Architectural Studio Palette (Obsidian & Limestone) */
-  --paper: #090d12;
-  --paper-elevated: #0f161f;
-  --paper-warm: #121b26;
-  --sidi-blue: #c8985e;
-  --sidi-blue-deep: #b38247;
-  --ink: #ede6d8;
-  --ink-muted: #a69f91;
-  --saffron: #e2b46d;
-  --saffron-soft: rgba(200, 152, 94, 0.16);
+  /* Requested Light Content Tokens (Limestone & Saffron) */
+  --paper: #f7f3ea;
+  --paper-2: #efe7d6;
+  --ink: #101820;
+  --ink-soft: #3a4450;
+  --bronze-text: #8a5f34;
+  --saffron: #e0a32e;
+  --line: #d9cdb3;
+  --card-light: #fffdf8;
+  --shadow-light: 0 14px 34px -12px rgba(16, 24, 32, 0.08), 0 3px 10px -2px rgba(16, 24, 32, 0.05);
 
-  /* Cinematic Harbour Scene Tokens */
+  /* Dark Cinematic Harbour Tokens (Hero, Crates, Night Scene, Footer) */
+  --dark-bg: #090d12;
+  --dark-elevated: #0f161f;
+  --dark-warm: #121b26;
+  --dark-ink: #ede6d8;
+  --dark-ink-muted: #a69f91;
+  --dark-copper: #c8985e;
+  --dark-copper-deep: #b38247;
+  --dark-sun: #e2b46d;
+  --dark-hairline: rgba(237, 230, 216, 0.12);
+  --dark-hairline-strong: rgba(237, 230, 216, 0.24);
+  --dark-hairline-bronze: rgba(200, 152, 94, 0.38);
+
+  /* Legacy alias bindings for dark cinematic surfaces */
+  --paper-elevated: var(--dark-elevated);
+  --paper-warm: var(--dark-warm);
+  --sidi-blue: var(--dark-copper);
+  --sidi-blue-deep: var(--dark-copper-deep);
+  --ink-muted: var(--dark-ink-muted);
+  --saffron-soft: rgba(200, 152, 94, 0.16);
   --sea-deep: #071316;
   --sea-panel: #0c1d22;
-  --sand: #ede6d8;
-  --copper: #c8985e;
-  --sun: #e2b46d;
+  --sand: var(--dark-ink);
+  --copper: var(--dark-copper);
+  --sun: var(--dark-sun);
 
   /* Tiny stressed-syllable underline/mark accent ONLY */
   --chip-purple: #a35e90;
 
-  /* Architectural hairlines & crisp low-radius geometry */
-  --hairline: rgba(237, 230, 216, 0.12);
-  --hairline-strong: rgba(237, 230, 216, 0.24);
-  --hairline-bronze: rgba(200, 152, 94, 0.38);
+  /* Hairlines & crisp low-radius geometry */
+  --hairline: var(--dark-hairline);
+  --hairline-strong: var(--dark-hairline-strong);
+  --hairline-bronze: var(--dark-hairline-bronze);
 
   /* Semantic tokens */
   --brand-h: 34;
@@ -37,24 +56,24 @@
   --brand-l: 0.65;
   --radius: 0.25rem;
 
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: var(--paper-elevated);
-  --card-foreground: var(--ink);
+  --background: var(--dark-bg);
+  --foreground: var(--dark-ink);
+  --card: var(--dark-elevated);
+  --card-foreground: var(--dark-ink);
   --popover: #111923;
-  --popover-foreground: var(--ink);
-  --primary: var(--copper);
-  --primary-foreground: #090d12;
-  --secondary: var(--paper-warm);
-  --secondary-foreground: var(--ink);
-  --muted: var(--paper-warm);
-  --muted-foreground: var(--ink-muted);
+  --popover-foreground: var(--dark-ink);
+  --primary: var(--dark-copper);
+  --primary-foreground: var(--dark-bg);
+  --secondary: var(--dark-warm);
+  --secondary-foreground: var(--dark-ink);
+  --muted: var(--dark-warm);
+  --muted-foreground: var(--dark-ink-muted);
   --accent: rgba(200, 152, 94, 0.14);
-  --accent-foreground: var(--ink);
+  --accent-foreground: var(--dark-ink);
   --destructive: #d45b5b;
   --border: rgba(237, 230, 216, 0.14);
   --input: rgba(237, 230, 216, 0.22);
-  --ring: var(--copper);
+  --ring: var(--dark-copper);
 
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Manrope", system-ui, -apple-system, sans-serif;

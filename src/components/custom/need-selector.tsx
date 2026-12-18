@@ -17,7 +17,11 @@ export function NeedSelector() {
   const waHref = buildWhatsAppHref(activeItem?.whatsappPrefill ?? t.whatsapp.prefillMessage);
 
   return (
-    <section className="ct-section ct-section-need" id="need" aria-labelledby="need-selector-title">
+    <section
+      className="ct-section ct-section-light ct-section-need"
+      id="need"
+      aria-labelledby="need-selector-title"
+    >
       <div className="ct-container ct-reveal-block">
         <div className="ct-need-layout">
           <div className="ct-need-head">
