@@ -155,13 +155,6 @@ export function CotheraHome() {
     gsap.ticker.add(tickerTick);
     gsap.ticker.lagSmoothing(0);
 
-    // Enhanced scroll responsiveness with optimized smoothWheel
-    gsap.ticker.addEventListener('tick', () => {
-      if (lenisRef.current) {
-        lenisRef.current.update();
-      }
-    });
-
     const ctx = gsap.context(() => {
       const rtlSign = dir === 'rtl' ? -1 : 1;
 
