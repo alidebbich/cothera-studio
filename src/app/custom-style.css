@@ -2736,7 +2736,9 @@ html[lang="ar"] .ct-demo-step-tag {
 .ct-preloader[data-exiting="true"] {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   transform: scale(0.96);
 }
 

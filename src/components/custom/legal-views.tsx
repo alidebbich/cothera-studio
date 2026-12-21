@@ -3,8 +3,8 @@
 
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
-import { Reveal } from '@/components/custom/motion-kit/reveal';
 import { FaqAccordion } from '@/components/custom/faq-accordion';
+import { Reveal } from '@/components/custom/motion-kit/reveal';
 import { buildMailtoHref, buildTelHref, cotheraConfig, hasValue } from '@/lib/cothera-config';
 import { useI18n } from '@/lib/i18n/context';
 
