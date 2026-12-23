@@ -14,7 +14,7 @@ import { cotheraConfig } from '@/lib/cothera-config';
 import { prisma } from '@/lib/db';
 import { sendEmail } from '@/lib/email/send';
 import { recordSubmission } from '@/lib/email/submissions';
-import { notificationEmail } from '@/lib/email/templates';
+import { contactInquiryEmail } from '@/lib/email/templates';
 import { sameOrigin } from '@/lib/same-origin';
 
 export const dynamic = 'force-dynamic';
@@ -74,15 +74,6 @@ function checkRateLimit(ip: string, now: number): { allowed: boolean; retryAfter
   recent.push(now);
   rateBuckets.set(ip, recent);
   return { allowed: true, retryAfterSec: 0 };
-}
-
-function sanitizeHeaderValue(value: string): string {
-  let out = '';
-  for (const ch of value) {
-    const code = ch.charCodeAt(0);
-    out += code < 32 || code === 127 ? ' ' : ch;
-  }
-  return out.replace(/\s+/g, ' ').trim().slice(0, 120);
 }
 
 export async function POST(request: Request) {
@@ -311,11 +302,12 @@ async function notifyStudio(
     return { ok: false, error: 'email_delivery_not_configured' };
   }
 
-  const safeSubjectName = sanitizeHeaderValue(input.name) || 'Visiteur';
-  const emailContent = notificationEmail({
-    subject: `[Cothéra Studio] Nouvelle demande de ${safeSubjectName}`,
-    title: 'Nouvelle demande — Cothéra Studio',
-    lines: [`Nom : ${input.name}`, `E-mail : ${input.email}`, ...message.split(/\r?\n/)],
+  const emailContent = contactInquiryEmail({
+    name: input.name,
+    email: input.email,
+    projectType: PROJECT_TYPE_LABELS_FR[input.projectType] ?? input.projectType,
+    phone: input.budgetRange,
+    message: input.message,
   });
 
   if (gmailUser && gmailAppPassword) {

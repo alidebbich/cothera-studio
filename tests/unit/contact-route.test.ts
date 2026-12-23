@@ -96,10 +96,18 @@ describe('POST /api/contact', () => {
       }),
     );
     const emailHtml = String(mocks.gmailSendMail.mock.calls[0]?.[0].html);
-    expect(emailHtml).toContain('Nom : Test visitor</p><p');
-    expect(emailHtml).toContain('Type de projet : Site web</p><p');
-    expect(emailHtml).toContain('Téléphone / WhatsApp : +216 24 111 222</p><p');
-    expect(emailHtml).toContain('Message :');
+    expect(emailHtml).toContain('COTHÉRA');
+    expect(emailHtml).toContain('background-color:#090d12');
+    expect(emailHtml).toContain('background-color:#c8985e');
+    expect(emailHtml).toContain('Test visitor</td>');
+    expect(emailHtml).toContain('Site web</td>');
+    expect(emailHtml).toContain('+216 24 111 222</td>');
+    expect(emailHtml).toContain('>Message</div>');
+    expect(emailHtml).toContain('Répondre au client');
+    const emailText = String(mocks.gmailSendMail.mock.calls[0]?.[0].text);
+    expect(emailText).toContain('COTHÉRA STUDIO · TUNISIE');
+    expect(emailText).toContain('Type de projet : Site web');
+    expect(emailText).toContain('Message :\nI would like to discuss a new website project.');
     expect(mocks.gmailClose).toHaveBeenCalledOnce();
     expect(fetchMock).not.toHaveBeenCalled();
   });
