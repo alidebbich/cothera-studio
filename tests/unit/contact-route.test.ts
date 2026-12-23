@@ -1,21 +1,34 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mocks = vi.hoisted(() => ({
-  createContactMessage: vi.fn(),
-  recordSubmission: vi.fn(),
-  sendEmail: vi.fn(),
-  sameOrigin: vi.fn(),
-}));
+const mocks = vi.hoisted(() => {
+  const gmailSendMail = vi.fn();
+  const gmailClose = vi.fn();
+  return {
+    createContactMessage: vi.fn(),
+    recordSubmission: vi.fn(),
+    sendEmail: vi.fn(),
+    sameOrigin: vi.fn(),
+    gmailSendMail,
+    gmailClose,
+    createTransport: vi.fn(() => ({ sendMail: gmailSendMail, close: gmailClose })),
+  };
+});
 
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/db', () => ({
   prisma: { contactMessage: { create: mocks.createContactMessage } },
 }));
+vi.mock('nodemailer', () => ({ createTransport: mocks.createTransport }));
 vi.mock('@/lib/email/send', () => ({ sendEmail: mocks.sendEmail }));
 vi.mock('@/lib/email/submissions', () => ({ recordSubmission: mocks.recordSubmission }));
 vi.mock('@/lib/same-origin', () => ({ sameOrigin: mocks.sameOrigin }));
+
+beforeEach(() => {
+  vi.stubEnv('GMAIL_SMTP_USER', '');
+  vi.stubEnv('GMAIL_APP_PASSWORD', '');
+});
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -47,6 +60,83 @@ async function postContact() {
 }
 
 describe('POST /api/contact', () => {
+  it('sends through configured Gmail SMTP before Resend and sets reply-to', async () => {
+    vi.stubEnv('GMAIL_SMTP_USER', 'cotherastudio@gmail.com');
+    vi.stubEnv('GMAIL_APP_PASSWORD', ' test app password ');
+    vi.stubEnv('RESEND_API_KEY', 'test-resend-key');
+    vi.stubEnv('POLSIA_API_KEY', '');
+    vi.stubEnv('POLSIA_EMAIL_PROXY_URL', '');
+    vi.stubEnv('CONTACT_RECIPIENT_EMAIL', '');
+    mocks.sameOrigin.mockReturnValue(true);
+    mocks.createContactMessage.mockResolvedValue({ id: 'saved-gmail' });
+    mocks.gmailSendMail.mockResolvedValue({ messageId: 'gmail-message' });
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    const response = await postContact();
+
+    expect(response.status).toBe(201);
+    expect(mocks.createTransport).toHaveBeenCalledWith(
+      expect.objectContaining({
+        host: 'smtp.gmail.com',
+        port: 465,
+        secure: true,
+        auth: {
+          user: 'cotherastudio@gmail.com',
+          pass: 'testapppassword',
+        },
+      }),
+    );
+    expect(mocks.gmailSendMail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        from: { name: 'Cothéra Studio', address: 'cotherastudio@gmail.com' },
+        to: 'cotherastudio@gmail.com',
+        replyTo: 'visitor@example.com',
+      }),
+    );
+    expect(mocks.gmailClose).toHaveBeenCalledOnce();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('does not fall back to Resend when configured Gmail SMTP delivery fails', async () => {
+    vi.stubEnv('GMAIL_SMTP_USER', 'cotherastudio@gmail.com');
+    vi.stubEnv('GMAIL_APP_PASSWORD', 'test-app-password');
+    vi.stubEnv('RESEND_API_KEY', 'test-resend-key');
+    vi.stubEnv('POLSIA_API_KEY', '');
+    vi.stubEnv('POLSIA_EMAIL_PROXY_URL', '');
+    vi.stubEnv('CONTACT_RECIPIENT_EMAIL', '');
+    mocks.sameOrigin.mockReturnValue(true);
+    mocks.createContactMessage.mockResolvedValue({ id: 'saved-gmail-failure' });
+    mocks.gmailSendMail.mockRejectedValue(new Error('SMTP authentication failed'));
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    const response = await postContact();
+
+    expect(response.status).toBe(502);
+    expect(await response.json()).toEqual({ error: 'email_delivery_failed' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('rejects partial Gmail SMTP configuration instead of using another provider', async () => {
+    vi.stubEnv('GMAIL_SMTP_USER', 'cotherastudio@gmail.com');
+    vi.stubEnv('RESEND_API_KEY', 'test-resend-key');
+    vi.stubEnv('POLSIA_API_KEY', '');
+    vi.stubEnv('POLSIA_EMAIL_PROXY_URL', '');
+    vi.stubEnv('CONTACT_RECIPIENT_EMAIL', '');
+    mocks.sameOrigin.mockReturnValue(true);
+    mocks.createContactMessage.mockResolvedValue({ id: 'saved-gmail-misconfigured' });
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    const response = await postContact();
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: 'email_delivery_not_configured' });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(mocks.gmailSendMail).not.toHaveBeenCalled();
+  });
+
   it('still sends the inquiry when database persistence is unavailable', async () => {
     vi.stubEnv('RESEND_API_KEY', 'test-resend-key');
     vi.stubEnv('POLSIA_API_KEY', '');

@@ -614,11 +614,11 @@ export const translations: Record<Lang, TranslationBundle> = {
       eyebrow: 'Accoster au studio',
       heading: 'Parlons de votre projet.',
       intro:
-        'Le plus direct est de nous écrire sur WhatsApp avec votre idée ou votre lien existant. Le formulaire ci-contre reste disponible si vous préférez un échange par email.',
+        'Le plus direct est de nous écrire sur WhatsApp avec votre idée ou votre lien existant. Vous pouvez aussi envoyer votre demande directement avec le formulaire ci-contre.',
       primaryChannelLabel: 'Canal principal · Réponse rapide',
       phoneLabel: 'Téléphone',
       emailLabel: 'Email',
-      formHeading: 'Demande écrite (secondaire)',
+      formHeading: 'Formulaire de demande',
       formSub: 'Décrivez votre besoin, votre activité ou votre délai souhaité.',
       fields: {
         name: 'Nom ou entreprise',
@@ -1100,11 +1100,11 @@ export const translations: Record<Lang, TranslationBundle> = {
       eyebrow: 'Come into harbour',
       heading: 'Let’s talk about your project.',
       intro:
-        'Message us on WhatsApp for the fastest response—whether you have a fresh idea, an existing link to fix, or a tight deadline. The written form stays available alongside.',
+        'Message us on WhatsApp for the fastest response—whether you have a fresh idea, an existing link to fix, or a tight deadline. You can also send your request directly through the form beside this.',
       primaryChannelLabel: 'Primary channel · Fast reply',
       phoneLabel: 'Phone',
       emailLabel: 'Email',
-      formHeading: 'Written inquiry (secondary)',
+      formHeading: 'Project inquiry form',
       formSub: 'Share what you need built, fixed, or designed.',
       fields: {
         name: 'Name or company',
@@ -1568,11 +1568,11 @@ export const translations: Record<Lang, TranslationBundle> = {
       eyebrow: 'الرسو في الاستوديو',
       heading: 'لنتحدث عن مشروعك.',
       intro:
-        'راسلنا على واتساب للرد السريع حول مشروع جديد أو إصلاح موقع قائم، أو استخدم نموذج التواصل الثانوي عبر البريد.',
+        'راسلنا على واتساب للرد السريع حول مشروع جديد أو إصلاح موقع قائم، أو أرسل طلبك مباشرة عبر النموذج.',
       primaryChannelLabel: 'القناة الأساسية · رد سريع',
       phoneLabel: 'الهاتف',
       emailLabel: 'البريد الإلكتروني',
-      formHeading: 'طلب مكتوب (ثانوي)',
+      formHeading: 'نموذج طلب المشروع',
       formSub: 'شاركنا ما تريد بناءه أو تطويره أو إصلاحه.',
       fields: {
         name: 'الاسم أو الشركة',

@@ -42,7 +42,6 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { useMotionProfile } from '@/hooks/use-motion-profile';
 import {
-  buildMailtoHref,
   buildTelHref,
   buildWhatsAppHref,
   cotheraConfig,
@@ -75,7 +74,7 @@ export function CotheraHome() {
   const whatsappHref = buildWhatsAppHref(t.whatsapp.prefillMessage);
   const quoteWaHref = buildWhatsAppHref(t.quote.whatsappPrefill);
   const telHref = buildTelHref();
-  const mailtoHref = buildMailtoHref();
+  const contactEmail = cotheraConfig.email.trim();
 
   const navLinks = [
     { href: '#services', label: t.nav.services },
@@ -982,13 +981,13 @@ export function CotheraHome() {
                   </a>
                 ) : null}
 
-                {mailtoHref ? (
-                  <a href={mailtoHref} className="ct-contact-meta-link">
+                {contactEmail ? (
+                  <div className="ct-contact-meta-text">
                     <Mail size={15} strokeWidth={1.8} aria-hidden="true" />
                     <span>
-                      <strong>{t.contact.emailLabel} :</strong> {cotheraConfig.email}
+                      <strong>{t.contact.emailLabel} :</strong> {contactEmail}
                     </span>
-                  </a>
+                  </div>
                 ) : null}
               </div>
             </div>

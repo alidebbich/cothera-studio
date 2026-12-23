@@ -18,7 +18,6 @@ import {
   contactResponseSchema,
   contactSchema,
 } from '@/lib/contact/schema';
-import { buildMailtoHref, cotheraConfig } from '@/lib/cothera-config';
 import { applyServerErrors } from '@/lib/forms';
 import { useI18n } from '@/lib/i18n/context';
 
@@ -27,7 +26,6 @@ export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [pending, setPending] = useState(false);
   const submittingRef = useRef(false);
-  const mailtoHref = buildMailtoHref();
 
   const {
     register,
@@ -80,11 +78,6 @@ export function ContactForm() {
         <span className="ct-eyebrow">{t.contact.successEyebrow}</span>
         <strong className="ct-form-success-title">{t.contact.successTitle}</strong>
         <span className="ct-form-success-copy">{t.contact.successBody}</span>
-        {mailtoHref ? (
-          <a className="ct-inline-link" href={mailtoHref}>
-            {cotheraConfig.email}
-          </a>
-        ) : null}
       </output>
     );
   }

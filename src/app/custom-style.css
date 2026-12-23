@@ -2330,7 +2330,8 @@ html[lang="ar"] .ct-demo-step-tag {
   text-transform: uppercase;
 }
 
-.ct-contact-meta-link {
+.ct-contact-meta-link,
+.ct-contact-meta-text {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;

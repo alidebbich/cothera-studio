@@ -69,7 +69,9 @@ Configure these in your hosting environment (never commit `.env` files to Git):
 | Variable | Required | Description |
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | PostgreSQL connection URL used by Prisma (`prisma/schema/`) |
-| `RESEND_API_KEY` | Recommended (Vercel) | Resend API key (`re_...`) for direct studio email alerts from `/api/contact` |
+| `GMAIL_SMTP_USER` | Optional (Vercel) | Gmail account used to send contact-form notifications; takes precedence when paired with `GMAIL_APP_PASSWORD` |
+| `GMAIL_APP_PASSWORD` | Optional (Vercel) | Google App Password for `GMAIL_SMTP_USER`; store it only as a hosting secret |
+| `RESEND_API_KEY` | Optional fallback | Resend API key (`re_...`) for direct studio email alerts from `/api/contact` |
 | `RESEND_FROM_EMAIL` | Optional | Verified sender address for Resend (defaults to `onboarding@resend.dev`) |
 | `POLSIA_EMAIL_PROXY_URL` | Polsia only | Email relay endpoint used when hosted on Polsia (not needed on Vercel with `RESEND_API_KEY`) |
 | `POLSIA_API_KEY` | Polsia only | Server-side authentication for the Polsia email relay (injected by the platform) |
@@ -77,6 +79,8 @@ Configure these in your hosting environment (never commit `.env` files to Git):
 | `CONTACT_RECIPIENT_EMAIL` | Optional | Overrides studio notification recipient email |
 | `SEO_INDEXABLE` | Optional | Set `true` in production to allow search indexing and enable `/llms.txt` |
 | `SKIP_ENV_VALIDATION` | Build-only optional | Set `1` when deploying on Vercel without `POLSIA_EMAIL_PROXY_URL` |
+
+For temporary Gmail delivery before a custom domain is available, enable 2-Step Verification on the studio Google account, create an App Password, then add `GMAIL_SMTP_USER=cotherastudio@gmail.com` and `GMAIL_APP_PASSWORD` to Vercel's Production environment. Redeploy after saving the variables. The form sends from that Gmail account and sets the visitor's address as `Reply-To`. Never share or commit the App Password. If either Gmail variable is present, both must be configured; Gmail is preferred over Resend and delivery failures are reported rather than silently falling back.
 
 ---
 

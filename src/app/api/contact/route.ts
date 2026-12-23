@@ -3,11 +3,12 @@
 // POST /api/contact — saves ContactMessage to Postgres, records in the Polsia
 // dashboard when POLSIA_EMAIL_PROXY_URL is configured, and notifies the studio
 // recipient (CONTACT_RECIPIENT_EMAIL -> cotheraConfig.email -> POLSIA_COMPANY_EMAIL)
-// via Resend (RESEND_API_KEY) or the Polsia email proxy.
+// via Gmail SMTP, Resend, or the Polsia email proxy.
 
 import 'server-only';
 import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
+import { createTransport } from 'nodemailer';
 import { contactSchema } from '@/lib/contact/schema';
 import { cotheraConfig } from '@/lib/cothera-config';
 import { prisma } from '@/lib/db';
@@ -175,6 +176,42 @@ function formatSubmissionMessage(input: {
   return lines.join('\n');
 }
 
+async function sendViaGmail(params: {
+  user: string;
+  appPassword: string;
+  to: string;
+  replyTo: string;
+  subject: string;
+  html: string;
+  text?: string;
+}) {
+  const transport = createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: {
+      user: params.user,
+      pass: params.appPassword,
+    },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 10_000,
+  });
+
+  try {
+    await transport.sendMail({
+      from: { name: 'Cothéra Studio', address: params.user },
+      to: params.to,
+      replyTo: params.replyTo,
+      subject: params.subject,
+      html: params.html,
+      ...(params.text ? { text: params.text } : {}),
+    });
+  } finally {
+    transport.close();
+  }
+}
+
 async function sendViaResend(params: {
   apiKey: string;
   to: string;
@@ -240,7 +277,7 @@ async function notifyStudio(
     }
   }
 
-  // 2. Notify the studio owner directly by email (Resend first, then the Polsia proxy).
+  // 2. Notify the studio owner directly by email.
   const recipient =
     process.env.CONTACT_RECIPIENT_EMAIL?.trim() ||
     cotheraConfig.email.trim() ||
@@ -250,9 +287,16 @@ async function notifyStudio(
     return { ok: false, error: 'email_delivery_not_configured' };
   }
 
+  const gmailUser = process.env.GMAIL_SMTP_USER?.trim();
+  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '');
+  if (Boolean(gmailUser) !== Boolean(gmailAppPassword)) {
+    process.stderr.write('[contact] gmail_smtp_misconfigured\n');
+    return { ok: false, error: 'email_delivery_not_configured' };
+  }
+
   const resendKey = process.env.RESEND_API_KEY?.trim();
   const canUsePolsiaProxy = Boolean(polsiaProxyUrl && polsiaApiKey);
-  if (!resendKey && !canUsePolsiaProxy) {
+  if (!gmailUser && !resendKey && !canUsePolsiaProxy) {
     process.stderr.write('[contact] email_delivery_not_configured\n');
     return { ok: false, error: 'email_delivery_not_configured' };
   }
@@ -263,6 +307,22 @@ async function notifyStudio(
     title: 'Nouvelle demande — Cothéra Studio',
     lines: [`De : ${input.name} <${input.email}>`, message],
   });
+
+  if (gmailUser && gmailAppPassword) {
+    try {
+      await sendViaGmail({
+        user: gmailUser,
+        appPassword: gmailAppPassword,
+        to: recipient,
+        replyTo: input.email,
+        ...emailContent,
+      });
+      return { ok: true };
+    } catch {
+      process.stderr.write('[contact] gmail_smtp_failed\n');
+      return { ok: false, error: 'email_delivery_failed' };
+    }
+  }
 
   if (resendKey) {
     try {
