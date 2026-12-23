@@ -14,7 +14,6 @@ import {
   Mail,
   Menu,
   MessageCircle,
-  Phone,
 } from 'lucide-react';
 import Link from 'next/link';
 import * as React from 'react';
@@ -41,12 +40,7 @@ import { PronunciationChip } from '@/components/custom/pronunciation-chip';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { useMotionProfile } from '@/hooks/use-motion-profile';
-import {
-  buildTelHref,
-  buildWhatsAppHref,
-  cotheraConfig,
-  safePublicHref,
-} from '@/lib/cothera-config';
+import { buildWhatsAppHref, cotheraConfig, safePublicHref } from '@/lib/cothera-config';
 import { useI18n } from '@/lib/i18n/context';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -73,7 +67,6 @@ export function CotheraHome() {
 
   const whatsappHref = buildWhatsAppHref(t.whatsapp.prefillMessage);
   const quoteWaHref = buildWhatsAppHref(t.quote.whatsappPrefill);
-  const telHref = buildTelHref();
   const contactEmail = cotheraConfig.email.trim();
 
   const navLinks = [
@@ -970,15 +963,6 @@ export function CotheraHome() {
                       <span>{t.whatsapp.contactCta}</span>
                     </a>
                   </div>
-                ) : null}
-
-                {telHref ? (
-                  <a href={telHref} className="ct-contact-meta-link">
-                    <Phone size={15} strokeWidth={1.8} aria-hidden="true" />
-                    <span>
-                      <strong>{t.contact.phoneLabel} :</strong> {cotheraConfig.phone}
-                    </span>
-                  </a>
                 ) : null}
 
                 {contactEmail ? (
