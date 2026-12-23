@@ -25,6 +25,15 @@ const MAX_REQUESTS_PER_WINDOW = 5;
 const MAX_RATE_BUCKETS = 1_000;
 
 const rateBuckets = new Map<string, number[]>();
+const PROJECT_TYPE_LABELS_FR: Record<string, string> = {
+  website: 'Site web',
+  app: 'Application',
+  booking_dashboard: 'Réservation / tableau de bord',
+  seo: 'Référencement (SEO)',
+  branding_logo: 'Identité visuelle / logo',
+  maintenance: 'Maintenance / correction technique',
+  other: 'Autre projet',
+};
 
 function extractClientIp(request: Request): string {
   // Prefer proxy-overwritten edge headers first; fall back to rightmost untrusted hop.
@@ -170,9 +179,10 @@ function formatSubmissionMessage(input: {
   budgetRange?: string;
   message: string;
 }): string {
-  const lines = [`Formule / Type: ${input.projectType}`];
-  if (input.budgetRange) lines.push(`Téléphone / Note: ${input.budgetRange}`);
-  lines.push('', 'Message:', input.message);
+  const projectType = PROJECT_TYPE_LABELS_FR[input.projectType] ?? input.projectType;
+  const lines = [`Type de projet : ${projectType}`];
+  if (input.budgetRange) lines.push(`Téléphone / WhatsApp : ${input.budgetRange}`);
+  lines.push('', 'Message :', input.message);
   return lines.join('\n');
 }
 
@@ -305,7 +315,7 @@ async function notifyStudio(
   const emailContent = notificationEmail({
     subject: `[Cothéra Studio] Nouvelle demande de ${safeSubjectName}`,
     title: 'Nouvelle demande — Cothéra Studio',
-    lines: [`De : ${input.name} <${input.email}>`, message],
+    lines: [`Nom : ${input.name}`, `E-mail : ${input.email}`, ...message.split(/\r?\n/)],
   });
 
   if (gmailUser && gmailAppPassword) {

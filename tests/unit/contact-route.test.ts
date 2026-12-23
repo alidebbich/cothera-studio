@@ -49,6 +49,7 @@ function request(): Request {
       name: 'Test visitor',
       email: 'visitor@example.com',
       projectType: 'website',
+      budgetRange: '+216 24 111 222',
       message: 'I would like to discuss a new website project.',
     }),
   });
@@ -94,6 +95,11 @@ describe('POST /api/contact', () => {
         replyTo: 'visitor@example.com',
       }),
     );
+    const emailHtml = String(mocks.gmailSendMail.mock.calls[0]?.[0].html);
+    expect(emailHtml).toContain('Nom : Test visitor</p><p');
+    expect(emailHtml).toContain('Type de projet : Site web</p><p');
+    expect(emailHtml).toContain('Téléphone / WhatsApp : +216 24 111 222</p><p');
+    expect(emailHtml).toContain('Message :');
     expect(mocks.gmailClose).toHaveBeenCalledOnce();
     expect(fetchMock).not.toHaveBeenCalled();
   });
