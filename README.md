@@ -72,6 +72,7 @@ Configure these in your hosting environment (never commit `.env` files to Git):
 | `RESEND_API_KEY` | Recommended (Vercel) | Resend API key (`re_...`) for direct studio email alerts from `/api/contact` |
 | `RESEND_FROM_EMAIL` | Optional | Verified sender address for Resend (defaults to `onboarding@resend.dev`) |
 | `POLSIA_EMAIL_PROXY_URL` | Polsia only | Email relay endpoint used when hosted on Polsia (not needed on Vercel with `RESEND_API_KEY`) |
+| `POLSIA_API_KEY` | Polsia only | Server-side authentication for the Polsia email relay (injected by the platform) |
 | `NEXT_PUBLIC_APP_URL` | Recommended | Public origin (`https://cothera-studio.vercel.app`) for canonical/CSRF alignment |
 | `CONTACT_RECIPIENT_EMAIL` | Optional | Overrides studio notification recipient email |
 | `SEO_INDEXABLE` | Optional | Set `true` in production to allow search indexing and enable `/llms.txt` |

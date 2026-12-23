@@ -6,6 +6,7 @@
 // via Resend (RESEND_API_KEY) or the Polsia email proxy.
 
 import 'server-only';
+import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { contactSchema } from '@/lib/contact/schema';
 import { cotheraConfig } from '@/lib/cothera-config';
@@ -138,10 +139,18 @@ export async function POST(request: Request) {
     );
   }
 
-  let saved: { id: string };
+  const submissionId = randomUUID();
+  const notification = await notifyStudio(result.data, submissionId);
+  if (!notification.ok) {
+    return NextResponse.json(
+      { error: notification.error },
+      { status: notification.error === 'email_delivery_not_configured' ? 503 : 502 },
+    );
+  }
+
   try {
     const submissionMessage = formatSubmissionMessage(result.data);
-    saved = await prisma.contactMessage.create({
+    await prisma.contactMessage.create({
       data: {
         name: result.data.name,
         email: result.data.email,
@@ -149,10 +158,8 @@ export async function POST(request: Request) {
       },
     });
   } catch {
-    return NextResponse.json({ error: 'submission_save_failed' }, { status: 500 });
+    process.stderr.write('[contact] submission_save_failed\n');
   }
-
-  await notifyStudio(result.data, saved.id);
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }
@@ -207,12 +214,15 @@ async function notifyStudio(
     message: string;
   },
   submissionId: string,
-) {
+): Promise<
+  { ok: true } | { ok: false; error: 'email_delivery_not_configured' | 'email_delivery_failed' }
+> {
   const message = formatSubmissionMessage(input);
   const polsiaProxyUrl = process.env.POLSIA_EMAIL_PROXY_URL?.trim();
+  const polsiaApiKey = process.env.POLSIA_API_KEY?.trim();
 
   // 1. Best-effort recording into Polsia dashboard intake when running under Polsia.
-  if (polsiaProxyUrl) {
+  if (polsiaProxyUrl && polsiaApiKey) {
     try {
       await recordSubmission({
         source: 'contact_form',
@@ -226,16 +236,26 @@ async function notifyStudio(
         idempotencyKey: submissionId,
       });
     } catch {
-      // Best-effort — continue to direct email notification below.
+      process.stderr.write('[contact] dashboard_recording_failed\n');
     }
   }
 
-  // 2. Always notify the studio owner directly by email (Resend first on Vercel, else Polsia proxy).
+  // 2. Notify the studio owner directly by email (Resend first, then the Polsia proxy).
   const recipient =
     process.env.CONTACT_RECIPIENT_EMAIL?.trim() ||
     cotheraConfig.email.trim() ||
     process.env.POLSIA_COMPANY_EMAIL?.trim();
-  if (!recipient) return;
+  if (!recipient) {
+    process.stderr.write('[contact] email_recipient_not_configured\n');
+    return { ok: false, error: 'email_delivery_not_configured' };
+  }
+
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+  const canUsePolsiaProxy = Boolean(polsiaProxyUrl && polsiaApiKey);
+  if (!resendKey && !canUsePolsiaProxy) {
+    process.stderr.write('[contact] email_delivery_not_configured\n');
+    return { ok: false, error: 'email_delivery_not_configured' };
+  }
 
   const safeSubjectName = sanitizeHeaderValue(input.name) || 'Visiteur';
   const emailContent = notificationEmail({
@@ -244,7 +264,6 @@ async function notifyStudio(
     lines: [`De : ${input.name} <${input.email}>`, message],
   });
 
-  const resendKey = process.env.RESEND_API_KEY?.trim();
   if (resendKey) {
     try {
       await sendViaResend({
@@ -253,21 +272,29 @@ async function notifyStudio(
         replyTo: input.email,
         ...emailContent,
       });
-      return;
+      return { ok: true };
     } catch (error) {
       const tag = error instanceof Error ? error.message.slice(0, 32) : 'unknown';
       process.stderr.write(`[contact] resend_failed:${tag}\n`);
     }
   }
 
-  if (!polsiaProxyUrl) return;
+  if (!canUsePolsiaProxy) {
+    return { ok: false, error: 'email_delivery_failed' };
+  }
 
   try {
-    await sendEmail({
+    const result = await sendEmail({
       to: recipient,
       ...emailContent,
     });
+    if (!result.id) {
+      process.stderr.write('[contact] polsia_proxy_suppressed\n');
+      return { ok: false, error: 'email_delivery_failed' };
+    }
+    return { ok: true };
   } catch {
     process.stderr.write('[contact] polsia_proxy_failed\n');
+    return { ok: false, error: 'email_delivery_failed' };
   }
 }

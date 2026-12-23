@@ -17,13 +17,13 @@ export const cotheraConfig = {
   domain: 'https://cothera-studio.vercel.app',
 
   /** [[WHATSAPP_NUMBER]] — digits/prefix for WhatsApp wa.me links. */
-  whatsappNumber: '+216 26475725',
+  whatsappNumber: '+216 56 040 461',
 
   /** [[PHONE]] — public telephone display string. */
-  phone: '26475725',
+  phone: '+216 56 040 461',
 
   /** [[EMAIL]] — public studio email & contact form recipient (never a polsia.io address). */
-  email: 'debbicheali04@gmail.com',
+  email: 'cotherastudio@gmail.com',
 
   /** [[DEMO_URL]] — external live demo link (hidden until provided). */
   demoUrl: '',

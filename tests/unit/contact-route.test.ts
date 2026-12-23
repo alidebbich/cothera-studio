@@ -1,0 +1,116 @@
+// @vitest-environment node
+import { randomUUID } from 'node:crypto';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+const mocks = vi.hoisted(() => ({
+  createContactMessage: vi.fn(),
+  recordSubmission: vi.fn(),
+  sendEmail: vi.fn(),
+  sameOrigin: vi.fn(),
+}));
+
+vi.mock('server-only', () => ({}));
+vi.mock('@/lib/db', () => ({
+  prisma: { contactMessage: { create: mocks.createContactMessage } },
+}));
+vi.mock('@/lib/email/send', () => ({ sendEmail: mocks.sendEmail }));
+vi.mock('@/lib/email/submissions', () => ({ recordSubmission: mocks.recordSubmission }));
+vi.mock('@/lib/same-origin', () => ({ sameOrigin: mocks.sameOrigin }));
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.clearAllMocks();
+  vi.resetModules();
+});
+
+function request(): Request {
+  return new Request('https://cothera.example/api/contact', {
+    method: 'POST',
+    headers: {
+      origin: 'https://cothera.example',
+      'content-type': 'application/json',
+      'x-real-ip': randomUUID(),
+    },
+    body: JSON.stringify({
+      name: 'Test visitor',
+      email: 'visitor@example.com',
+      projectType: 'website',
+      message: 'I would like to discuss a new website project.',
+    }),
+  });
+}
+
+async function postContact() {
+  const { POST } = await import('@/app/api/contact/route');
+  return POST(request());
+}
+
+describe('POST /api/contact', () => {
+  it('still sends the inquiry when database persistence is unavailable', async () => {
+    vi.stubEnv('RESEND_API_KEY', 'test-resend-key');
+    vi.stubEnv('POLSIA_API_KEY', '');
+    vi.stubEnv('POLSIA_EMAIL_PROXY_URL', '');
+    vi.stubEnv('CONTACT_RECIPIENT_EMAIL', '');
+    mocks.sameOrigin.mockReturnValue(true);
+    mocks.createContactMessage.mockRejectedValue(new Error('database unavailable'));
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 202 }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const response = await postContact();
+
+    expect(response.status).toBe(201);
+    expect(await response.json()).toEqual({ ok: true });
+    const resendRequest = fetchMock.mock.calls[0]?.[1];
+    expect(JSON.parse(String(resendRequest?.body))).toMatchObject({
+      to: ['cotherastudio@gmail.com'],
+      reply_to: 'visitor@example.com',
+    });
+  });
+
+  it('returns a configuration error instead of claiming an email was sent', async () => {
+    vi.stubEnv('RESEND_API_KEY', '');
+    vi.stubEnv('POLSIA_API_KEY', '');
+    vi.stubEnv('POLSIA_EMAIL_PROXY_URL', '');
+    vi.stubEnv('CONTACT_RECIPIENT_EMAIL', '');
+    mocks.sameOrigin.mockReturnValue(true);
+    mocks.createContactMessage.mockResolvedValue({ id: 'saved-1' });
+
+    const response = await postContact();
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: 'email_delivery_not_configured' });
+    expect(mocks.createContactMessage).not.toHaveBeenCalled();
+  });
+
+  it('returns a delivery error when the configured provider rejects the message', async () => {
+    vi.stubEnv('RESEND_API_KEY', 'test-resend-key');
+    vi.stubEnv('POLSIA_API_KEY', '');
+    vi.stubEnv('POLSIA_EMAIL_PROXY_URL', '');
+    vi.stubEnv('CONTACT_RECIPIENT_EMAIL', '');
+    mocks.sameOrigin.mockReturnValue(true);
+    mocks.createContactMessage.mockResolvedValue({ id: 'saved-2' });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 500 })));
+
+    const response = await postContact();
+
+    expect(response.status).toBe(502);
+    expect(await response.json()).toEqual({ error: 'email_delivery_failed' });
+  });
+
+  it('treats a suppressed Polsia proxy message as a delivery failure', async () => {
+    vi.stubEnv('RESEND_API_KEY', '');
+    vi.stubEnv('POLSIA_API_KEY', 'test-polsia-key');
+    vi.stubEnv('POLSIA_EMAIL_PROXY_URL', 'https://mail-proxy.example/send');
+    vi.stubEnv('CONTACT_RECIPIENT_EMAIL', '');
+    mocks.sameOrigin.mockReturnValue(true);
+    mocks.createContactMessage.mockResolvedValue({ id: 'saved-3' });
+    mocks.recordSubmission.mockResolvedValue(undefined);
+    mocks.sendEmail.mockResolvedValue({ id: '' });
+
+    const response = await postContact();
+
+    expect(response.status).toBe(502);
+    expect(await response.json()).toEqual({ error: 'email_delivery_failed' });
+  });
+});
