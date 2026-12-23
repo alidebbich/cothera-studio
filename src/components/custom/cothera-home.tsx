@@ -30,6 +30,7 @@ import {
 } from '@/components/custom/cothon-art';
 import { CothonFieldCanvas } from '@/components/custom/cothon-field-canvas';
 import { CothonPreloader } from '@/components/custom/cothon-preloader';
+import { CothonScrollShip } from '@/components/custom/cothon-scroll-ship';
 import { CustomCursor } from '@/components/custom/custom-cursor';
 import { DemoMiniApp } from '@/components/custom/demo-mini-app';
 import { FaqAccordion } from '@/components/custom/faq-accordion';
@@ -51,35 +52,20 @@ import { useI18n } from '@/lib/i18n/context';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PRELOADER_SESSION_KEY = 'cothera:intro-seen';
-
 export function CotheraHome() {
   const { t, dir } = useI18n();
   const motion = useMotionProfile();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const [introChecked, setIntroChecked] = React.useState(false);
-  const [preloaderDone, setPreloaderDone] = React.useState(false);
+  const [preloaderState, setPreloaderState] = React.useState<'showing' | 'exiting' | 'done'>(
+    'showing',
+  );
 
-  React.useEffect(() => {
-    let alreadySeen = false;
-    try {
-      alreadySeen = window.sessionStorage.getItem(PRELOADER_SESSION_KEY) === '1';
-    } catch {
-      alreadySeen = false;
-    }
-    if (alreadySeen) {
-      setPreloaderDone(true);
-    }
-    setIntroChecked(true);
+  const handlePreloaderExitStart = React.useCallback(() => {
+    setPreloaderState('exiting');
   }, []);
 
   const handlePreloaderComplete = React.useCallback(() => {
-    try {
-      window.sessionStorage.setItem(PRELOADER_SESSION_KEY, '1');
-    } catch {
-      // Ignore storage errors in private browsing or restricted contexts.
-    }
-    setPreloaderDone(true);
+    setPreloaderState('done');
   }, []);
 
   const rootRef = React.useRef<HTMLDivElement | null>(null);
@@ -531,16 +517,9 @@ export function CotheraHome() {
     };
   }, [motion.cinematic, motion.finePointer, dir]);
 
-  const showPreloader = introChecked && motion.cinematic && !preloaderDone;
-
-  React.useEffect(() => {
-    if (!showPreloader) return;
-    try {
-      window.sessionStorage.setItem(PRELOADER_SESSION_KEY, '1');
-    } catch {
-      // Ignore storage errors in private browsing or restricted contexts.
-    }
-  }, [showPreloader]);
+  const showPreloader = preloaderState === 'showing' || preloaderState === 'exiting';
+  const introState =
+    preloaderState === 'showing' ? 'visible' : preloaderState === 'exiting' ? 'exiting' : 'done';
 
   return (
     <div
@@ -548,8 +527,16 @@ export function CotheraHome() {
       className="ct-page"
       id="top"
       data-motion={motion.cinematic ? 'cinematic' : 'flat'}
+      data-reduced-motion={motion.reduced ? 'true' : undefined}
+      data-intro-state={introState}
     >
-      <CothonPreloader active={showPreloader} onComplete={handlePreloaderComplete} />
+      <CothonPreloader
+        active={showPreloader}
+        reducedMotion={motion.reduced}
+        onExitStart={handlePreloaderExitStart}
+        onComplete={handlePreloaderComplete}
+      />
+      <CothonScrollShip active={preloaderState === 'done'} reduced={motion.reduced} />
       <CustomCursor enabled={motion.finePointer} />
 
       <div className="ct-scroll-progress" aria-hidden="true">
@@ -1024,7 +1011,7 @@ export function CotheraHome() {
         <div className="ct-footer-inner">
           <div className="ct-footer-brand-block">
             <a href="#top" className="ct-brand-link" aria-label={t.brand.name}>
-              <CotheraLogo markSize={24} />
+              <CotheraLogo markSize={28} showStudio />
             </a>
             <PronunciationChip />
           </div>

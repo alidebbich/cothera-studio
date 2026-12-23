@@ -140,7 +140,7 @@ export function SiteFooter() {
       <div className="ct-footer-inner">
         <div className="ct-footer-brand-block">
           <Link href="/" className="ct-brand-link" aria-label={t.a11y.backHome}>
-            <CotheraLogo markSize={28} />
+            <CotheraLogo markSize={30} showStudio />
           </Link>
           <PronunciationChip />
         </div>

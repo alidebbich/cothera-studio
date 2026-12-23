@@ -221,6 +221,11 @@ html.lenis body {
   padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
+.ct-section > .ct-container {
+  position: relative;
+  z-index: 2;
+}
+
 .ct-section {
   position: relative;
   padding-block: clamp(3.5rem, 6.5vw, 5.75rem);
@@ -411,19 +416,36 @@ html.lenis body {
 .ct-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.58rem;
 }
 
 .ct-brand-mark {
   flex-shrink: 0;
 }
 
+.ct-brand-text {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
 .ct-wordmark {
   font-family: "Fraunces", Georgia, serif;
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--ink);
+}
+
+.ct-wordmark-studio {
+  margin-block-start: 0.2rem;
+  color: var(--copper);
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  padding-inline-start: 0.28em;
+  text-transform: uppercase;
 }
 
 .ct-nav-links {
@@ -2492,6 +2514,8 @@ html[lang="ar"] .ct-demo-step-tag {
 }
 
 .ct-footer-inner {
+  position: relative;
+  z-index: 2;
   width: min(100%, 76rem);
   margin-inline: auto;
   padding-inline: clamp(1rem, 4vw, 3rem);
@@ -2719,7 +2743,7 @@ html[lang="ar"] .ct-demo-step-tag {
 }
 
 /* ==========================================================================
-   Preloader, Refined Cursor & Ambient Motion
+   Harbor Splash, Safe Scroll-Galley & Velocity-Driven Water Wake
    ========================================================================== */
 .ct-preloader {
   position: fixed;
@@ -2727,124 +2751,362 @@ html[lang="ar"] .ct-demo-step-tag {
   z-index: 120;
   display: grid;
   place-items: center;
+  overflow: hidden;
   background: #090d12;
   color: var(--dark-ink);
   opacity: 1;
-  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ct-preloader[data-exiting="true"] {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-  transform: scale(0.96);
+  transform: translate3d(0, -14px, 0) scale(1.02);
 }
 
 .ct-preloader-skip {
   position: absolute;
-  inset-block-start: 1.1rem;
-  inset-inline-end: 1.1rem;
-  min-height: 36px;
-  padding: 0.35rem 0.85rem;
-  border-radius: 3px;
-  border: 1px solid var(--dark-hairline-bronze);
-  background: rgba(15, 22, 31, 0.9);
-  color: var(--dark-ink);
-  font-size: 0.8rem;
-  font-weight: 600;
+  inset-block-end: max(1.25rem, env(safe-area-inset-bottom));
+  inset-inline-end: max(1.25rem, env(safe-area-inset-right));
+  z-index: 2;
+  min-width: 112px;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #c9a25f;
+  background: #c9a25f;
+  color: #111820;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 
-.ct-preloader-center {
-  display: flex;
-  flex-direction: column;
+.ct-preloader-skip:hover,
+.ct-preloader-skip:focus-visible {
+  background: #f0e3c7;
+  color: #111820;
+}
+
+.ct-preloader-skip:focus-visible {
+  outline: 2px solid #f0e3c7;
+  outline-offset: 3px;
+}
+
+.ct-preloader-stage {
+  display: grid;
+  justify-items: center;
   align-items: center;
-  gap: 0.75rem;
-  text-align: center;
+  width: min(92vw, 20rem);
 }
 
-.ct-preloader-ring {
-  stroke-dasharray: 165;
-  stroke-dashoffset: 165;
-  animation: ct-ring-draw 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.ct-preloader-island {
+.ct-preloader-mark {
+  display: block;
+  width: 88px;
+  height: 88px;
   opacity: 0;
-  animation: ct-fade-in 0.28s ease 0.38s forwards;
+  animation: ct-preloader-mark-in 400ms ease-out forwards;
 }
 
-.ct-preloader-island-bg {
-  opacity: 1;
-  animation: ct-scale-pulse 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.ct-preloader-progress {
+  width: min(220px, 58vw);
+  height: 2px;
+  margin-block-start: 1.15rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(201, 162, 95, 0.2);
 }
 
-.ct-preloader-island-core {
+.ct-preloader-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #c9a25f;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 140ms linear;
+}
+
+.ct-preloader-harbor {
+  position: relative;
+  width: min(280px, 74vw);
+  height: 64px;
+  margin-block-start: 1.1rem;
+  overflow: hidden;
+}
+
+.ct-preloader-water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ct-preloader-wave {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ct-preloader-wave path {
+  fill: none;
+  stroke: rgba(201, 162, 95, 0.48);
+  stroke-width: 1.35;
+}
+
+.ct-preloader-wave-slow {
+  animation: ct-preloader-water-drift 7s linear infinite;
+}
+
+.ct-preloader-wave-fast {
+  opacity: 0.68;
+  animation: ct-preloader-water-drift 4.6s linear infinite reverse;
+}
+
+.ct-preloader-wave-fast path {
+  stroke: rgba(240, 227, 199, 0.4);
+}
+
+.ct-preloader-boat {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 66px;
+  height: auto;
+  overflow: visible;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  animation: ct-preloader-boat-bob 3s ease-in-out infinite;
+}
+
+.ct-preloader[data-reduced-motion="true"] .ct-preloader-wave,
+.ct-preloader[data-reduced-motion="true"] .ct-preloader-boat {
+  animation: none;
+}
+
+.ct-preloader[data-reduced-motion="true"] .ct-preloader-progress-fill {
+  transition: none;
+}
+
+.ct-preloader[data-reduced-motion="true"][data-exiting="true"] {
+  transform: none;
+}
+
+.ct-page[data-intro-state="visible"] .ct-hero {
   opacity: 0;
-  transform: scale(0.4);
-  animation: ct-scale-pulse 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+  transform: scale(1.03);
 }
 
-.ct-preloader-island-center {
-  opacity: 0;
-  transform: scale(0.3);
-  animation: ct-scale-pulse 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+.ct-page[data-intro-state="exiting"] .ct-hero {
+  animation: ct-hero-intro-reveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.ct-preloader-wordmark {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.85rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  opacity: 0;
-  transform: translateY(8px);
-  animation: ct-rise-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+.ct-page[data-reduced-motion="true"][data-intro-state="visible"] .ct-hero {
+  transform: none;
 }
 
-.ct-preloader-sub {
-  color: var(--dark-copper);
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0;
-  animation: ct-fade-in 0.38s ease 0.5s forwards;
+.ct-page[data-reduced-motion="true"][data-intro-state="exiting"] .ct-hero {
+  animation: ct-hero-intro-fade 700ms linear both;
 }
 
-@keyframes ct-ring-draw {
+@keyframes ct-preloader-mark-in {
   to {
-    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 
-@keyframes ct-fade-in {
+@keyframes ct-preloader-water-drift {
   to {
-    opacity: 1;
+    transform: translateX(-280px);
   }
 }
 
-@keyframes ct-rise-in {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes ct-scale-pulse {
-  0% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  35% {
-    opacity: 1;
-    transform: scale(1.02);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(0.96);
-  }
+@keyframes ct-preloader-boat-bob {
+  0%,
   100% {
+    transform: translate(-50%, 1.5px) rotate(-1deg);
+  }
+  50% {
+    transform: translate(-50%, -1.5px) rotate(1deg);
+  }
+}
+
+@keyframes ct-hero-intro-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes ct-hero-intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Persistent Scroll-Synchronized Ancient Galley
+   ========================================================================== */
+.ct-scroll-ship-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ct-scroll-ship-wake-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ct-scroll-ship-carrier {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(72px, 7vw, 120px);
+  visibility: hidden;
+  will-change: transform, opacity;
+  transform-origin: 50% 72%;
+  pointer-events: none;
+}
+
+.ct-scroll-ship-carrier[data-positioned="true"] {
+  visibility: visible;
+}
+
+.ct-page[data-reduced-motion="true"] .ct-scroll-ship-wake-canvas {
+  display: none;
+}
+
+.ct-scroll-ship-water {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+
+.ct-scroll-ship-display {
+  opacity: 0;
+  scale: 0.84;
+  transition:
+    opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    scale 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ct-scroll-ship-water[data-revealed="true"] .ct-scroll-ship-display {
+  opacity: 1;
+  scale: 1;
+}
+
+.ct-page[data-reduced-motion="true"] .ct-scroll-ship-display {
+  scale: 1;
+  transition: opacity 520ms linear;
+}
+
+.ct-scroll-ship-heading {
+  width: 100%;
+  transform-origin: 50% 72%;
+  will-change: transform;
+}
+
+.ct-ship-ripple {
+  position: absolute;
+  left: 17%;
+  bottom: 5%;
+  width: 68%;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 248, 232, 0.62);
+  opacity: 0;
+  transform-origin: center;
+  animation: none;
+}
+
+.ct-ship-ripple-b {
+  animation-delay: 1s;
+  border-color: rgba(201, 162, 95, 0.5);
+}
+
+.ct-ship-ripple-c {
+  animation-delay: 2s;
+  border-color: rgba(255, 248, 232, 0.38);
+}
+
+.ct-ship-idle-ripple {
+  position: absolute;
+  left: 31%;
+  bottom: 6%;
+  width: 38%;
+  height: 7px;
+  border: 1px solid rgba(135, 174, 181, 0.38);
+  border-radius: 50%;
+  opacity: 0.55;
+}
+
+.ct-scroll-ship-water:not([data-revealed="true"]) .ct-ship-idle-ripple {
+  opacity: 0;
+}
+
+.ct-scroll-ship-water[data-moving="true"] .ct-ship-idle-ripple,
+.ct-scroll-ship-water[data-intro="true"] .ct-ship-idle-ripple {
+  opacity: 0;
+}
+
+.ct-scroll-ship-water[data-intro="true"] .ct-ship-ripple {
+  animation: ct-water-ripple 1.4s cubic-bezier(0.22, 1, 0.36, 1) 3;
+}
+
+.ct-scroll-ship-buoy {
+  transform-origin: 50% 72%;
+  animation: ct-ship-buoyancy 3s ease-in-out infinite;
+}
+
+.ct-scroll-ship-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@media (max-width: 767px) {
+  .ct-scroll-ship-carrier {
+    width: clamp(64px, 17vw, 72px);
+  }
+}
+
+@keyframes ct-ship-buoyancy {
+  0%,
+  100% {
+    transform: translate3d(0, 1.5px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes ct-water-ripple {
+  0% {
+    opacity: 0.62;
+    transform: scale(0.72, 0.58);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48, 1.18);
   }
 }
 
@@ -3272,6 +3534,34 @@ html[lang="ar"] .ct-portal-ghost {
     scroll-behavior: auto;
   }
   .ct-preloader,
+  .ct-preloader[data-exiting="true"] {
+    transform: none;
+    transition: opacity 700ms linear;
+  }
+  .ct-preloader-wave,
+  .ct-preloader-boat {
+    animation: none;
+  }
+  .ct-preloader-progress-fill {
+    transition: none;
+  }
+  .ct-page[data-intro-state="visible"] .ct-hero {
+    transform: none;
+  }
+  .ct-page[data-intro-state="exiting"] .ct-hero {
+    animation: ct-hero-intro-fade 700ms linear both;
+  }
+  .ct-scroll-ship-wake-canvas {
+    display: none;
+  }
+  .ct-scroll-ship-display {
+    scale: 1;
+    transition: opacity 520ms linear;
+  }
+  .ct-scroll-ship-buoy,
+  .ct-ship-ripple {
+    animation: none;
+  }
   .ct-custom-cursor,
   .ct-field-canvas,
   .ct-scroll-progress,
